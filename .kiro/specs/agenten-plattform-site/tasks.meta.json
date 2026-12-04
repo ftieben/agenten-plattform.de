@@ -1,0 +1,609 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1.1 Astro-Projekt (TypeScript strict, pnpm) mit `output: 'static'`, `site: https://agenten-plattform.de` und Sitemap-Integration anlegen (R10.1)": [
+      {
+        "executionId": "0ef8a96b-ec99-49d1-a615-430a97e02445",
+        "chatSessionId": "sess_85cf134e-d72a-4832-8ca9-c503a3d886bb",
+        "timestamp": 1796378994132
+      },
+      {
+        "executionId": "0ef8a96b-ec99-49d1-a615-430a97e02445",
+        "chatSessionId": "sess_85cf134e-d72a-4832-8ca9-c503a3d886bb",
+        "timestamp": 1796379001163
+      },
+      {
+        "executionId": "0ef8a96b-ec99-49d1-a615-430a97e02445",
+        "chatSessionId": "sess_85cf134e-d72a-4832-8ca9-c503a3d886bb",
+        "timestamp": 1796379098057
+      }
+    ],
+    "1.2 `src/config/site.ts` mit Name, URL, Social-Links (GitHub, LinkedIn, Medium, tieben.biz) und GA-ID aus `PUBLIC_GA_ID` (R7.1, R8.2)": [
+      {
+        "executionId": "0ef8a96b-ec99-49d1-a615-430a97e02445",
+        "chatSessionId": "sess_85cf134e-d72a-4832-8ca9-c503a3d886bb",
+        "timestamp": 1796378994243
+      },
+      {
+        "executionId": "0ef8a96b-ec99-49d1-a615-430a97e02445",
+        "chatSessionId": "sess_85cf134e-d72a-4832-8ca9-c503a3d886bb",
+        "timestamp": 1796379101539
+      },
+      {
+        "executionId": "0ef8a96b-ec99-49d1-a615-430a97e02445",
+        "chatSessionId": "sess_85cf134e-d72a-4832-8ca9-c503a3d886bb",
+        "timestamp": 1796379418160
+      }
+    ],
+    "1.3 Globales CSS mit Design-Tokens, Hell/Dunkel und Fokusstilen (R7.4)": [
+      {
+        "executionId": "0ef8a96b-ec99-49d1-a615-430a97e02445",
+        "chatSessionId": "sess_85cf134e-d72a-4832-8ca9-c503a3d886bb",
+        "timestamp": 1796378994412
+      },
+      {
+        "executionId": "0ef8a96b-ec99-49d1-a615-430a97e02445",
+        "chatSessionId": "sess_85cf134e-d72a-4832-8ca9-c503a3d886bb",
+        "timestamp": 1796379420918
+      },
+      {
+        "executionId": "0ef8a96b-ec99-49d1-a615-430a97e02445",
+        "chatSessionId": "sess_85cf134e-d72a-4832-8ca9-c503a3d886bb",
+        "timestamp": 1796379467511
+      }
+    ],
+    "2.1 `content.config.ts` mit Collections `kategorien`, `komponenten`, `seiten` und `reference()`-Verweisen (R3.2, R3.5)": [
+      {
+        "executionId": "0ef8a96b-ec99-49d1-a615-430a97e02445",
+        "chatSessionId": "sess_85cf134e-d72a-4832-8ca9-c503a3d886bb",
+        "timestamp": 1796378994498
+      },
+      {
+        "executionId": "0ef8a96b-ec99-49d1-a615-430a97e02445",
+        "chatSessionId": "sess_85cf134e-d72a-4832-8ca9-c503a3d886bb",
+        "timestamp": 1796379471023
+      },
+      {
+        "executionId": "0ef8a96b-ec99-49d1-a615-430a97e02445",
+        "chatSessionId": "sess_85cf134e-d72a-4832-8ca9-c503a3d886bb",
+        "timestamp": 1796379620298
+      }
+    ],
+    "2.2 Kategorie-Dateien: build, run, govern, optimize, souveraenitaet (R4)": [
+      {
+        "executionId": "0ef8a96b-ec99-49d1-a615-430a97e02445",
+        "chatSessionId": "sess_85cf134e-d72a-4832-8ca9-c503a3d886bb",
+        "timestamp": 1796378994583
+      },
+      {
+        "executionId": "0ef8a96b-ec99-49d1-a615-430a97e02445",
+        "chatSessionId": "sess_85cf134e-d72a-4832-8ca9-c503a3d886bb",
+        "timestamp": 1796379623155
+      },
+      {
+        "executionId": "0ef8a96b-ec99-49d1-a615-430a97e02445",
+        "chatSessionId": "sess_85cf134e-d72a-4832-8ca9-c503a3d886bb",
+        "timestamp": 1796379745853
+      }
+    ],
+    "2.3 Komponentendateien gemäß Taxonomie in R4 mit Mindestinhalt (R3.3, R4.1)": [
+      {
+        "executionId": "0ef8a96b-ec99-49d1-a615-430a97e02445",
+        "chatSessionId": "sess_85cf134e-d72a-4832-8ca9-c503a3d886bb",
+        "timestamp": 1796378994650
+      },
+      {
+        "executionId": "0ef8a96b-ec99-49d1-a615-430a97e02445",
+        "chatSessionId": "sess_85cf134e-d72a-4832-8ca9-c503a3d886bb",
+        "timestamp": 1796379748395
+      },
+      {
+        "executionId": "0ef8a96b-ec99-49d1-a615-430a97e02445",
+        "chatSessionId": "sess_85cf134e-d72a-4832-8ca9-c503a3d886bb",
+        "timestamp": 1796380222526
+      }
+    ],
+    "2.4 Seitendateien: warum, souveraenitaet, rohrpost, ueber-mich, impressum, datenschutz (R5, R6, R7)": [
+      {
+        "executionId": "0ef8a96b-ec99-49d1-a615-430a97e02445",
+        "chatSessionId": "sess_85cf134e-d72a-4832-8ca9-c503a3d886bb",
+        "timestamp": 1796378994712
+      },
+      {
+        "executionId": "0ef8a96b-ec99-49d1-a615-430a97e02445",
+        "chatSessionId": "sess_85cf134e-d72a-4832-8ca9-c503a3d886bb",
+        "timestamp": 1796380225225
+      },
+      {
+        "executionId": "0ef8a96b-ec99-49d1-a615-430a97e02445",
+        "chatSessionId": "sess_85cf134e-d72a-4832-8ca9-c503a3d886bb",
+        "timestamp": 1796380539882
+      }
+    ],
+    "3.1 `BaseLayout` und `SeoHead` (Title, Description, Canonical, OG, JSON-LD, `lang=\"de\"`, alternate-Link auf `.md`) (R9.3, R11.1, R11.2)": [
+      {
+        "executionId": "0ef8a96b-ec99-49d1-a615-430a97e02445",
+        "chatSessionId": "sess_85cf134e-d72a-4832-8ca9-c503a3d886bb",
+        "timestamp": 1796378994765
+      },
+      {
+        "executionId": "0ef8a96b-ec99-49d1-a615-430a97e02445",
+        "chatSessionId": "sess_85cf134e-d72a-4832-8ca9-c503a3d886bb",
+        "timestamp": 1796380542804
+      },
+      {
+        "executionId": "0ef8a96b-ec99-49d1-a615-430a97e02445",
+        "chatSessionId": "sess_85cf134e-d72a-4832-8ca9-c503a3d886bb",
+        "timestamp": 1796380708444
+      }
+    ],
+    "3.2 Header und Footer mit Social-Links und Cookie-Einstellungen (R7.1, R8.3)": [
+      {
+        "executionId": "0ef8a96b-ec99-49d1-a615-430a97e02445",
+        "chatSessionId": "sess_85cf134e-d72a-4832-8ca9-c503a3d886bb",
+        "timestamp": 1796378994819
+      },
+      {
+        "executionId": "0ef8a96b-ec99-49d1-a615-430a97e02445",
+        "chatSessionId": "sess_85cf134e-d72a-4832-8ca9-c503a3d886bb",
+        "timestamp": 1796380711497
+      },
+      {
+        "executionId": "0ef8a96b-ec99-49d1-a615-430a97e02445",
+        "chatSessionId": "sess_85cf134e-d72a-4832-8ca9-c503a3d886bb",
+        "timestamp": 1796381000118
+      }
+    ],
+    "3.3 Seiten `kategorien/[slug]`, `komponenten/[slug]`, `[slug]` mit Liste verwandter Komponenten (R3.1, R3.4)": [
+      {
+        "executionId": "0ef8a96b-ec99-49d1-a615-430a97e02445",
+        "chatSessionId": "sess_85cf134e-d72a-4832-8ca9-c503a3d886bb",
+        "timestamp": 1796378994882
+      },
+      {
+        "executionId": "0ef8a96b-ec99-49d1-a615-430a97e02445",
+        "chatSessionId": "sess_85cf134e-d72a-4832-8ca9-c503a3d886bb",
+        "timestamp": 1796381002991
+      },
+      {
+        "executionId": "0ef8a96b-ec99-49d1-a615-430a97e02445",
+        "chatSessionId": "sess_85cf134e-d72a-4832-8ca9-c503a3d886bb",
+        "timestamp": 1796381268303
+      }
+    ],
+    "4.1 `Architecture.astro` und `ArchitectureTile.astro` mit Daten aus den Collections, Linkstruktur ohne JS (R1.1, R1.4, R1.6)": [
+      {
+        "executionId": "0ef8a96b-ec99-49d1-a615-430a97e02445",
+        "chatSessionId": "sess_85cf134e-d72a-4832-8ca9-c503a3d886bb",
+        "timestamp": 1796378994936
+      },
+      {
+        "executionId": "0ef8a96b-ec99-49d1-a615-430a97e02445",
+        "chatSessionId": "sess_85cf134e-d72a-4832-8ca9-c503a3d886bb",
+        "timestamp": 1796381271777
+      },
+      {
+        "executionId": "0ef8a96b-ec99-49d1-a615-430a97e02445",
+        "chatSessionId": "sess_85cf134e-d72a-4832-8ca9-c503a3d886bb",
+        "timestamp": 1796381336082
+      }
+    ],
+    "4.2 `architecture.ts`: Hervorhebung verwandter Kacheln bei Hover/Fokus, Detail-Panel, Tastaturbedienung (R1.2, R1.5)": [
+      {
+        "executionId": "0ef8a96b-ec99-49d1-a615-430a97e02445",
+        "chatSessionId": "sess_85cf134e-d72a-4832-8ca9-c503a3d886bb",
+        "timestamp": 1796378994999
+      },
+      {
+        "executionId": "0ef8a96b-ec99-49d1-a615-430a97e02445",
+        "chatSessionId": "sess_85cf134e-d72a-4832-8ca9-c503a3d886bb",
+        "timestamp": 1796381339250
+      },
+      {
+        "executionId": "0ef8a96b-ec99-49d1-a615-430a97e02445",
+        "chatSessionId": "sess_85cf134e-d72a-4832-8ca9-c503a3d886bb",
+        "timestamp": 1796381404675
+      }
+    ],
+    "4.3 Responsives Layout (Mobil gestapelt, Akkordeon) und `prefers-reduced-motion` (R1.5)": [
+      {
+        "executionId": "0ef8a96b-ec99-49d1-a615-430a97e02445",
+        "chatSessionId": "sess_85cf134e-d72a-4832-8ca9-c503a3d886bb",
+        "timestamp": 1796378995052
+      },
+      {
+        "executionId": "0ef8a96b-ec99-49d1-a615-430a97e02445",
+        "chatSessionId": "sess_85cf134e-d72a-4832-8ca9-c503a3d886bb",
+        "timestamp": 1796381408073
+      },
+      {
+        "executionId": "0ef8a96b-ec99-49d1-a615-430a97e02445",
+        "chatSessionId": "sess_85cf134e-d72a-4832-8ca9-c503a3d886bb",
+        "timestamp": 1796381657639
+      }
+    ],
+    "4.4 Querschnitt „Souveränität“ in der Zeichnung (R6)": [
+      {
+        "executionId": "0ef8a96b-ec99-49d1-a615-430a97e02445",
+        "chatSessionId": "sess_85cf134e-d72a-4832-8ca9-c503a3d886bb",
+        "timestamp": 1796378995117
+      },
+      {
+        "executionId": "0ef8a96b-ec99-49d1-a615-430a97e02445",
+        "chatSessionId": "sess_85cf134e-d72a-4832-8ca9-c503a3d886bb",
+        "timestamp": 1796381661005
+      },
+      {
+        "executionId": "0ef8a96b-ec99-49d1-a615-430a97e02445",
+        "chatSessionId": "sess_85cf134e-d72a-4832-8ca9-c503a3d886bb",
+        "timestamp": 1796381956092
+      }
+    ],
+    "5.1 `RohrpostBanner.astro` mit Problem/Lösung und externem Link (R2.1, R2.4)": [
+      {
+        "executionId": "0ef8a96b-ec99-49d1-a615-430a97e02445",
+        "chatSessionId": "sess_85cf134e-d72a-4832-8ca9-c503a3d886bb",
+        "timestamp": 1796378995183
+      },
+      {
+        "executionId": "0ef8a96b-ec99-49d1-a615-430a97e02445",
+        "chatSessionId": "sess_85cf134e-d72a-4832-8ca9-c503a3d886bb",
+        "timestamp": 1796381959765
+      },
+      {
+        "executionId": "0ef8a96b-ec99-49d1-a615-430a97e02445",
+        "chatSessionId": "sess_85cf134e-d72a-4832-8ca9-c503a3d886bb",
+        "timestamp": 1796385024961
+      }
+    ],
+    "5.2 Hervorhebung der Memory-Kachel mit Rohrpost-Badge (R2.2)": [
+      {
+        "executionId": "0ef8a96b-ec99-49d1-a615-430a97e02445",
+        "chatSessionId": "sess_85cf134e-d72a-4832-8ca9-c503a3d886bb",
+        "timestamp": 1796378995248
+      },
+      {
+        "executionId": "0ef8a96b-ec99-49d1-a615-430a97e02445",
+        "chatSessionId": "sess_85cf134e-d72a-4832-8ca9-c503a3d886bb",
+        "timestamp": 1796385027907
+      },
+      {
+        "executionId": "0ef8a96b-ec99-49d1-a615-430a97e02445",
+        "chatSessionId": "sess_85cf134e-d72a-4832-8ca9-c503a3d886bb",
+        "timestamp": 1796385060175
+      }
+    ],
+    "5.3 Inhalte `/rohrpost` und `/komponenten/memory` aus den rohrpost.io-Quellen schreiben (R2.3, R2.5)": [
+      {
+        "executionId": "0ef8a96b-ec99-49d1-a615-430a97e02445",
+        "chatSessionId": "sess_85cf134e-d72a-4832-8ca9-c503a3d886bb",
+        "timestamp": 1796378995371
+      },
+      {
+        "executionId": "0ef8a96b-ec99-49d1-a615-430a97e02445",
+        "chatSessionId": "sess_85cf134e-d72a-4832-8ca9-c503a3d886bb",
+        "timestamp": 1796385062997
+      },
+      {
+        "executionId": "0ef8a96b-ec99-49d1-a615-430a97e02445",
+        "chatSessionId": "sess_85cf134e-d72a-4832-8ca9-c503a3d886bb",
+        "timestamp": 1796385100225
+      }
+    ],
+    "5.4 `index.astro` zusammensetzen: Hero, Zeichnung, Rohrpost, Nutzen, Souveränität, Portfolio-Zeile, Call-to-Action (R1, R5, R12)": [
+      {
+        "executionId": "0ef8a96b-ec99-49d1-a615-430a97e02445",
+        "chatSessionId": "sess_85cf134e-d72a-4832-8ca9-c503a3d886bb",
+        "timestamp": 1796378995427
+      },
+      {
+        "executionId": "0ef8a96b-ec99-49d1-a615-430a97e02445",
+        "chatSessionId": "sess_85cf134e-d72a-4832-8ca9-c503a3d886bb",
+        "timestamp": 1796385104700
+      },
+      {
+        "executionId": "0ef8a96b-ec99-49d1-a615-430a97e02445",
+        "chatSessionId": "sess_85cf134e-d72a-4832-8ca9-c503a3d886bb",
+        "timestamp": 1796385155308
+      }
+    ],
+    "5.5 `LinkedInCta.astro` mit Text „Für Fragen schreiben Sie mich gerne auf LinkedIn an“ und Button, Link aus `site.ts`; Sekundär-Button im Hero (R12.1 bis R12.4)": [
+      {
+        "executionId": "0ef8a96b-ec99-49d1-a615-430a97e02445",
+        "chatSessionId": "sess_85cf134e-d72a-4832-8ca9-c503a3d886bb",
+        "timestamp": 1796378995498
+      },
+      {
+        "executionId": "0ef8a96b-ec99-49d1-a615-430a97e02445",
+        "chatSessionId": "sess_85cf134e-d72a-4832-8ca9-c503a3d886bb",
+        "timestamp": 1796385158892
+      },
+      {
+        "executionId": "0ef8a96b-ec99-49d1-a615-430a97e02445",
+        "chatSessionId": "sess_85cf134e-d72a-4832-8ca9-c503a3d886bb",
+        "timestamp": 1796385190221
+      }
+    ],
+    "5.6 CTA in der Markdown-Variante der Startseite ausgeben (R12.5)": [
+      {
+        "executionId": "0ef8a96b-ec99-49d1-a615-430a97e02445",
+        "chatSessionId": "sess_85cf134e-d72a-4832-8ca9-c503a3d886bb",
+        "timestamp": 1796378995564
+      },
+      {
+        "executionId": "0ef8a96b-ec99-49d1-a615-430a97e02445",
+        "chatSessionId": "sess_85cf134e-d72a-4832-8ca9-c503a3d886bb",
+        "timestamp": 1796385192905
+      },
+      {
+        "executionId": "0ef8a96b-ec99-49d1-a615-430a97e02445",
+        "chatSessionId": "sess_85cf134e-d72a-4832-8ca9-c503a3d886bb",
+        "timestamp": 1796385229147
+      }
+    ],
+    "6.1 `.md`-Endpoints für Kategorien, Komponenten und Seiten (R9.1)": [
+      {
+        "executionId": "0ef8a96b-ec99-49d1-a615-430a97e02445",
+        "chatSessionId": "sess_85cf134e-d72a-4832-8ca9-c503a3d886bb",
+        "timestamp": 1796378995650
+      },
+      {
+        "executionId": "0ef8a96b-ec99-49d1-a615-430a97e02445",
+        "chatSessionId": "sess_85cf134e-d72a-4832-8ca9-c503a3d886bb",
+        "timestamp": 1796385231901
+      },
+      {
+        "executionId": "0ef8a96b-ec99-49d1-a615-430a97e02445",
+        "chatSessionId": "sess_85cf134e-d72a-4832-8ca9-c503a3d886bb",
+        "timestamp": 1796385473044
+      }
+    ],
+    "6.2 `llms.txt` und `llms-full.txt` (R9.2)": [
+      {
+        "executionId": "0ef8a96b-ec99-49d1-a615-430a97e02445",
+        "chatSessionId": "sess_85cf134e-d72a-4832-8ca9-c503a3d886bb",
+        "timestamp": 1796378995713
+      },
+      {
+        "executionId": "0ef8a96b-ec99-49d1-a615-430a97e02445",
+        "chatSessionId": "sess_85cf134e-d72a-4832-8ca9-c503a3d886bb",
+        "timestamp": 1796385476127
+      },
+      {
+        "executionId": "0ef8a96b-ec99-49d1-a615-430a97e02445",
+        "chatSessionId": "sess_85cf134e-d72a-4832-8ca9-c503a3d886bb",
+        "timestamp": 1796385527429
+      }
+    ],
+    "6.3 `robots.txt` (KI-Crawler erlaubt) und Sitemap (R9.5)": [
+      {
+        "executionId": "0ef8a96b-ec99-49d1-a615-430a97e02445",
+        "chatSessionId": "sess_85cf134e-d72a-4832-8ca9-c503a3d886bb",
+        "timestamp": 1796378995768
+      },
+      {
+        "executionId": "0ef8a96b-ec99-49d1-a615-430a97e02445",
+        "chatSessionId": "sess_85cf134e-d72a-4832-8ca9-c503a3d886bb",
+        "timestamp": 1796385530474
+      },
+      {
+        "executionId": "0ef8a96b-ec99-49d1-a615-430a97e02445",
+        "chatSessionId": "sess_85cf134e-d72a-4832-8ca9-c503a3d886bb",
+        "timestamp": 1796385560005
+      }
+    ],
+    "7.1 `ConsentBanner.astro` und `consent.ts` mit Consent Mode v2 und nachgeladenem GA4 (R8.1, R8.2)": [
+      {
+        "executionId": "0ef8a96b-ec99-49d1-a615-430a97e02445",
+        "chatSessionId": "sess_85cf134e-d72a-4832-8ca9-c503a3d886bb",
+        "timestamp": 1796378995817
+      },
+      {
+        "executionId": "0ef8a96b-ec99-49d1-a615-430a97e02445",
+        "chatSessionId": "sess_85cf134e-d72a-4832-8ca9-c503a3d886bb",
+        "timestamp": 1796385562731
+      },
+      {
+        "executionId": "0ef8a96b-ec99-49d1-a615-430a97e02445",
+        "chatSessionId": "sess_85cf134e-d72a-4832-8ca9-c503a3d886bb",
+        "timestamp": 1796385630401
+      }
+    ],
+    "7.2 Widerruf über Footer-Link (R8.3)": [
+      {
+        "executionId": "0ef8a96b-ec99-49d1-a615-430a97e02445",
+        "chatSessionId": "sess_85cf134e-d72a-4832-8ca9-c503a3d886bb",
+        "timestamp": 1796378995878
+      },
+      {
+        "executionId": "0ef8a96b-ec99-49d1-a615-430a97e02445",
+        "chatSessionId": "sess_85cf134e-d72a-4832-8ca9-c503a3d886bb",
+        "timestamp": 1796385632988
+      },
+      {
+        "executionId": "0ef8a96b-ec99-49d1-a615-430a97e02445",
+        "chatSessionId": "sess_85cf134e-d72a-4832-8ca9-c503a3d886bb",
+        "timestamp": 1796385724239
+      }
+    ],
+    "7.3 Datenschutzerklärung und Impressum mit markierten Platzhaltern für persönliche Angaben (R7.3, R8.4)": [
+      {
+        "executionId": "0ef8a96b-ec99-49d1-a615-430a97e02445",
+        "chatSessionId": "sess_85cf134e-d72a-4832-8ca9-c503a3d886bb",
+        "timestamp": 1796378995930
+      },
+      {
+        "executionId": "0ef8a96b-ec99-49d1-a615-430a97e02445",
+        "chatSessionId": "sess_85cf134e-d72a-4832-8ca9-c503a3d886bb",
+        "timestamp": 1796385727996
+      },
+      {
+        "executionId": "0ef8a96b-ec99-49d1-a615-430a97e02445",
+        "chatSessionId": "sess_85cf134e-d72a-4832-8ca9-c503a3d886bb",
+        "timestamp": 1796385777196
+      }
+    ],
+    "8.1 `public/_headers` (Sicherheits-Header, CSP, `.md`-Content-Type) und `_redirects` (R10.3)": [
+      {
+        "executionId": "0ef8a96b-ec99-49d1-a615-430a97e02445",
+        "chatSessionId": "sess_85cf134e-d72a-4832-8ca9-c503a3d886bb",
+        "timestamp": 1796378995985
+      },
+      {
+        "executionId": "0ef8a96b-ec99-49d1-a615-430a97e02445",
+        "chatSessionId": "sess_85cf134e-d72a-4832-8ca9-c503a3d886bb",
+        "timestamp": 1796385780507
+      },
+      {
+        "executionId": "0ef8a96b-ec99-49d1-a615-430a97e02445",
+        "chatSessionId": "sess_85cf134e-d72a-4832-8ca9-c503a3d886bb",
+        "timestamp": 1796386279763
+      }
+    ],
+    "8.2 Deployment-Doku: Pages-Projekt, Build-Befehl, Env-Variablen, Domain, www-Redirect (R10.2, R10.4)": [
+      {
+        "executionId": "0ef8a96b-ec99-49d1-a615-430a97e02445",
+        "chatSessionId": "sess_85cf134e-d72a-4832-8ca9-c503a3d886bb",
+        "timestamp": 1796378996035
+      },
+      {
+        "executionId": "0ef8a96b-ec99-49d1-a615-430a97e02445",
+        "chatSessionId": "sess_85cf134e-d72a-4832-8ca9-c503a3d886bb",
+        "timestamp": 1796386282521
+      },
+      {
+        "executionId": "0ef8a96b-ec99-49d1-a615-430a97e02445",
+        "chatSessionId": "sess_85cf134e-d72a-4832-8ca9-c503a3d886bb",
+        "timestamp": 1796386355655
+      }
+    ],
+    "9.1 GitHub Actions: `astro check`, Build, Linkprüfung (R11.4)": [
+      {
+        "executionId": "0ef8a96b-ec99-49d1-a615-430a97e02445",
+        "chatSessionId": "sess_85cf134e-d72a-4832-8ca9-c503a3d886bb",
+        "timestamp": 1796378996084
+      },
+      {
+        "executionId": "0ef8a96b-ec99-49d1-a615-430a97e02445",
+        "chatSessionId": "sess_85cf134e-d72a-4832-8ca9-c503a3d886bb",
+        "timestamp": 1796386358938
+      },
+      {
+        "executionId": "0ef8a96b-ec99-49d1-a615-430a97e02445",
+        "chatSessionId": "sess_85cf134e-d72a-4832-8ca9-c503a3d886bb",
+        "timestamp": 1796387032092
+      }
+    ],
+    "9.2 Test: Jede Inhaltsseite hat ein `.md`, `llms.txt` ist vollständig (R9.1, R9.2)": [
+      {
+        "executionId": "0ef8a96b-ec99-49d1-a615-430a97e02445",
+        "chatSessionId": "sess_85cf134e-d72a-4832-8ca9-c503a3d886bb",
+        "timestamp": 1796378996148
+      },
+      {
+        "executionId": "0ef8a96b-ec99-49d1-a615-430a97e02445",
+        "chatSessionId": "sess_85cf134e-d72a-4832-8ca9-c503a3d886bb",
+        "timestamp": 1796387034899
+      },
+      {
+        "executionId": "0ef8a96b-ec99-49d1-a615-430a97e02445",
+        "chatSessionId": "sess_85cf134e-d72a-4832-8ca9-c503a3d886bb",
+        "timestamp": 1796389653851
+      }
+    ],
+    "9.3 Playwright-Smoketests und axe-Prüfung (R1, R7.4, R8.1)": [
+      {
+        "executionId": "0ef8a96b-ec99-49d1-a615-430a97e02445",
+        "chatSessionId": "sess_85cf134e-d72a-4832-8ca9-c503a3d886bb",
+        "timestamp": 1796378996197
+      },
+      {
+        "executionId": "0ef8a96b-ec99-49d1-a615-430a97e02445",
+        "chatSessionId": "sess_85cf134e-d72a-4832-8ca9-c503a3d886bb",
+        "timestamp": 1796389657009
+      },
+      {
+        "executionId": "06bb2fca-be47-4b8b-8a99-f8b834e115b3",
+        "chatSessionId": "sess_85cf134e-d72a-4832-8ca9-c503a3d886bb",
+        "timestamp": 1796398941269
+      }
+    ],
+    "9.4 Lighthouse CI mit Zielwerten (R11.3)": [
+      {
+        "executionId": "0ef8a96b-ec99-49d1-a615-430a97e02445",
+        "chatSessionId": "sess_85cf134e-d72a-4832-8ca9-c503a3d886bb",
+        "timestamp": 1796378996251
+      }
+    ],
+    "10.1 Offene Punkte aus requirements.md klären (URLs, GA-ID, Impressum, Branding)": [
+      {
+        "executionId": "0ef8a96b-ec99-49d1-a615-430a97e02445",
+        "chatSessionId": "sess_85cf134e-d72a-4832-8ca9-c503a3d886bb",
+        "timestamp": 1796378996305
+      }
+    ],
+    "10.2 Inhalte gegen Quellen prüfen (Rohrpost, rechtliche Aussagen mit Stand-Datum)": [
+      {
+        "executionId": "0ef8a96b-ec99-49d1-a615-430a97e02445",
+        "chatSessionId": "sess_85cf134e-d72a-4832-8ca9-c503a3d886bb",
+        "timestamp": 1796378996368
+      }
+    ],
+    "1. Projekt aufsetzen": [
+      {
+        "executionId": "0ef8a96b-ec99-49d1-a615-430a97e02445",
+        "chatSessionId": "sess_85cf134e-d72a-4832-8ca9-c503a3d886bb",
+        "timestamp": 1796379467569
+      }
+    ],
+    "2. Content-Modell": [
+      {
+        "executionId": "0ef8a96b-ec99-49d1-a615-430a97e02445",
+        "chatSessionId": "sess_85cf134e-d72a-4832-8ca9-c503a3d886bb",
+        "timestamp": 1796380539934
+      }
+    ],
+    "3. Layouts und Seiten": [
+      {
+        "executionId": "0ef8a96b-ec99-49d1-a615-430a97e02445",
+        "chatSessionId": "sess_85cf134e-d72a-4832-8ca9-c503a3d886bb",
+        "timestamp": 1796381268377
+      }
+    ],
+    "4. Architekturzeichnung": [
+      {
+        "executionId": "0ef8a96b-ec99-49d1-a615-430a97e02445",
+        "chatSessionId": "sess_85cf134e-d72a-4832-8ca9-c503a3d886bb",
+        "timestamp": 1796381956202
+      }
+    ],
+    "5. Rohrpost und Startseite": [
+      {
+        "executionId": "0ef8a96b-ec99-49d1-a615-430a97e02445",
+        "chatSessionId": "sess_85cf134e-d72a-4832-8ca9-c503a3d886bb",
+        "timestamp": 1796385229284
+      }
+    ],
+    "6. Markdown für LLMs": [
+      {
+        "executionId": "0ef8a96b-ec99-49d1-a615-430a97e02445",
+        "chatSessionId": "sess_85cf134e-d72a-4832-8ca9-c503a3d886bb",
+        "timestamp": 1796385560130
+      }
+    ],
+    "7. Analytics und Datenschutz": [
+      {
+        "executionId": "0ef8a96b-ec99-49d1-a615-430a97e02445",
+        "chatSessionId": "sess_85cf134e-d72a-4832-8ca9-c503a3d886bb",
+        "timestamp": 1796385777284
+      }
+    ],
+    "8. Cloudflare": [
+      {
+        "executionId": "0ef8a96b-ec99-49d1-a615-430a97e02445",
+        "chatSessionId": "sess_85cf134e-d72a-4832-8ca9-c503a3d886bb",
+        "timestamp": 1796386355733
+      }
+    ]
+  }
+}

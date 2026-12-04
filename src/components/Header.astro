@@ -1,0 +1,96 @@
+---
+import { getCollection } from 'astro:content';
+import { site, socialLinks } from '../config/site';
+
+const pages = (await getCollection('seiten', ({ data }) => data.nav === true)).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+const items = [
+  { href: '/', label: 'Startseite' },
+  ...pages.map((p) => ({ href: `/${p.id}/`, label: p.data.title })),
+];
+const normalize = (p: string) => (p.endsWith('/') ? p : `${p}/`);
+const current = normalize(Astro.url.pathname);
+---
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a class="site-header__brand" href="/" aria-label={`${site.name}, zur Startseite`}>{site.name}</a>
+    <nav class="site-header__nav" aria-label="Hauptnavigation">
+      <ul>
+        {items.map((i) => (
+          <li>
+            <a href={i.href} aria-current={normalize(i.href) === current ? 'page' : undefined}>{i.label}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+    <ul class="site-header__social" aria-label="Profile und Portfolio">
+      {socialLinks.map((l) => (
+        <li>
+          <a href={l.url} target="_blank" rel="noopener noreferrer">
+            {l.label}<span class="visually-hidden"> (externer Link, öffnet in neuem Tab)</span><span class="ext" aria-hidden="true">↗</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    border-bottom: 1px solid var(--color-border);
+    background: var(--color-bg);
+  }
+  .site-header__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2) var(--space-6);
+    padding-block: var(--space-3);
+  }
+  .site-header__brand {
+    font-weight: 700;
+    color: var(--color-text);
+    text-decoration: none;
+    margin-right: auto;
+  }
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1) var(--space-4);
+  }
+  .site-header__nav a,
+  .site-header__social a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    color: var(--color-text);
+    text-decoration: none;
+  }
+  .site-header__social a {
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+  }
+  .site-header a:hover {
+    text-decoration: underline;
+  }
+  a[aria-current='page'] {
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 0.3em;
+  }
+  .ext {
+    margin-left: 0.2em;
+  }
+  @media (max-width: 40rem) {
+    .site-header__brand {
+      flex-basis: 100%;
+    }
+    .site-header__social {
+      display: none; /* Social-Links stehen im Footer */
+    }
+  }
+</style>

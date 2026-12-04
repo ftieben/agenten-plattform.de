@@ -1,0 +1,5 @@
+# Cloudflare Pages unterstützt in _redirects keine Domain-Level-Redirects
+# (Quelle: https://developers.cloudflare.com/pages/configuration/redirects/).
+# Der Redirect www.agenten-plattform.de/* -> https://agenten-plattform.de/:splat (301)
+# wird daher als Cloudflare Redirect Rule (Single/Bulk Redirect) eingerichtet.
+# Siehe Deployment-Doku (Task 8.2).

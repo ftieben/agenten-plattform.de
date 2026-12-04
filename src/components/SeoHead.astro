@@ -1,0 +1,85 @@
+---
+import { site, socialLinks } from '../config/site';
+
+export type JsonLdKind = 'website' | 'article';
+
+export interface Props {
+  title: string;
+  description: string;
+  /** Pfad der Markdown-Variante, z. B. `/warum.md` (R9.3). */
+  markdownPath?: string;
+  /** `website`: WebSite + Person. `article`: zusätzlich TechArticle. */
+  jsonLd?: JsonLdKind;
+  /** Veröffentlichungs-/Änderungsdatum für TechArticle (ISO 8601). */
+  dateModified?: string;
+  /** Titel ohne Site-Suffix verwenden (Startseite). */
+  rawTitle?: boolean;
+}
+
+// TODO(Platzhalter): Autorenname bestätigen (Task 10.1).
+const AUTHOR_NAME = 'Frank Tieben';
+
+const { title, description, markdownPath, jsonLd = 'website', dateModified, rawTitle = false } =
+  Astro.props;
+
+const fullTitle = rawTitle || title === site.name ? title : `${title} | ${site.name}`;
+const canonical = new URL(Astro.url.pathname, site.url).href;
+const markdownUrl = markdownPath ? new URL(markdownPath, site.url).href : undefined;
+
+const personId = `${site.url}/#person`;
+const websiteId = `${site.url}/#website`;
+
+const person = {
+  '@type': 'Person',
+  '@id': personId,
+  name: AUTHOR_NAME,
+  url: site.url,
+  sameAs: socialLinks.map((l) => l.url),
+};
+const website = {
+  '@type': 'WebSite',
+  '@id': websiteId,
+  name: site.name,
+  url: site.url,
+  inLanguage: site.lang,
+  publisher: { '@id': personId },
+};
+const graph: Record<string, unknown>[] = [website, person];
+if (jsonLd === 'article') {
+  graph.push({
+    '@type': 'TechArticle',
+    headline: title,
+    description,
+    url: canonical,
+    inLanguage: site.lang,
+    author: { '@id': personId },
+    isPartOf: { '@id': websiteId },
+    mainEntityOfPage: canonical,
+    ...(dateModified ? { dateModified } : {}),
+  });
+}
+// "<" escapen, damit Inhalt nie das Script-Element beenden kann.
+const jsonLdString = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(
+  /</g,
+  '\\u003c',
+);
+---
+
+<title>{fullTitle}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonical} />
+{
+  markdownUrl && (
+    <link rel="alternate" type="text/markdown" href={markdownUrl} title="Markdown-Variante" />
+  )
+}
+
+<meta property="og:type" content={jsonLd === 'article' ? 'article' : 'website'} />
+<meta property="og:site_name" content={site.name} />
+<meta property="og:locale" content="de_DE" />
+<meta property="og:title" content={fullTitle} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+<meta name="twitter:card" content="summary" />
+
+<script type="application/ld+json" set:html={jsonLdString} />

@@ -1,0 +1,42 @@
+---
+import { getCollection, render } from 'astro:content';
+import ContentLayout from '../../layouts/ContentLayout.astro';
+
+export async function getStaticPaths() {
+  const kategorien = await getCollection('kategorien');
+  return kategorien.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const komponenten = (await getCollection('komponenten'))
+  .filter((k) => k.data.kategorie.id === entry.id)
+  .sort((a, b) => a.data.order - b.data.order);
+---
+
+<ContentLayout
+  title={entry.data.title}
+  description={entry.data.kurz}
+  markdownPath={`/kategorien/${entry.id}.md`}
+  jsonLd="article"
+  breadcrumbs={[{ label: 'Start', href: '/' }, { label: entry.data.title }]}
+>
+  <h1>{entry.data.title}</h1>
+  <p class="lead">{entry.data.kurz}</p>
+  <Content />
+  {
+    komponenten.length > 0 && (
+      <section aria-labelledby="komponenten-heading">
+        <h2 id="komponenten-heading">Komponenten</h2>
+        <ul class="card-list">
+          {komponenten.map((k) => (
+            <li>
+              <a href={`/komponenten/${k.id}`}>{k.data.title}</a>
+              <p>{k.data.kurz}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )
+  }
+</ContentLayout>

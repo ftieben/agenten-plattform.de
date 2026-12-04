@@ -1,0 +1,111 @@
+---
+import { getCollection } from 'astro:content';
+import ArchitectureTile from './ArchitectureTile.astro';
+
+const kategorien = (await getCollection('kategorien')).sort((a, b) => a.data.order - b.data.order);
+const komponenten = await getCollection('komponenten');
+
+const ebenen = kategorien.map((k) => ({
+  kategorie: k,
+  items: komponenten
+    .filter((c) => c.data.kategorie.id === k.id)
+    .sort((a, b) => a.data.order - b.data.order),
+}));
+---
+<div class="architecture" data-architecture>
+  {ebenen.map(({ kategorie, items }) => (
+    <section
+      class="layer"
+      role="group"
+      aria-labelledby={`ebene-${kategorie.id}`}
+      data-kategorie={kategorie.id}
+    >
+      <header class="layer__head">
+        <h3 id={`ebene-${kategorie.id}`} class="layer__title">
+          <a href={`/kategorien/${kategorie.id}`}>{kategorie.data.title}</a>
+        </h3>
+        <p class="layer__kurz">{kategorie.data.kurz}</p>
+      </header>
+      <div class="layer__tiles">
+        {items.map((c) => (
+          <ArchitectureTile
+            slug={c.id}
+            title={c.data.title}
+            kurz={c.data.kurz}
+            related={c.data.verwandt.map((v) => v.id)}
+            standards={c.data.standards}
+            highlight={c.data.highlight}
+          />
+        ))}
+      </div>
+    </section>
+  ))}
+</div>
+<script>
+  import '../scripts/architecture';
+</script>
+<style>
+  .architecture :global(.arch-panel) {
+    padding: var(--space-4);
+    background: var(--color-surface-raised);
+    border: 1px solid var(--color-border-strong);
+    border-radius: var(--radius);
+  }
+  .architecture :global(.arch-panel > *) {
+    margin: 0 0 var(--space-2);
+  }
+  .architecture :global(.arch-panel__title) {
+    font-size: var(--text-lg);
+  }
+  .architecture :global(.arch-panel__hint),
+  .architecture :global(.arch-panel__meta) {
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+  }
+  .architecture :global(.tile[data-active]) {
+    border-color: var(--color-accent);
+    outline: 2px solid var(--color-accent);
+    outline-offset: 1px;
+  }
+  .architecture :global(.tile[data-related-active]) {
+    border-color: var(--color-accent);
+    border-style: dashed;
+    background: var(--color-highlight-bg);
+  }
+  .architecture[data-has-active] :global(.tile:not([data-active]):not([data-related-active])) {
+    opacity: 0.6;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .architecture :global(.tile) {
+      transition: none;
+    }
+  }
+  .architecture {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+  }
+  .layer {
+    padding: var(--space-4);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+  }
+  .layer__head {
+    margin-bottom: var(--space-3);
+  }
+  .layer__title {
+    margin: 0;
+    font-size: var(--text-xl);
+  }
+  .layer__kurz {
+    margin: 0;
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+  }
+  .layer__tiles {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+    gap: var(--space-3);
+  }
+</style>

@@ -1,0 +1,89 @@
+---
+import { getCollection, getEntry, render } from 'astro:content';
+import ContentLayout from '../../layouts/ContentLayout.astro';
+
+export async function getStaticPaths() {
+  const komponenten = await getCollection('komponenten');
+  return komponenten.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const kategorie = await getEntry(entry.data.kategorie);
+const verwandt = (
+  await Promise.all(entry.data.verwandt.map((ref) => getEntry(ref)))
+).filter((v) => v !== undefined);
+const { standards, souveraenitaet, extern, highlight } = entry.data;
+---
+
+<ContentLayout
+  title={entry.data.title}
+  description={entry.data.kurz}
+  markdownPath={`/komponenten/${entry.id}.md`}
+  jsonLd="article"
+  breadcrumbs={[
+    { label: 'Start', href: '/' },
+    { label: kategorie!.data.title, href: `/kategorien/${kategorie!.id}` },
+    { label: entry.data.title },
+  ]}
+>
+  <h1>{entry.data.title}</h1>
+  <p class="lead">{entry.data.kurz}</p>
+
+  <dl class="meta-list">
+    <dt>Kategorie</dt>
+    <dd><a href={`/kategorien/${kategorie!.id}`}>{kategorie!.data.title}</a></dd>
+    {
+      standards.length > 0 && (
+        <>
+          <dt>Standards</dt>
+          <dd>{standards.join(', ')}</dd>
+        </>
+      )
+    }
+    <dt>Souveränität</dt>
+    <dd>{souveraenitaet}</dd>
+    {
+      extern && (
+        <>
+          <dt>Extern</dt>
+          <dd>
+            <a href={extern.url} target="_blank" rel="noopener noreferrer">
+              {extern.label} <span aria-hidden="true">↗</span>
+              <span class="visually-hidden">(öffnet in neuem Tab)</span>
+            </a>
+          </dd>
+        </>
+      )
+    }
+  </dl>
+
+  {
+    highlight === 'rohrpost' && (
+      <aside class="note-rohrpost" aria-label="Hinweis zu Rohrpost">
+        <p>
+          Referenzimplementierung: <strong>Rohrpost</strong> ist ein Langzeitgedächtnis für KI auf
+          eigener Hardware. <a href="/rohrpost">Mehr zu Rohrpost</a>
+        </p>
+      </aside>
+    )
+  }
+
+  <Content />
+
+  {
+    verwandt.length > 0 && (
+      <section aria-labelledby="verwandt-heading">
+        <h2 id="verwandt-heading">Verwandte Komponenten</h2>
+        <ul class="card-list">
+          {verwandt.map((v) => (
+            <li>
+              <a href={`/komponenten/${v.id}`}>{v.data.title}</a>
+              <p>{v.data.kurz}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )
+  }
+</ContentLayout>

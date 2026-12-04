@@ -1,17 +1,15 @@
 # Agenten-Plattform.de
 
-Statische, interaktive Webseite über den Aufbau von Agenten-Plattformen, zugeschnitten auf den deutschen Markt (Souveränität, Datenschutz, Compliance). Die Startseite zeigt eine interaktive Architekturzeichnung. Jede Komponente und Kategorie erhält eine eigene Unterseite. Die Seite dient zugleich als Portfolio.
+Statische, interaktive Webseite über den Aufbau von Agenten-Plattformen, zugeschnitten auf den deutschen Markt (Souveränität, Datenschutz, Compliance). Die Startseite zeigt eine interaktive Architekturzeichnung. Jede Komponente und Kategorie hat eine eigene Unterseite, jede Seite zusätzlich eine Markdown-Variante (`.md`, `llms.txt`) für LLMs. Die Seite dient zugleich als Portfolio.
 
 ## Technik
 
-- [Astro](https://astro.build) mit statischem Output (`output: 'static'`)
-- Sitemap über `@astrojs/sitemap`
-- Hosting auf Cloudflare
-- Inhalte sollen zusätzlich als Markdown für LLMs bereitstehen
+- [Astro](https://astro.build) mit statischem Output, Content Collections, Sitemap (`@astrojs/sitemap`)
+- Hosting auf Cloudflare Pages, siehe [docs/deployment.md](docs/deployment.md)
 
 ## Voraussetzungen
 
-- Node.js ab Version 20
+- Node.js `>=22.23.4` (von Astro 7 verlangt)
 - pnpm
 
 ## Entwicklung
@@ -24,15 +22,32 @@ pnpm preview    # Build lokal ansehen
 pnpm check      # Typen und Astro-Prüfung
 ```
 
+Optional: `PUBLIC_GA_ID=G-XXXXXXXXXX` in `.env` setzen, um Consent-Banner und Google Analytics lokal zu testen. Ohne die Variable entfallen beide.
+
 ## Projektstruktur
 
 ```text
-src/pages/    Seiten und Routen
-src/config/   Seitenweite Konfiguration (site.ts)
-public/       Statische Dateien
-input.md      Ursprüngliche Projektidee
+src/content/kategorien/   Kategorien (build, run, govern, optimize, souveraenitaet)
+src/content/komponenten/  Komponenten der Architektur, je eine Datei
+src/content/seiten/       Freie Seiten (warum, rohrpost, impressum, datenschutz, ...)
+src/content.config.ts     Schema der Collections
+src/pages/                Routen, .md-Endpoints, llms.txt
+src/components/           Astro-Komponenten (Architekturzeichnung, Banner, CTA)
+src/layouts/              Layouts
+src/scripts/              Client-Skripte (Architektur-Interaktion, Consent)
+src/config/site.ts        Seitenweite Konfiguration (Name, URL, Social-Links, GA-ID)
+public/                   robots.txt, _headers, _redirects, Favicon
+docs/deployment.md        Deployment auf Cloudflare
 ```
 
-## Status
+## Inhalte hinzufügen
 
-Frühe Phase. Die Startseite und die Unterseiten sind noch nicht umgesetzt.
+- **Komponente:** Datei in `src/content/komponenten/` anlegen. Frontmatter gemäß `src/content.config.ts`, mit `kategorie` als Verweis auf eine Kategorie und optional `verwandt` auf andere Komponenten. Seite, Kachel in der Zeichnung, `.md`-Variante und Eintrag in `llms.txt` entstehen automatisch.
+- **Kategorie:** Datei in `src/content/kategorien/`.
+- **Freie Seite:** Datei in `src/content/seiten/`. Sie ist unter `/<dateiname>` erreichbar.
+
+Danach `pnpm check` und `pnpm build` ausführen. Der Build bricht bei ungültigem Frontmatter oder fehlenden Verweisen ab.
+
+## Deployment
+
+Siehe [docs/deployment.md](docs/deployment.md): Cloudflare Pages, Umgebungsvariablen, Domain, www-Redirect, Checkliste vor Go-live.

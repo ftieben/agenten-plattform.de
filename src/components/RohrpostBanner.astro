@@ -1,0 +1,105 @@
+---
+const steps = [
+  { name: 'Capture', text: 'Interaktionen mit der KI werden als Kapseln erfasst.' },
+  { name: 'Transport', text: 'Kapseln werden zugestellt und bleiben wiederabspielbar.' },
+  { name: 'Distill', text: 'Aus Rohdaten wird durchsuchbares Wissen in einem Graphen.' },
+  { name: 'Recall', text: 'Das Relevante kommt als kompakte Zusammenfassung zurück.' },
+];
+---
+
+<section class="rohrpost" aria-labelledby="rohrpost-title">
+  <div class="container">
+    <p class="rohrpost__badge">Rohrpost</p>
+    <h2 id="rohrpost-title">Wer Tokens ausgibt, soll das Wissen behalten</h2>
+
+    <div class="rohrpost__grid">
+      <div>
+        <h3>Das Problem</h3>
+        <p>
+          Ohne Gedächtnis beginnt jede Sitzung bei null. Architektur und frühere Entscheidungen müssen erneut
+          erklärt werden, Erkenntnisse gehen verloren, sobald das Kontextfenster schließt. Die dafür
+          ausgegebenen Tokens sind danach verfallen.
+        </p>
+      </div>
+      <div>
+        <h3>Die Lösung</h3>
+        <p>
+          Rohrpost ist ein Langzeitgedächtnis für KI-Assistenten und Agenten, das auf eigener Infrastruktur
+          laufen kann.
+        </p>
+        <ol class="rohrpost__steps">
+          {
+            steps.map((s) => (
+              <li>
+                <strong>{s.name}:</strong> {s.text}
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+    </div>
+
+    <p class="rohrpost__actions">
+      <a class="button" href="https://rohrpost.io/" target="_blank" rel="noopener noreferrer">
+        Zu rohrpost.io <span aria-hidden="true">↗</span>
+        <span class="visually-hidden">(externe Seite, öffnet in neuem Tab)</span>
+      </a>
+      <a href="/rohrpost">Mehr zu Rohrpost auf dieser Seite</a>
+    </p>
+  </div>
+</section>
+
+<style>
+  .rohrpost {
+    background: var(--color-highlight-bg);
+    border-block: 2px solid var(--color-highlight);
+    padding-block: var(--space-12);
+  }
+  .rohrpost__badge {
+    display: inline-block;
+    margin: 0 0 var(--space-2);
+    padding: var(--space-1) var(--space-3);
+    border: 2px solid var(--color-highlight);
+    border-radius: var(--radius-sm);
+    color: var(--color-highlight);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .rohrpost h2 {
+    color: var(--color-highlight);
+  }
+  .rohrpost__grid {
+    display: grid;
+    gap: var(--space-8);
+  }
+  @media (min-width: 48rem) {
+    .rohrpost__grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  .rohrpost h3 {
+    color: var(--color-text);
+  }
+  .rohrpost__steps {
+    padding-left: var(--space-6);
+  }
+  .rohrpost__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-4) var(--space-6);
+    margin: var(--space-6) 0 0;
+  }
+  .rohrpost .button {
+    background: var(--color-highlight);
+    border-color: var(--color-highlight);
+    color: var(--color-highlight-bg);
+    gap: var(--space-2);
+  }
+  .rohrpost .button:hover {
+    background: var(--color-text);
+    border-color: var(--color-text);
+    color: var(--color-bg);
+  }
+</style>

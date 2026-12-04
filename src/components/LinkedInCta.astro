@@ -1,0 +1,31 @@
+---
+import { site } from '../config/site';
+---
+<section class="cta" aria-labelledby="cta-title">
+  <div class="container cta__inner">
+    <h2 id="cta-title" class="cta__text">Für Fragen schreiben Sie mich gerne auf LinkedIn an</h2>
+    <a class="button" href={site.social.linkedin.url} target="_blank" rel="noopener noreferrer">
+      Auf LinkedIn schreiben <span aria-hidden="true">↗</span>
+      <span class="visually-hidden">(externe Seite, öffnet in neuem Tab)</span>
+    </a>
+  </div>
+</section>
+<style>
+  .cta {
+    background: var(--color-surface);
+    border-top: 4px solid var(--color-accent, var(--color-link));
+    border-bottom: 1px solid var(--color-border);
+    padding-block: var(--space-12);
+  }
+  .cta__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-6);
+  }
+  .cta__text {
+    margin: 0;
+    font-size: var(--text-xl);
+  }
+</style>

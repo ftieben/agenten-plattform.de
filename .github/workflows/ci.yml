@@ -1,0 +1,40 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      - name: Astro check (inkl. Content-Schema-Validierung)
+        run: pnpm check
+
+      - name: Build
+        run: pnpm build
+
+      - name: Tests (Consent, Markdown/llms.txt gegen dist/)
+        run: pnpm test
+
+      - name: Linkprüfung
+        run: pnpm check:links
+      - name: Playwright-Browser installieren
+        run: pnpm exec playwright install --with-deps chromium
+      - name: E2E-Builds (mit und ohne PUBLIC_GA_ID)
+        run: pnpm build:e2e
+      - name: E2E-Tests (Smoke, axe, Consent)
+        run: pnpm test:e2e

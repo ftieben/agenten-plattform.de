@@ -8,8 +8,11 @@
   },
   "scripts": {
     "dev": "astro dev",
+    "check:stand": "node scripts/check-stand-datum.mjs",
+    "prebuild": "node scripts/check-stand-datum.mjs",
     "build": "astro build",
     "preview": "astro preview",
+    "deploy": "pnpm build && pnpm dlx wrangler pages deploy dist --project-name=agenten-plattform-de",
     "check": "astro check",
     "check:links": "node scripts/check-links.mjs",
     "test": "node --test tests/consent-revoke.test.ts tests/llm-markdown.test.ts",

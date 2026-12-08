@@ -23,6 +23,14 @@ export const site = {
     medium: { label: 'Medium', url: 'https://medium.com/@PLATZHALTER' },
     tieben: { label: 'tieben.biz', url: 'https://tieben.biz' },
   },
+  /** Externe Verweise. `stackitGuru` ist inoffiziell und ein eigenes Angebot des Autors. */
+  externe: {
+    stackitGuru: {
+      url: 'https://stackit.guru/',
+      label: 'stackit.guru',
+      beschreibung: 'Inoffizielle STACKIT-Tutorials und Anleitungen',
+    },
+  },
   /** GA4-Mess-ID, zur Build-Zeit aus PUBLIC_GA_ID. Leer = Banner und Skript entfallen. */
   gaId: (import.meta.env.PUBLIC_GA_ID ?? '').trim(),
 } as const;

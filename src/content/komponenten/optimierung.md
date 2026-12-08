@@ -3,6 +3,7 @@ title: "Optimierung"
 kategorie: optimize
 kurz: "Gezielte Verbesserung von Qualität, Kosten und Geschwindigkeit auf Basis von Messdaten."
 order: 4
+gruppe: "Beobachten und Verbessern"
 verwandt: [evaluation, observability, modelle]
 standards: ["OpenTelemetry"]
 souveraenitaet: "Modellwechsel und Eigenbetrieb sind Hebel, die nur bei portabler Architektur offenstehen."

@@ -5,45 +5,184 @@ import ArchitectureTile from './ArchitectureTile.astro';
 const kategorien = (await getCollection('kategorien')).sort((a, b) => a.data.order - b.data.order);
 const komponenten = await getCollection('komponenten');
 
-const ebenen = kategorien.map((k) => ({
-  kategorie: k,
-  items: komponenten
+const ebenen = kategorien.map((k) => {
+  const items = komponenten
     .filter((c) => c.data.kategorie.id === k.id)
-    .sort((a, b) => a.data.order - b.data.order),
-}));
+    .sort((a, b) => a.data.order - b.data.order);
+  const gruppen: { name?: string; items: typeof items }[] = [];
+  for (const c of items) {
+    const name = c.data.gruppe;
+    let g = gruppen.find((x) => x.name === name);
+    if (!g) {
+      g = { name, items: [] };
+      gruppen.push(g);
+    }
+    g.items.push(c);
+  }
+  return { kategorie: k, gruppen };
+});
+const QUER = 'souveraenitaet';
+const hauptEbenen = ebenen.filter((e) => e.kategorie.id !== QUER);
+const querEbene = ebenen.find((e) => e.kategorie.id === QUER);
 ---
 <div class="architecture" data-architecture>
-  {ebenen.map(({ kategorie, items }) => (
+  <div class="architecture__layers">
+  {hauptEbenen.map(({ kategorie, gruppen }) => (
     <section
       class="layer"
       role="group"
       aria-labelledby={`ebene-${kategorie.id}`}
       data-kategorie={kategorie.id}
     >
-      <header class="layer__head">
-        <h3 id={`ebene-${kategorie.id}`} class="layer__title">
-          <a href={`/kategorien/${kategorie.id}`}>{kategorie.data.title}</a>
-        </h3>
-        <p class="layer__kurz">{kategorie.data.kurz}</p>
-      </header>
-      <div class="layer__tiles">
-        {items.map((c) => (
-          <ArchitectureTile
-            slug={c.id}
-            title={c.data.title}
-            kurz={c.data.kurz}
-            related={c.data.verwandt.map((v) => v.id)}
-            standards={c.data.standards}
-            highlight={c.data.highlight}
-          />
-        ))}
-      </div>
+      <h3 id={`ebene-${kategorie.id}`} class="layer__title">
+        <a href={`/kategorien/${kategorie.id}`}>{kategorie.data.title}</a>
+      </h3>
+      {gruppen.map((g) => (
+        <div class="layer__group">
+          {g.name && <h4 class="layer__subtitle">{g.name}</h4>}
+          <div class="layer__tiles">
+            {g.items.map((c) => (
+              <ArchitectureTile
+                slug={c.id}
+                title={c.data.title}
+                kurz={c.data.kurz}
+                related={c.data.verwandt.map((v) => v.id)}
+                standards={c.data.standards}
+                highlight={c.data.highlight}
+                badge={c.data.badge}
+              />
+            ))}
+          </div>
+        </div>
+      ))}
+    </section>
+  ))}
+  </div>
+  {querEbene && [querEbene].map(({ kategorie, gruppen }) => (
+    <section
+      class="layer layer--quer"
+      role="group"
+      aria-labelledby={`ebene-${kategorie.id}`}
+      data-kategorie={kategorie.id}
+    >
+      <h3 id={`ebene-${kategorie.id}`} class="layer__title">
+        <a href={`/kategorien/${kategorie.id}`}>{kategorie.data.title}</a>
+      </h3>
+      {gruppen.map((g) => (
+        <div class="layer__group">
+          {g.name && <h4 class="layer__subtitle">{g.name}</h4>}
+          <div class="layer__tiles">
+            {g.items.map((c) => (
+              <ArchitectureTile
+                slug={c.id}
+                title={c.data.title}
+                kurz={c.data.kurz}
+                related={c.data.verwandt.map((v) => v.id)}
+                standards={c.data.standards}
+                highlight={c.data.highlight}
+                badge={c.data.badge}
+              />
+            ))}
+          </div>
+        </div>
+      ))}
     </section>
   ))}
 </div>
+<ul class="arch-legend" aria-label="Legende">
+  <li><span class="arch-legend__pill" data-badge-type="referenz">Referenz</span> Referenzimplementierung (rohrpost.io, Eigeninteresse)</li>
+  <li><span class="arch-legend__pill" data-badge-type="eu">EU</span> Angebot mit Herkunft oder Hosting in der EU</li>
+  <li><span class="arch-legend__pill" data-badge-type="neu">Neu</span> Neu aufgenommene Komponente</li>
+</ul>
+<div
+  id="product-panel"
+  class="config-panel"
+  role="region"
+  hidden
+></div>
 <script>
   import '../scripts/architecture';
+  import '../scripts/relations';
+  import '../scripts/configurator/index';
 </script>
+<style>
+  .config-panel {
+    margin-top: var(--space-4);
+    padding: var(--space-4);
+    background: var(--color-surface-raised);
+    border: 1px solid var(--color-border-strong);
+    border-radius: var(--radius);
+  }
+  /* R1.8: Mobil als Inline-Akkordeon über die volle Breite des Kachelrasters. */
+  .config-panel[data-inline] {
+    grid-column: 1 / -1;
+    margin-top: 0;
+    min-width: 0;
+  }
+  .config-panel:focus-within {
+    border-color: var(--color-accent);
+  }
+  .architecture :global(.tile) {
+    position: relative;
+  }
+  .architecture :global(.tile__count) {
+    position: absolute;
+    top: -0.6rem;
+    left: 0.75rem;
+    min-width: 1.5rem;
+    padding: 0 var(--space-1);
+    border-radius: 999px;
+    background: var(--color-accent);
+    color: var(--color-bg);
+    font-size: var(--text-sm);
+    font-weight: 700;
+    line-height: 1.5rem;
+    text-align: center;
+  }
+  .architecture :global(.tile[data-selected]) {
+    border-color: var(--color-accent);
+    border-width: 2px;
+    background: color-mix(in srgb, var(--color-accent) 12%, var(--arch-tile-bg));
+  }
+  .architecture :global(.tile[data-selected]:not([data-highlight='rohrpost'])) {
+    flex-direction: column;
+    gap: var(--space-1);
+  }
+  .architecture :global(.tile[data-selected][data-highlight='rohrpost']) {
+    flex-direction: column;
+    gap: var(--space-1);
+    background: var(--color-highlight-bg);
+  }
+  .architecture :global(.tile__chips) {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.25rem;
+    max-width: 100%;
+  }
+  .architecture :global(.tile__chip) {
+    max-width: 100%;
+    padding: 0 0.5rem;
+    border-radius: 999px;
+    border: 1px solid var(--color-accent);
+    background: var(--color-surface-raised);
+    color: var(--color-text);
+    font-size: 0.75rem;
+    line-height: 1.25rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .architecture :global(.tile__chip--more) {
+    background: var(--color-accent);
+    color: var(--color-bg);
+    font-weight: 700;
+  }
+  .architecture :global(.tile[aria-expanded='true']) {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 1px;
+  }
+</style>
 <style>
   .architecture :global(.arch-panel) {
     padding: var(--space-4);
@@ -80,32 +219,204 @@ const ebenen = kategorien.map((k) => ({
       transition: none;
     }
   }
+  .architecture :global(.arch-relations) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+    z-index: 2;
+    --arch-line: #4f46e5;
+  }
+  .architecture :global(.arch-relations path) {
+    fill: none;
+    stroke: var(--arch-line);
+    stroke-width: 2;
+    stroke-dasharray: 6 4;
+    stroke-linecap: round;
+    animation: arch-line-in 0.25s ease-out;
+  }
+  .architecture :global(.arch-relations circle) {
+    fill: var(--arch-line);
+  }
+  @keyframes arch-line-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .architecture :global(.arch-relations path) {
+      animation: none;
+    }
+  }
+  @media (prefers-color-scheme: dark) {
+    .architecture :global(.arch-relations) {
+      --arch-line: #c7d2fe;
+    }
+  }
+  .architecture,
+  .arch-legend {
+    --arch-badge-fg: #ffffff;
+    --arch-badge-referenz: #9a4a06;
+    --arch-badge-eu: #1d4ed8;
+    --arch-badge-neu: #047857;
+  }
   .architecture {
+    position: relative;
+    --arch-blue: #2563eb;
+    --arch-violet: #7c3aed;
+    --arch-layer-bg: #ffffff;
+    --arch-tile-bg: #e8f0fe;
+    --arch-tile-border: #bcd0f7;
+    --arch-subtitle: #4f46e5;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-3);
+    padding: var(--space-3);
+    border-radius: 2rem;
+    background: linear-gradient(135deg, var(--arch-blue), var(--arch-violet));
+  }
+  @media (prefers-color-scheme: dark) {
+    .architecture {
+      --arch-blue: #1e3a8a;
+      --arch-violet: #5b21b6;
+      --arch-layer-bg: #121923;
+      --arch-tile-bg: #1f2b3f;
+      --arch-tile-border: #3a4d6e;
+      --arch-subtitle: #a5b4fc;
+    }
+    .architecture,
+    .arch-legend {
+      --arch-badge-fg: #0b1220;
+      --arch-badge-referenz: #fbbf24;
+      --arch-badge-eu: #8db4ff;
+      --arch-badge-neu: #6ee7b7;
+    }
+  }
+  .architecture__layers {
     display: flex;
     flex-direction: column;
-    gap: var(--space-6);
+    gap: var(--space-3);
+    min-width: 0;
+  }
+  @media (min-width: 64rem) {
+    .architecture {
+      grid-template-columns: minmax(0, 1fr) 14rem;
+      align-items: stretch;
+    }
+    .layer--quer {
+      padding-inline: var(--space-3);
+    }
+    .layer--quer .layer__tiles {
+      grid-template-columns: minmax(0, 1fr);
+    }
   }
   .layer {
-    padding: var(--space-4);
-    background: var(--color-surface);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius);
-  }
-  .layer__head {
-    margin-bottom: var(--space-3);
+    padding: var(--space-4) var(--space-6) var(--space-6);
+    background: var(--arch-layer-bg);
+    border-radius: 1.5rem;
   }
   .layer__title {
-    margin: 0;
+    margin: 0 0 var(--space-4);
     font-size: var(--text-xl);
+    text-align: center;
   }
-  .layer__kurz {
-    margin: 0;
-    font-size: var(--text-sm);
-    color: var(--color-text-muted);
+  .layer__group + .layer__group {
+    margin-top: var(--space-6);
+  }
+  .layer__subtitle {
+    margin: 0 0 var(--space-3);
+    font-size: var(--text-base);
+    font-weight: 600;
+    color: var(--arch-subtitle);
+    text-align: center;
+  }
+  .architecture > * {
+    min-width: 0;
   }
   .layer__tiles {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
-    gap: var(--space-3);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-4) var(--space-3);
   }
+  /* Schmaler Desktop: Seitenleiste und Innenabstände verkleinern, damit Kacheln nicht zu schmal werden. */
+  @media (min-width: 64rem) and (max-width: 79.99rem) {
+    .architecture {
+      grid-template-columns: minmax(0, 1fr) 11rem;
+    }
+    .layer {
+      padding-inline: var(--space-4);
+    }
+    .layer__tiles {
+      gap: var(--space-4) var(--space-2);
+    }
+    .architecture :global(.tile) {
+      padding-inline: var(--space-2);
+    }
+  }
+  /* Tablet: Querschnitt als Balken unter den Ebenen, 3 Spalten ab 48rem, sonst 2. */
+  @media (max-width: 63.99rem) {
+    .layer__tiles {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 47.99rem) {
+    .architecture :global(.arch-relations) {
+      display: none;
+    }
+    .layer__tiles {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  /* Mobil: Ebenen gestapelt, Rahmen, Container und Kacheln bleiben erhalten. */
+  @media (max-width: 39.99rem) {
+    .layer__tiles {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .architecture {
+      padding: var(--space-2);
+      gap: var(--space-2);
+      border-radius: 1.5rem;
+    }
+    .architecture__layers {
+      gap: var(--space-2);
+    }
+    .layer {
+      padding: var(--space-3) var(--space-3) var(--space-4);
+      border-radius: 1.25rem;
+    }
+    .layer__title {
+      margin-bottom: var(--space-3);
+    }
+    .architecture :global(.tile) {
+      min-height: 3.25rem;
+    }
+    /* Einspaltig fallen Linien auf eine Gerade zusammen und sagen nichts aus. */
+    .architecture :global(.arch-relations) {
+      display: none;
+    }
+  }
+  .arch-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-6);
+    margin: var(--space-3) 0 0;
+    padding: 0;
+    list-style: none;
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+  }
+  .arch-legend__pill {
+    display: inline-block;
+    margin-right: var(--space-1);
+    padding: 0 0.6rem;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    line-height: 1.3rem;
+    color: var(--arch-badge-fg);
+  }
+  .arch-legend__pill[data-badge-type='referenz'] { background: var(--arch-badge-referenz); }
+  .arch-legend__pill[data-badge-type='eu'] { background: var(--arch-badge-eu); }
+  .arch-legend__pill[data-badge-type='neu'] { background: var(--arch-badge-neu); }
 </style>

@@ -3,6 +3,7 @@ title: "Wissen & RAG"
 kategorie: build
 kurz: "Anreicherung von Antworten mit Unternehmenswissen durch Suche in Dokumenten und Datenquellen."
 order: 7
+gruppe: "Tools, Wissen und andere Agenten"
 verwandt: [memory, modelle, tools-konnektoren]
 standards: ["MCP", "OpenAPI"]
 souveraenitaet: "Unternehmenswissen verlässt die eigene Umgebung nur, wenn Index und Modell extern betrieben werden."

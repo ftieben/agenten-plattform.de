@@ -64,10 +64,18 @@ test.describe('Startseite (Desktop)', () => {
     await expect(tiles.filter({ has: page.locator('xpath=self::*[@data-active]') })).toHaveCount(1);
   });
 
-  test('Enter auf fokussierter Kachel navigiert zur Unterseite', async ({ page }) => {
+  // Haupt-Spec R1.3 (angepasst): Einfacher Klick oder Enter öffnet das Produktpanel,
+  // Strg-/Cmd-Klick und der Direktlink navigieren zur Unterseite.
+  test('Enter auf fokussierter Kachel öffnet das Panel, Direktlink navigiert zur Unterseite', async ({ page }) => {
     await page.goto('/');
     await page.locator('a.tile[data-slug="gateway"]').focus();
     await page.keyboard.press('Enter');
+    await expect(page).toHaveURL(/\/$/);
+    await expect(page.locator('#product-panel')).toBeVisible();
+    await expect(page.locator('#product-panel [data-panel-heading]')).toHaveText('Gateway');
+
+    const href = await page.locator('a.tile[data-slug="gateway"]').getAttribute('href');
+    await page.goto(href!);
     await expect(page).toHaveURL(/\/komponenten\/gateway\/?$/);
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
   });
@@ -110,13 +118,16 @@ test.describe('Startseite (Mobil)', () => {
     expect(overflow).toBe(false);
   });
 
-  // design.md: "Detail als Inline-Akkordeon". Im Code (Architecture.astro/architecture.ts) ist
-  // kein Akkordeon-Button mit aria-expanded umgesetzt; bis dahin als fixme markiert.
-  test.fixme('Akkordeon-Button hat aria-expanded', async ({ page }) => {
+  // Die Kachel ist der Akkordeon-Schalter (a.tile mit aria-expanded/aria-controls), das Panel folgt inline.
+  test('Akkordeon-Kachel hat aria-expanded und aria-controls', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 800 });
     await page.goto('/');
-    const toggle = page.locator('[data-architecture] button[aria-expanded]').first();
+    const toggle = page.locator('[data-architecture] a.tile[data-slug]').first();
+    await toggle.hover(); // lädt das Panel-Modul
     await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+    await expect(toggle).toHaveAttribute('aria-controls', 'product-panel');
     await toggle.click();
     await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+    await expect(page.locator('#product-panel')).toBeVisible();
   });
 });

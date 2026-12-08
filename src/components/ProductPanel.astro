@@ -1,0 +1,148 @@
+---
+import { getCollection } from 'astro:content';
+import { getProdukteFuerKomponente, LIZENZ_LABEL, HERKUNFT_LABEL } from '../lib/produkte';
+import { site } from '../config/site';
+
+const komponenten = (await getCollection('komponenten')).sort((a, b) => a.data.order - b.data.order);
+const panels = await Promise.all(
+  komponenten.map(async (c) => ({ c, produkte: await getProdukteFuerKomponente(c.id) })),
+);
+const kategorien = await getCollection('kategorien');
+const alleProdukte = await getCollection('produkte');
+// Katalog für den Export (R3). Inline, keine externen Aufrufe.
+const exportCatalog = {
+  layers: kategorien.map((k) => ({ id: k.id, title: k.data.title, order: k.data.order })),
+  komponenten: komponenten.map((c) => ({
+    id: c.id,
+    title: c.data.title,
+    kategorie: c.data.kategorie.id,
+    order: c.data.order,
+    ...(c.data.gruppe ? { gruppe: c.data.gruppe } : {}),
+    ...(c.data.badge ? { badge: c.data.badge } : {}),
+    verwandt: c.data.verwandt.map((v) => v.id),
+  })),
+  produkte: alleProdukte.map((p) => ({
+    id: p.id,
+    title: p.data.title,
+    komponenten: p.data.komponenten.map((k) => k.id),
+  })),
+};
+// "<" maskieren, damit der JSON-Block nie ein Tag beenden kann.
+const exportCatalogJson = JSON.stringify(exportCatalog).replace(/</g, '\\u003c');
+
+// Katalog für den Prompt-Generator (R4). Inline, keine externen Aufrufe.
+// Ebenen und Komponenten stehen im Export-Katalog, hier nur Produktdetails und Vorlagen.
+const vorlagen = await getCollection('prompt-vorlagen');
+const templates = {
+  basis: vorlagen.find((v) => v.data.typ === 'basis')?.body ?? '',
+  plattform: Object.fromEntries(
+    vorlagen.filter((v) => v.data.typ === 'plattform' && v.data.ziel).map((v) => [v.data.ziel, v.body ?? '']),
+  ),
+  iac: Object.fromEntries(
+    vorlagen.filter((v) => v.data.typ === 'iac' && v.data.iac).map((v) => [v.data.iac, v.body ?? '']),
+  ),
+  anforderungen: Object.fromEntries(
+    vorlagen
+      .filter((v) => v.data.typ === 'anforderung')
+      .map((v) => [v.id.split('/').pop(), { order: v.data.order, body: v.body ?? '' }]),
+  ),
+};
+const promptCatalog = {
+  produkte: alleProdukte.map((p) => ({
+    id: p.id,
+    title: p.data.title,
+    komponenten: p.data.komponenten.map((k) => k.id),
+    anbieter: p.data.anbieter,
+    lizenz: p.data.lizenz,
+    herkunft: p.data.herkunft,
+    deploy: p.data.deploy,
+  })),
+  templates,
+  stackitGuru: site.externe.stackitGuru,
+};
+const promptCatalogJson = JSON.stringify(promptCatalog).replace(/</g, '\\u003c');
+---
+<script type="application/json" data-export-catalog set:html={exportCatalogJson} />
+<script type="application/json" data-prompt-catalog set:html={promptCatalogJson} />
+<div class="product-panels" hidden data-product-panels>
+  {
+    panels.map(({ c, produkte }) => (
+      <template data-panel-for={c.id}>
+        <h3 class="product-panel__title" tabindex="-1" data-panel-heading>{c.data.title}</h3>
+        <p class="product-panel__kurz">{c.data.kurz}</p>
+        <p>
+          <a href={`/komponenten/${c.id}`}>Zur Seite „{c.data.title}“</a>
+        </p>
+        {produkte.length > 0 ? (
+          <fieldset class="product-panel__fieldset">
+            <legend>Produkte für {c.data.title}</legend>
+            <ul class="product-panel__items">
+              {produkte.map((p) => {
+                const inputId = `prod-${c.id}-${p.id}`;
+                return (
+                  <li class="product-panel__item" data-highlight={p.data.highlight}>
+                    <input type="checkbox" id={inputId} name="produkt" value={p.id} data-product={p.id} />
+                    <label for={inputId}>
+                      <strong>{p.data.title}</strong>
+                      {p.data.highlight === 'rohrpost' && <span class="product-badge">Referenz</span>}
+                      {p.data.eigeninteresse && (
+                        <span class="product-badge product-badge--interest">
+                          Eigenes Angebot des Autors
+                        </span>
+                      )}
+                      <span class="product-panel__meta">
+                        {p.data.anbieter} · {LIZENZ_LABEL[p.data.lizenz]} ·{' '}
+                        {p.data.herkunft.map((h) => HERKUNFT_LABEL[h]).join(', ')}
+                      </span>
+                    </label>
+                    <a href={p.data.url} target="_blank" rel="noopener noreferrer">
+                      Website <span class="visually-hidden">von {p.data.title}</span>
+                      <span aria-hidden="true">↗</span>
+                      <span class="visually-hidden">(öffnet in neuem Tab)</span>
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
+          </fieldset>
+        ) : (
+          <p>Für diese Komponente sind noch keine Produkte hinterlegt.</p>
+        )}
+      </template>
+    ))
+  }
+</div>
+<style is:global>
+  .product-panel__fieldset {
+    margin: 0;
+    padding: var(--space-3);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+  }
+  .product-panel__items {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: var(--space-2);
+    grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr));
+  }
+  .product-panel__item {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0 var(--space-2);
+    align-items: start;
+  }
+  .product-panel__item > a {
+    grid-column: 2;
+    font-size: var(--text-sm);
+  }
+  .product-panel__item[data-highlight] label strong {
+    color: var(--color-accent);
+  }
+  .product-panel__meta {
+    display: block;
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+  }
+</style>

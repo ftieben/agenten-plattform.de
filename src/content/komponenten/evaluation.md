@@ -3,6 +3,7 @@ title: "Evaluation"
 kategorie: optimize
 kurz: "Systematisches Messen der Qualität von Agenten anhand von Testfällen und Bewertungskriterien."
 order: 1
+gruppe: "Testen und Bewerten"
 verwandt: [simulation, observability, optimierung]
 standards: ["OpenTelemetry"]
 souveraenitaet: "Testdaten aus dem Betrieb sind oft vertraulich und sollten in kontrollierter Umgebung bleiben."

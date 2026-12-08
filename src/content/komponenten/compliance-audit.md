@@ -3,6 +3,7 @@ title: "Compliance & Audit"
 kategorie: govern
 kurz: "Nachweisbare Protokolle, Freigaben und Berichte für Prüfungen und regulatorische Anforderungen."
 order: 7
+gruppe: "Schutz und Nachweis"
 verwandt: [policy, registry, observability]
 standards: ["OpenTelemetry", "ISO/IEC 42001", "ISO/IEC 27001"]
 souveraenitaet: "Nachweise im eigenen Zugriff erleichtern Prüfungen, ohne von Berichten eines Anbieters abzuhängen."

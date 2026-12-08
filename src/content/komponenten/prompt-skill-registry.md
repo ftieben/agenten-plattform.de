@@ -3,6 +3,7 @@ title: "Prompt- & Skill-Registry"
 kategorie: build
 kurz: "Versionierte Ablage für Prompts, Anweisungen und wiederverwendbare Fähigkeiten von Agenten."
 order: 8
+gruppe: "Agenten bauen"
 verwandt: [registry, agent-framework, memory]
 standards: ["MCP", "Open Knowledge Format"]
 souveraenitaet: "Offene Formate machen Prompts und Skills portabel und unabhängig von einer Plattform."

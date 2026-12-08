@@ -3,6 +3,7 @@ title: "Modelle (proprietär & Open Weights)"
 kategorie: build
 kurz: "Sprachmodelle als Denkkern der Agenten, als proprietäre Dienste oder mit offenen Gewichten."
 order: 3
+gruppe: "Modelle und Inferenz"
 verwandt: [inferenz, agent-framework, offenheit-portabilitaet]
 standards: ["ONNX", "OpenAI-kompatible API"]
 souveraenitaet: "Open-Weights-Modelle lassen sich selbst betreiben und verringern die Abhängigkeit von Anbietern."

@@ -3,6 +3,7 @@ title: "Agent-zu-Agent-Kommunikation (A2A)"
 kategorie: build
 kurz: "Protokolle, mit denen Agenten verschiedener Teams oder Anbieter sicher zusammenarbeiten."
 order: 6
+gruppe: "Tools, Wissen und andere Agenten"
 verwandt: [identitaet, gateway, registry, tools-konnektoren]
 standards: ["A2A", "OAuth 2.1", "JSON-RPC"]
 souveraenitaet: "Offene Protokolle erlauben Zusammenarbeit über Anbietergrenzen hinweg ohne Bindung an ein Ökosystem."

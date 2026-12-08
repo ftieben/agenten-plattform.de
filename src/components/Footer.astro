@@ -6,6 +6,7 @@ const all = await getCollection('seiten');
 const legal = ['impressum', 'datenschutz']
   .map((id) => all.find((p) => p.id === id))
   .filter((p): p is NonNullable<typeof p> => Boolean(p));
+const guru = site.externe.stackitGuru;
 const year = new Date().getFullYear();
 ---
 <footer class="site-footer">
@@ -19,6 +20,16 @@ const year = new Date().getFullYear();
             </a>
           </li>
         ))}
+      </ul>
+    </nav>
+    <nav aria-label="Weiterführende Angebote">
+      <ul>
+        <li>
+          <a href={guru.url} target="_blank" rel="noopener">
+            {guru.label}<span class="visually-hidden"> (externer Link, öffnet in neuem Tab)</span><span class="ext" aria-hidden="true">↗</span>
+          </a>
+          <span class="site-footer__note">&nbsp;inoffizielle STACKIT-Tutorials, eigenes Angebot des Autors</span>
+        </li>
       </ul>
     </nav>
     <nav aria-label="Rechtliches">
@@ -77,6 +88,15 @@ const year = new Date().getFullYear();
   }
   .ext {
     margin-left: 0.2em;
+  }
+  li:has(.site-footer__note) {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .site-footer__note {
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
   }
   .site-footer__copy {
     margin: 0;

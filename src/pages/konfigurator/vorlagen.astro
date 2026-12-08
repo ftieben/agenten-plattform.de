@@ -1,0 +1,70 @@
+---
+import ContentLayout from '../../layouts/ContentLayout.astro';
+import { ALLOWED_PLACEHOLDERS } from '../../lib/templates';
+import {
+  PLACEHOLDER_DOC,
+  VORLAGEN_DESCRIPTION,
+  VORLAGEN_PATH,
+  VORLAGEN_TITLE,
+  getVorlagenGruppen,
+} from '../../lib/vorlagen';
+
+const gruppen = await getVorlagenGruppen();
+---
+
+<ContentLayout
+  title={VORLAGEN_TITLE}
+  description={VORLAGEN_DESCRIPTION}
+  markdownPath={`${VORLAGEN_PATH}.md`}
+  breadcrumbs={[{ label: 'Start', href: '/' }, { label: 'Prompt-Vorlagen' }]}
+>
+  <h1>{VORLAGEN_TITLE}</h1>
+  <p class="lead">{VORLAGEN_DESCRIPTION}</p>
+  <p>
+    Der Prompt entsteht deterministisch aus diesen Vorlagen, ohne LLM-Aufruf. Platzhalter haben die Form
+    <code>{'{{name}}'}</code>.
+  </p>
+
+  <h2 id="platzhalter">Platzhalter</h2>
+  <dl class="meta-list">
+    {
+      ALLOWED_PLACEHOLDERS.map((p) => (
+        <>
+          <dt>
+            <code>{`{{${p}}}`}</code>
+          </dt>
+          <dd>{PLACEHOLDER_DOC[p]}</dd>
+        </>
+      ))
+    }
+  </dl>
+
+  {
+    gruppen.map((g) => (
+      <section aria-labelledby={`typ-${g.typ}`}>
+        <h2 id={`typ-${g.typ}`}>{g.label}</h2>
+        {g.items.map((item) => (
+          <section aria-labelledby={`v-${item.id.replace('/', '-')}`}>
+            <h3 id={`v-${item.id.replace('/', '-')}`}>{item.title}</h3>
+            <p>
+              Quelle: <code>{item.quelle}</code>
+              {item.placeholders.length > 0 && (
+                <>
+                  {' '}
+                  · Platzhalter:{' '}
+                  {item.placeholders.map((p, i) => (
+                    <>
+                      {i > 0 && ', '}
+                      <code>{`{{${p}}}`}</code>
+                    </>
+                  ))}
+                </>
+              )}
+            </p>
+            <pre tabindex="0"><code>{item.body}</code></pre>
+          </section>
+        ))}
+      </section>
+    ))
+  }
+</ContentLayout>

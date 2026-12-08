@@ -3,6 +3,7 @@ title: "Agent Runtime"
 kategorie: run
 kurz: "Laufzeitumgebung, die Agenten zuverlässig ausführt, skaliert und überwacht."
 order: 1
+gruppe: "Ausführung"
 verwandt: [sessions, sandbox, observability, agent-framework]
 standards: ["OpenTelemetry", "OCI-Container", "Kubernetes"]
 souveraenitaet: "Die Runtime bestimmt, wo Agenten und ihre Daten laufen, und lässt sich in der EU oder On-Prem betreiben."

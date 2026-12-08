@@ -1,0 +1,209 @@
+---
+// Dialog für den Prompt-Generator (R4.1, R4.3). Das Markup ist statisch und ohne JavaScript verborgen.
+// Die Logik lädt erst bei `configurator:prompt` (scripts/configurator/prompt-dialog.ts).
+import { getCollection } from 'astro:content';
+import { site } from '../config/site';
+
+const guru = site.externe.stackitGuru;
+
+const ANFORDERUNG_LABEL: Record<string, string> = {
+  datenresidenz: 'Datenresidenz in der EU bzw. Region',
+  verschluesselung: 'Verschlüsselung (im Ruhezustand und bei der Übertragung)',
+  mandanten: 'Mandantentrennung',
+  ha: 'Hochverfügbarkeit',
+};
+
+const anforderungen = (await getCollection('prompt-vorlagen'))
+  .filter((v) => v.data.typ === 'anforderung')
+  .map((v) => {
+    const id = v.id.split('/').pop() as string;
+    return { id, order: v.data.order, label: ANFORDERUNG_LABEL[id] ?? id };
+  })
+  .sort((a, b) => a.order - b.order || a.id.localeCompare(b.id));
+
+const ziele = [
+  { value: 'kubernetes', label: 'Kubernetes' },
+  { value: 'gcp', label: 'Google Cloud (GCP)' },
+  { value: 'aws', label: 'Amazon Web Services (AWS)' },
+  { value: 'stackit', label: 'STACKIT' },
+];
+---
+<dialog class="prompt-dialog" aria-labelledby="prompt-dialog-title" data-prompt-dialog>
+  <form method="dialog" class="prompt-dialog__form">
+    <h2 id="prompt-dialog-title">Prompt erzeugen</h2>
+    <p class="prompt-dialog__intro">
+      Der Prompt entsteht in Ihrem Browser. Es wird nichts gesendet. Prüfen Sie das Ergebnis vor dem Einsatz.
+    </p>
+
+    <div class="prompt-dialog__grid">
+      <fieldset>
+        <legend>Zielplattform</legend>
+        {
+          ziele.map((z) => (
+            <label>
+              <input type="radio" name="ziel" value={z.value} /> {z.label}
+            </label>
+          ))
+        }
+      </fieldset>
+
+      <fieldset data-iac-fieldset>
+        <legend>Werkzeug</legend>
+        <!-- Optionen je Zielplattform per Skript -->
+      </fieldset>
+
+      <div class="prompt-dialog__field">
+        <label for="prompt-region">Region</label>
+        <input type="text" id="prompt-region" name="region" maxlength="64" autocomplete="off" />
+      </div>
+
+      <div class="prompt-dialog__field">
+        <label for="prompt-umgebung">Umgebung</label>
+        <select id="prompt-umgebung" name="umgebung">
+          <option value="dev">dev</option>
+          <option value="stage">stage</option>
+          <option value="prod">prod</option>
+        </select>
+      </div>
+
+      <div class="prompt-dialog__field">
+        <label for="prompt-betriebsmodell">Betriebsmodell</label>
+        <select id="prompt-betriebsmodell" name="betriebsmodell">
+          <option value="gemischt">Gemischt</option>
+          <option value="gemanagt">Möglichst gemanagt</option>
+          <option value="selbst-betrieben">Möglichst selbst betrieben</option>
+        </select>
+      </div>
+
+      <fieldset>
+        <legend>Anforderungen</legend>
+        {
+          anforderungen.map((a) => (
+            <label>
+              <input type="checkbox" name="anforderung" value={a.id} /> {a.label}
+            </label>
+          ))
+        }
+      </fieldset>
+    </div>
+
+    <div class="prompt-dialog__field">
+      <label for="prompt-freitext">Eigene Anforderungen (Freitext)</label>
+      <textarea id="prompt-freitext" name="freitext" rows="3" maxlength="4000"></textarea>
+    </div>
+
+    <p class="prompt-dialog__guru-hint" data-guru-hint hidden>
+      Praxisanleitungen zu STACKIT (CLI, Kubernetes, Object Storage, Datenbanken):
+      <a href={guru.url} target="_blank" rel="noopener">{guru.label}<span class="visually-hidden"> (öffnet in neuem Tab)</span></a>
+      <span class="prompt-dialog__guru-flag">(inoffiziell, eigenes Angebot des Autors)</span>
+    </p>
+
+    <label class="prompt-dialog__guru" data-guru-option hidden>
+      <input type="checkbox" name="stackit-guru" checked /> Verweis auf stackit.guru einfügen
+    </label>
+
+    <div class="prompt-dialog__field">
+      <label for="prompt-output">Prompt (bearbeitbar)</label>
+      <textarea id="prompt-output" name="ausgabe" rows="14" spellcheck="false" data-prompt-output></textarea>
+    </div>
+    <p class="prompt-dialog__status" role="status" aria-live="polite" data-prompt-status></p>
+    <p class="prompt-dialog__status" role="status" aria-live="polite" data-prompt-notice></p>
+
+    <div class="prompt-dialog__actions">
+      <button type="button" class="button" data-prompt-copy>Kopieren</button>
+      <button type="button" class="button button--secondary" data-prompt-download>Als Markdown herunterladen</button>
+      <button type="button" class="button button--secondary" data-prompt-reset hidden>Zurücksetzen auf generierten Text</button>
+      <button type="submit" class="button button--secondary">Schließen</button>
+    </div>
+  </form>
+</dialog>
+<style is:global>
+  .prompt-dialog {
+    width: min(52rem, calc(100vw - 2rem));
+    max-height: calc(100vh - 2rem);
+    padding: var(--space-4);
+    border: 1px solid var(--color-border-strong);
+    border-radius: var(--radius);
+    background: var(--color-surface-raised);
+    color: var(--color-text);
+  }
+  .prompt-dialog::backdrop {
+    background: rgb(0 0 0 / 0.5);
+  }
+  .prompt-dialog h2 {
+    margin: 0 0 var(--space-2);
+    font-size: var(--text-lg);
+  }
+  .prompt-dialog__intro {
+    margin: 0 0 var(--space-3);
+    font-size: var(--text-sm, 0.875rem);
+    color: var(--color-text-muted);
+  }
+  .prompt-dialog__grid {
+    display: grid;
+    gap: var(--space-3);
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+    margin-bottom: var(--space-3);
+  }
+  .prompt-dialog fieldset {
+    margin: 0;
+    padding: var(--space-3);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+  }
+  .prompt-dialog fieldset label {
+    display: block;
+    margin-block: var(--space-1);
+  }
+  .prompt-dialog__field {
+    display: grid;
+    gap: var(--space-1);
+    margin-bottom: var(--space-3);
+  }
+  .prompt-dialog__field input[type='text'],
+  .prompt-dialog__field select,
+  .prompt-dialog__field textarea {
+    width: 100%;
+    font: inherit;
+    color: inherit;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border-strong);
+    border-radius: var(--radius);
+    padding: var(--space-2);
+    box-sizing: border-box;
+  }
+  .prompt-dialog textarea[data-prompt-output] {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: var(--text-sm, 0.875rem);
+  }
+  .prompt-dialog__guru {
+    display: block;
+    margin-bottom: var(--space-3);
+  }
+  .prompt-dialog__guru-hint {
+    margin: 0 0 var(--space-2);
+    padding: var(--space-2) var(--space-3);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    font-size: var(--text-sm, 0.875rem);
+  }
+  .prompt-dialog__guru-flag {
+    color: var(--color-text-muted);
+  }
+  .prompt-dialog__guru[hidden] {
+    display: none;
+  }
+  .prompt-dialog__status {
+    min-height: 1.5em;
+    margin: 0 0 var(--space-3);
+    font-size: var(--text-sm, 0.875rem);
+  }
+  .prompt-dialog [hidden] {
+    display: none;
+  }
+  .prompt-dialog__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+</style>

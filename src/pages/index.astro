@@ -1,6 +1,9 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Architecture from '../components/Architecture.astro';
+import SelectionBar from '../components/SelectionBar.astro';
+import ProductPanel from '../components/ProductPanel.astro';
+import PromptDialog from '../components/PromptDialog.astro';
 import RohrpostBanner from '../components/RohrpostBanner.astro';
 import LinkedInCta from '../components/LinkedInCta.astro';
 import { site, socialLinks } from '../config/site';
@@ -48,6 +51,9 @@ const nutzen = [
     <div class="container">
       <h2 id="architektur-title">Die Architektur im Überblick</h2>
       <Architecture />
+      <SelectionBar />
+      <ProductPanel />
+      <PromptDialog />
     </div>
   </section>
 

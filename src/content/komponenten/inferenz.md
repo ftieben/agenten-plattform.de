@@ -3,6 +3,7 @@ title: "Modell-Inferenz"
 kategorie: build
 kurz: "Infrastruktur, die Modelle ausführt und über eine einheitliche Schnittstelle bereitstellt."
 order: 4
+gruppe: "Modelle und Inferenz"
 verwandt: [modelle, gateway, hosting-datenresidenz]
 standards: ["OpenAI-kompatible API", "OpenTelemetry"]
 souveraenitaet: "Eigener Inferenzbetrieb in der EU oder On-Prem hält Prompts und Antworten unter eigener Kontrolle."

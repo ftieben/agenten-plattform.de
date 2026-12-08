@@ -3,6 +3,7 @@ title: "Gateway"
 kategorie: govern
 kurz: "Zentraler Zugangspunkt für Modelle, Tools und Agenten mit Zugriffskontrolle, Limits und Protokollierung."
 order: 1
+gruppe: "Zugriff und Steuerung"
 verwandt: [identitaet, policy, inferenz, tools-konnektoren]
 standards: ["OAuth 2.1", "OpenTelemetry", "MCP"]
 souveraenitaet: "Ein Gateway erzwingt zentral, welche Ziele und Anbieter Agenten erreichen dürfen."

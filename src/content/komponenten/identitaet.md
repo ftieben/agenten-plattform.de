@@ -3,6 +3,7 @@ title: "Identität"
 kategorie: govern
 kurz: "Eigene, überprüfbare Identitäten für Agenten und delegierte Rechte im Namen von Nutzern."
 order: 2
+gruppe: "Zugriff und Steuerung"
 verwandt: [policy, gateway, a2a]
 standards: ["OAuth 2.1", "OpenID Connect", "SPIFFE"]
 souveraenitaet: "Eigene Identitätsverwaltung hält Zugriffsentscheidungen in der Hand der Organisation."

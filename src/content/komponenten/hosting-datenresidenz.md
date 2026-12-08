@@ -3,6 +3,7 @@ title: "Hosting & Datenresidenz"
 kategorie: souveraenitaet
 kurz: "Wo Daten und Workloads liegen und welchem Recht sie unterliegen."
 order: 1
+badge: eu
 verwandt: [betriebsmodelle, inferenz, memory]
 standards: ["ISO/IEC 27001", "EU-Cloud-Zertifizierungen"]
 souveraenitaet: "Datenresidenz in der EU ist eine Voraussetzung, aber nicht allein ausreichend für Souveränität."

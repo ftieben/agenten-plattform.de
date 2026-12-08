@@ -3,6 +3,7 @@ title: "Agent-Framework & SDK"
 kategorie: build
 kurz: "Bibliotheken, mit denen Agenten, Werkzeugaufrufe und Abläufe in Code definiert werden."
 order: 1
+gruppe: "Agenten bauen"
 verwandt: [tools-konnektoren, runtime, modelle]
 standards: ["MCP", "A2A", "OpenAPI"]
 souveraenitaet: "Offene Frameworks mit freier Lizenz verringern die Abhängigkeit von einzelnen Anbietern."

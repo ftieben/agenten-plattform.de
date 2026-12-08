@@ -41,6 +41,8 @@ Der Betrieb im eigenen Rechenzentrum oder auf eigener Hardware hält Daten volls
 
 Anbieter mit Rechenzentren in der EU und europäischer Rechtsträgerschaft vereinfachen die Einhaltung von Datenresidenz-Vorgaben. Achten Sie auf Vertragsform (Auftragsverarbeitung), Standorte aller Unterauftragnehmer und darauf, ob Support- oder Administrationszugriffe aus Drittländern möglich sind.
 
+Wer auf [STACKIT](https://stackit.com/de) setzt, findet Praxisanleitungen zu CLI, Kubernetes, Object Storage und Datenbanken auf [stackit.guru](https://stackit.guru/). Das ist ein inoffizielles, eigenes Angebot des Autors dieser Seite und kein Angebot von STACKIT.
+
 ## Quellen
 
 - [DSGVO, Verordnung (EU) 2016/679](https://eur-lex.europa.eu/eli/reg/2016/679/oj)

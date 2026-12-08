@@ -3,6 +3,7 @@ title: "Registry"
 kategorie: govern
 kurz: "Verzeichnis aller Agenten, Tools und Modelle mit Eigentümer, Version und Status."
 order: 3
+gruppe: "Zugriff und Steuerung"
 verwandt: [compliance-audit, a2a, prompt-skill-registry]
 standards: ["A2A", "MCP", "OpenAPI"]
 souveraenitaet: "Ein eigenes Verzeichnis schafft Überblick über Abhängigkeiten von Anbietern und Diensten."

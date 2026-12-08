@@ -3,6 +3,7 @@ title: "Sessions"
 kategorie: run
 kurz: "Verwaltung von Gesprächs- und Arbeitssitzungen mit Zustand und Kontext."
 order: 2
+gruppe: "Zustand und Gedächtnis"
 verwandt: [runtime, memory, identitaet]
 standards: ["OpenTelemetry", "OAuth 2.1"]
 souveraenitaet: "Sitzungsdaten enthalten oft personenbezogene Inhalte, ihr Speicherort sollte bewusst gewählt werden."

@@ -1,0 +1,84 @@
+---
+import { getProdukteFuerKomponente, LIZENZ_LABEL, HERKUNFT_LABEL } from '../lib/produkte';
+interface Props {
+  komponente: string;
+  titel: string;
+}
+const { komponente, titel } = Astro.props;
+const produkte = await getProdukteFuerKomponente(komponente);
+const headingId = `produkte-${komponente}`;
+---
+{
+  produkte.length > 0 && (
+    <section aria-labelledby={headingId} class="product-list">
+      <h2 id={headingId}>Produkte für {titel}</h2>
+      <p class="product-list__hint">
+        Alphabetisch sortiert, ohne bezahlte Platzierung. Angaben ohne Gewähr.
+      </p>
+      <ul class="product-list__items">
+        {produkte.map((p) => (
+          <li class="product-list__item" data-highlight={p.data.highlight}>
+            <strong>{p.data.title}</strong>
+            {p.data.highlight === 'rohrpost' && <span class="product-badge">Referenz</span>}
+            {p.data.eigeninteresse && (
+              <span class="product-badge product-badge--interest">Eigenes Angebot des Autors</span>
+            )}
+            <dl class="product-list__meta">
+              <dt>Anbieter</dt>
+              <dd>{p.data.anbieter}</dd>
+              <dt>Lizenz</dt>
+              <dd>{LIZENZ_LABEL[p.data.lizenz]}</dd>
+              <dt>Herkunft</dt>
+              <dd>{p.data.herkunft.map((h) => HERKUNFT_LABEL[h]).join(', ')}</dd>
+            </dl>
+            <a href={p.data.url} target="_blank" rel="noopener noreferrer">
+              Zur Website von {p.data.title} <span aria-hidden="true">↗</span>
+              <span class="visually-hidden">(öffnet in neuem Tab)</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+}
+<style>
+  .product-list__hint {
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+  }
+  .product-list__items {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: var(--space-3);
+    grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+  }
+  .product-list__item {
+    padding: var(--space-3);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+  }
+  .product-list__item[data-highlight] {
+    border-color: var(--color-accent);
+  }
+  .product-list__meta {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0 var(--space-2);
+    margin: var(--space-2) 0;
+    font-size: var(--text-sm);
+  }
+  .product-list__meta dt {
+    color: var(--color-text-muted);
+  }
+  .product-list__meta dd {
+    margin: 0;
+  }
+  .product-badge {
+    margin-left: var(--space-2);
+    padding: 0 var(--space-2);
+    font-size: var(--text-sm);
+    border: 1px solid var(--color-accent);
+    border-radius: 999px;
+  }
+</style>

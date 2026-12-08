@@ -3,6 +3,7 @@ title: "Observability"
 kategorie: optimize
 kurz: "Sichtbarkeit in Abläufe, Kosten und Qualität von Agenten durch Traces, Metriken und Logs."
 order: 3
+gruppe: "Beobachten und Verbessern"
 verwandt: [runtime, evaluation, anomalieerkennung, compliance-audit]
 standards: ["OpenTelemetry", "OpenInference"]
 souveraenitaet: "Telemetrie sollte im eigenen Betrieb bleiben können, da Traces Prompts und Antworten enthalten."

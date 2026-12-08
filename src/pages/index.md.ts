@@ -24,6 +24,10 @@ Wer Tokens ausgibt, soll das Wissen behalten. [Rohrpost](https://rohrpost.io/) i
 - ${mdLink('Wozu eine Agenten-Plattform?', '/warum')}
 - ${mdLink('Souveränität und Compliance', '/souveraenitaet')}
 
+## Weiterführende Angebote
+
+- [${site.externe.stackitGuru.label}](${site.externe.stackitGuru.url}): Inoffizielle STACKIT-Tutorials, eigenes Angebot des Autors, nicht von STACKIT.
+
 ## Kontakt
 
 ${ctaMarkdown()}

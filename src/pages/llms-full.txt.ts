@@ -6,6 +6,7 @@ import {
   getKategorienMitKomponenten,
   kategorieMarkdown,
   komponenteMarkdown,
+  produkteMarkdown,
   seiteMarkdown,
 } from '../lib/markdown';
 import { GET as getIndexMarkdown } from './index.md';
@@ -21,6 +22,8 @@ export const GET: APIRoute = async (context) => {
     parts.push((await kategorieMarkdown(kategorie)).trim());
     for (const komponente of komponenten) parts.push((await komponenteMarkdown(komponente)).trim());
   }
+
+  parts.push((await produkteMarkdown()).trim());
 
   const seiten = (await getCollection('seiten')).sort((a, b) => a.data.order - b.data.order);
   for (const seite of seiten) parts.push(seiteMarkdown(seite).trim());

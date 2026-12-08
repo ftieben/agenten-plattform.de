@@ -3,6 +3,7 @@ title: "Tools & Konnektoren (MCP)"
 kategorie: build
 kurz: "Standardisierte Anbindung von Agenten an Systeme, Daten und Aktionen, etwa über das Model Context Protocol."
 order: 5
+gruppe: "Tools, Wissen und andere Agenten"
 verwandt: [agent-framework, gateway, sandbox, registry]
 standards: ["MCP", "OpenAPI", "OAuth 2.1"]
 souveraenitaet: "Offene Protokolle wie MCP verhindern, dass Anbindungen an einen Anbieter gebunden sind."

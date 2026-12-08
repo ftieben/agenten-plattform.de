@@ -3,6 +3,7 @@ title: "Sicherheit & Guardrails"
 kategorie: govern
 kurz: "Schutzmaßnahmen gegen Prompt Injection, Datenabfluss und unerwünschte Ausgaben."
 order: 5
+gruppe: "Schutz und Nachweis"
 verwandt: [policy, sandbox, anomalieerkennung]
 standards: ["OWASP Top 10 für LLM-Anwendungen", "MCP"]
 souveraenitaet: "Filter für sensible Daten verringern das Risiko, dass Inhalte an externe Dienste gelangen."

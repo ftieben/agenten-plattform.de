@@ -20,7 +20,7 @@ Quellen: `input.md`, `image.png` (Inspiration: Gemini Enterprise Agent Platform 
 Akzeptanzkriterien:
 1. WHEN die Startseite geladen wird, THEN zeigt sie die Architekturzeichnung mit allen Kategorien als Ebenen und allen Komponenten als Kacheln.
 2. WHEN ein Besucher eine Kachel mit der Maus oder per Tastatur fokussiert, THEN werden Kurzbeschreibung und die Beziehungen zu anderen Komponenten hervorgehoben.
-3. WHEN ein Besucher eine Kachel oder Ebenenüberschrift aktiviert, THEN navigiert er zur zugehörigen Unterseite.
+3. WHEN ein Besucher eine Ebenenüberschrift aktiviert, THEN navigiert er zur zugehörigen Unterseite. WHEN ein Besucher bei aktivem JavaScript eine Kachel anklickt oder per Tastatur aktiviert, THEN öffnet sich das Produkt-Panel des Architektur-Konfigurators (siehe Spec `architektur-konfigurator`), und die Komponenten-Unterseite ist über den Link im Panel erreichbar. WHEN ein Besucher eine Kachel mit Modifikator (Strg/Cmd/Shift, Mittelklick) aktiviert, THEN navigiert der Browser wie bei einem normalen Link zur Unterseite. WHEN JavaScript deaktiviert ist, THEN bleibt die Kachel ein Link zur Unterseite.
 4. WHEN JavaScript deaktiviert ist, THEN bleibt die Zeichnung als Linkstruktur nutzbar (Progressive Enhancement).
 5. Die Zeichnung ist per Tastatur bedienbar, hat ARIA-Beschriftungen und ist auf Mobilgeräten nutzbar (Layout wechselt auf gestapelte Ebenen).
 6. Die Daten der Zeichnung werden aus den Inhaltsdateien (R3) erzeugt und nicht doppelt gepflegt.

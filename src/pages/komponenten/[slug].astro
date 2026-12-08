@@ -1,6 +1,7 @@
 ---
 import { getCollection, getEntry, render } from 'astro:content';
 import ContentLayout from '../../layouts/ContentLayout.astro';
+import ProductList from '../../components/ProductList.astro';
 
 export async function getStaticPaths() {
   const komponenten = await getCollection('komponenten');
@@ -70,6 +71,7 @@ const { standards, souveraenitaet, extern, highlight } = entry.data;
   }
 
   <Content />
+  <ProductList komponente={entry.id} titel={entry.data.title} />
 
   {
     verwandt.length > 0 && (

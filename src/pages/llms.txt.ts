@@ -1,7 +1,15 @@
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
 import { site } from '../config/site';
-import { getKategorienMitKomponenten, komponentePath, mdLink, seitePath } from '../lib/markdown';
+import {
+  PRODUKTE_DESCRIPTION,
+  PRODUKTE_PATH,
+  getKategorienMitKomponenten,
+  komponentePath,
+  mdLink,
+  seitePath,
+} from '../lib/markdown';
+import { VORLAGEN_DESCRIPTION, VORLAGEN_PATH } from '../lib/vorlagen';
 
 /** Seiten, die unter "Optional" (nachrangig) geführt werden. */
 const OPTIONAL_SEITEN = ['impressum', 'datenschutz'];
@@ -34,6 +42,17 @@ export const GET: APIRoute = async () => {
       '## Seiten',
       '',
       ...hauptseiten.map((s) => `- ${mdLink(s.data.title, seitePath(s.id))}: ${s.data.description}`),
+      `- ${mdLink('Produktkatalog', PRODUKTE_PATH)}: ${PRODUKTE_DESCRIPTION}`,
+      `- ${mdLink('Prompt-Vorlagen', VORLAGEN_PATH)}: ${VORLAGEN_DESCRIPTION}`,
+    ].join('\n'),
+  );
+
+  const guru = site.externe.stackitGuru;
+  sections.push(
+    [
+      '## Weiterführende Angebote',
+      '',
+      `- [${guru.label}](${guru.url}): Inoffizielle STACKIT-Tutorials, eigenes Angebot des Autors, nicht von STACKIT`,
     ].join('\n'),
   );
 

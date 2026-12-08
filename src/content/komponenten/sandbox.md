@@ -3,6 +3,7 @@ title: "Sandbox"
 kategorie: run
 kurz: "Isolierte Ausführungsumgebung für Code, Browser und Aktionen von Agenten."
 order: 3
+gruppe: "Ausführung"
 verwandt: [runtime, guardrails, tools-konnektoren]
 standards: ["OCI-Container", "seccomp", "MCP"]
 souveraenitaet: "Isolation begrenzt, welche Daten und Netze ein Agent erreichen kann, unabhängig vom Hosting."

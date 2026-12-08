@@ -1,0 +1,96 @@
+---
+// Auswahlleiste (R2.1, R2.5). Ohne JavaScript ist sie ohne Funktion und bleibt verborgen.
+---
+<div class="selection-bar" role="group" aria-label="Auswahl" data-selection-bar hidden>
+  <p class="selection-bar__count" role="status" aria-live="polite" aria-atomic="true" data-sel-count>
+    Keine Produkte gewählt
+  </p>
+  <div class="selection-bar__actions">
+    <button type="button" class="button" data-sel-export aria-describedby="sel-empty-hint">
+      Zeichnung exportieren
+    </button>
+    <button type="button" class="button" data-sel-prompt aria-describedby="sel-empty-hint">
+      Prompt erzeugen
+    </button>
+    <button type="button" class="button button--secondary" data-sel-copy>Link kopieren</button>
+    <button type="button" class="button button--secondary" data-sel-reset>Zurücksetzen</button>
+    <button type="button" class="button button--secondary" data-sel-undo hidden>Rückgängig</button>
+  </div>
+  <p class="selection-bar__hint" id="sel-empty-hint" data-sel-hint>
+    Wählen Sie mindestens ein Produkt, um die Zeichnung zu exportieren oder einen Prompt zu erzeugen.
+  </p>
+  <p class="visually-hidden" role="status" aria-live="polite" data-sel-message></p>
+</div>
+<style is:global>
+  .export-dialog {
+    max-width: min(32rem, calc(100vw - 2rem));
+    padding: var(--space-4);
+    border: 1px solid var(--color-border-strong);
+    border-radius: var(--radius);
+    background: var(--color-surface-raised);
+    color: var(--color-text);
+  }
+  .export-dialog::backdrop {
+    background: rgb(0 0 0 / 0.5);
+  }
+  .export-dialog h2 {
+    margin: 0 0 var(--space-3);
+    font-size: var(--text-lg);
+  }
+  .export-dialog fieldset {
+    margin: 0 0 var(--space-3);
+    padding: var(--space-3);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+  }
+  .export-dialog label {
+    display: block;
+    margin-block: var(--space-1);
+  }
+  .export-dialog__status {
+    min-height: 1.5em;
+    margin: 0 0 var(--space-3);
+    font-size: var(--text-sm, 0.875rem);
+  }
+  .export-dialog__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+</style>
+<style>
+  .selection-bar {
+    margin-top: var(--space-4);
+    padding: var(--space-4);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    background: var(--color-surface);
+  }
+  .selection-bar[hidden] {
+    display: none;
+  }
+  .selection-bar__count {
+    margin: 0 0 var(--space-3);
+    font-weight: 600;
+  }
+  .selection-bar__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+  .selection-bar__actions [hidden] {
+    display: none;
+  }
+  .selection-bar__actions button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+  .selection-bar__hint {
+    margin: var(--space-3) 0 0;
+    font-size: var(--text-sm, 0.875rem);
+    color: var(--color-text-muted);
+  }
+  .selection-bar__hint[hidden] {
+    display: none;
+  }
+</style>

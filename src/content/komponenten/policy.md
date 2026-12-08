@@ -3,6 +3,7 @@ title: "Policy"
 kategorie: govern
 kurz: "Maschinenlesbare Regeln, die festlegen, was Agenten dürfen und was nicht."
 order: 4
+gruppe: "Zugriff und Steuerung"
 verwandt: [gateway, identitaet, guardrails, compliance-audit]
 standards: ["OPA / Rego", "Cedar", "OAuth 2.1"]
 souveraenitaet: "Richtlinien als Code halten Vorgaben zu Datenklassen und Zielregionen durchsetzbar und prüfbar."

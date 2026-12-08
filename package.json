@@ -9,17 +9,21 @@
   "scripts": {
     "dev": "astro dev",
     "check:stand": "node scripts/check-stand-datum.mjs",
-    "prebuild": "node scripts/check-stand-datum.mjs",
+    "prebuild": "node scripts/check-stand-datum.mjs && node scripts/check-templates.mjs",
+    "check:vorlagen": "node scripts/check-templates.mjs",
     "build": "astro build",
     "preview": "astro preview",
     "deploy": "pnpm dlx wrangler pages deploy dist --project-name=agenten-plattform-de",
     "check": "astro check",
     "check:links": "node scripts/check-links.mjs",
-    "test": "node --test tests/consent-revoke.test.ts tests/llm-markdown.test.ts",
-    "test:unit": "node --test tests/consent-revoke.test.ts",
+    "test": "pnpm run test:unit && pnpm run test:dist",
+    "test:unit": "vitest run && node --test tests/consent-revoke.test.ts tests/stand-datum.test.ts",
+    "test:watch": "vitest",
     "test:dist": "node --test tests/llm-markdown.test.ts",
     "build:e2e": "node scripts/build-e2e.mjs",
     "test:e2e": "playwright test",
+    "test:visual": "playwright test -c playwright.visual.config.ts",
+    "test:visual:update": "playwright test -c playwright.visual.config.ts --update-snapshots",
     "astro": "astro"
   },
   "dependencies": {
@@ -30,6 +34,8 @@
     "@astrojs/check": "^0.9.12",
     "@axe-core/playwright": "^4.14.1",
     "@playwright/test": "^1.65.2",
-    "typescript": "^5.9.0"
+    "fast-check": "^4.11.0",
+    "typescript": "^5.9.0",
+    "vitest": "^5.1.2"
   }
 }

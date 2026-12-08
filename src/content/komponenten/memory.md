@@ -3,6 +3,8 @@ title: "Memory & Wissen"
 kategorie: run
 kurz: "Langzeitgedächtnis für Agenten: Wissen erfassen, verdichten und bei Bedarf wieder abrufen. Referenz: Rohrpost."
 order: 4
+badge: referenz
+gruppe: "Zustand und Gedächtnis"
 verwandt: [sessions, wissen-rag, prompt-skill-registry]
 standards: ["MCP", "Open Knowledge Format"]
 souveraenitaet: "Gedächtnis kann On-Prem betrieben werden, sodass Wissen die eigene Umgebung nicht verlassen muss."

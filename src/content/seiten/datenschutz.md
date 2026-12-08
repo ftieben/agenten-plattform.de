@@ -1,6 +1,6 @@
 ---
 title: "Datenschutzerklärung"
-description: "Informationen zur Verarbeitung personenbezogener Daten auf agenten-plattform.de, einschließlich Google Analytics 4 mit Einwilligung."
+description: "Informationen zur Verarbeitung personenbezogener Daten auf agenten-plattform.de, einschließlich Google Analytics 4 mit Einwilligung und lokaler Speicherung im Architektur-Konfigurator."
 order: 91
 nav: false
 ---
@@ -31,14 +31,26 @@ Wir nutzen Google Analytics 4, einen Webanalysedienst der Google Ireland Limited
 
 Weitere Informationen: [Datenschutzhinweise von Google](https://policies.google.com/privacy).
 
-## 4. Externe Links
+## 4. Architektur-Konfigurator
+
+Der Konfigurator auf der Startseite und auf den Komponentenseiten arbeitet vollständig in Ihrem Browser. Es werden keine Cookies gesetzt, und die Auswahl wird nicht an unseren Server übertragen.
+
+**Lokale Speicherung:** Ihre Auswahl (die gewählten Produkte, die Zielplattform und das Werkzeug für Infrastructure as Code) speichern wir im lokalen Speicher Ihres Browsers (localStorage, Schlüssel `agenten-plattform:konfigurator`). So bleibt sie beim nächsten Besuch erhalten. Die Speicherung dient allein dem von Ihnen gewünschten Betrieb des Konfigurators und ist dafür erforderlich (§ 25 Abs. 2 Nr. 2 TDDDG). Die Daten verlassen Ihr Gerät nicht. Die Auswahl löschen Sie mit der Schaltfläche „Zurücksetzen“ im Konfigurator. Alternativ löschen Sie die Website-Daten in Ihrem Browser.
+
+**URL-Hash und geteilte Links:** Die aktuelle Auswahl steht zusätzlich im Teil der Adresse nach dem Zeichen `#` (URL-Hash). Mit „Link kopieren“ erzeugen Sie eine Adresse, die diese Auswahl enthält. Der Hash wird von Browsern nicht an Server gesendet. Er erscheint daher weder in unseren Server-Logfiles noch beim Hosting-Anbieter. Wenn Sie den Link weitergeben, sehen die Empfänger Ihre Auswahl. Öffnen Empfänger den Link, übernimmt deren Browser die Auswahl und speichert sie lokal.
+
+**Prompt-Generator und Exporte:** Der Text, den Sie im Prompt-Generator eingeben (z. B. Freitext), wird nicht gespeichert. Prompts sowie die Exporte als Bild (SVG, PNG) und Markdown erzeugt Ihr Browser lokal. Dabei wird nichts an uns oder Dritte gesendet. Ein erzeugter Prompt enthält einen Link zur Konfiguration mit Ihrer Auswahl im Hash. Beachten Sie das, wenn Sie den Prompt weitergeben, etwa an einen KI-Dienst. Für dessen Datenverarbeitung gelten die Hinweise des jeweiligen Anbieters.
+
+**Nutzungsmessung im Konfigurator:** Nur wenn Sie in Google Analytics eingewilligt haben (siehe oben), erfassen wir, dass ein Export (Format SVG oder PNG) oder ein Prompt (Zielplattform, IaC-Werkzeug, Kopieren oder Download) erzeugt wurde. Dazu kommt die Anzahl der gewählten Produkte, höchstens einmal je Seitenaufruf. Produktnamen, Ihre Freitexteingaben, der Prompt-Inhalt und der URL-Hash werden nicht übermittelt. Ohne Einwilligung erfolgt keine Übermittlung.
+
+## 5. Externe Links
 
 Diese Seite verlinkt auf externe Angebote, etwa GitHub, LinkedIn, Medium und rohrpost.io. Beim Anklicken gelten die Datenschutzbestimmungen der jeweiligen Anbieter. Es werden keine Inhalte dieser Anbieter automatisch eingebunden. Wir haben keinen Einfluss darauf, welche Daten diese Anbieter nach dem Anklicken verarbeiten. Die jeweiligen Datenschutzhinweise sind dort einzusehen.
 
-## 5. Ihre Rechte
+## 6. Ihre Rechte
 
 Sie haben nach der DSGVO das Recht auf Auskunft (Art. 15), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung der Verarbeitung (Art. 18), Datenübertragbarkeit (Art. 20) und Widerspruch (Art. 21). Eine erteilte Einwilligung können Sie jederzeit widerrufen (siehe Abschnitt 3). Zudem haben Sie das Recht, sich bei einer Datenschutz-Aufsichtsbehörde zu beschweren (Art. 77 DSGVO). [PLATZHALTER: zuständige Aufsichtsbehörde mit Anschrift eintragen]
 
-## 6. Änderungen
+## 7. Änderungen
 
 Wir passen diese Erklärung an, wenn sich Rechtslage oder Angebot ändern. Es gilt die jeweils aktuelle Fassung auf dieser Seite.

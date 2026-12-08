@@ -6,8 +6,10 @@ interface Props {
   related?: string[];
   standards?: string[];
   highlight?: string;
+  badge?: 'referenz' | 'eu' | 'neu';
 }
-const { slug, title, kurz, related = [], standards = [], highlight } = Astro.props;
+const { slug, title, kurz, related = [], standards = [], highlight, badge } = Astro.props;
+const badgeLabel = { referenz: 'Referenz', eu: 'EU', neu: 'Neu' } as const;
 ---
 <a
   class="tile"
@@ -17,24 +19,25 @@ const { slug, title, kurz, related = [], standards = [], highlight } = Astro.pro
   data-standards={standards.join(',')}
   data-kurz={kurz}
   data-highlight={highlight}
+  data-badge={badge}
 >
   <span class="tile__title">{title}</span>
-  <span class="tile__kurz">{kurz}</span>
-  {highlight === 'rohrpost' && <span class="tile__badge">Referenz: rohrpost.io</span>}
+  {badge && <span class="tile__badge" data-badge-type={badge}>{badgeLabel[badge]}</span>}
 </a>
 <style>
   .tile {
     display: flex;
-    flex-direction: column;
-    gap: var(--space-1);
+    align-items: center;
+    justify-content: center;
     height: 100%;
+    min-height: 4.5rem;
     padding: var(--space-3) var(--space-4);
-    background: var(--color-surface-raised);
-    border: 1px solid var(--color-border-strong);
-    border-radius: var(--radius);
+    background: var(--arch-tile-bg);
+    border: 1px solid var(--arch-tile-border);
+    border-radius: 1rem;
     color: var(--color-text);
+    text-align: center;
     text-decoration: none;
-    box-shadow: var(--shadow);
     transition: border-color var(--transition), background-color var(--transition);
   }
   .tile:hover {
@@ -49,23 +52,35 @@ const { slug, title, kurz, related = [], standards = [], highlight } = Astro.pro
   .tile[data-highlight='rohrpost']:hover {
     border-color: var(--color-highlight);
   }
-  .tile__badge {
-    align-self: flex-start;
-    margin-top: var(--space-1);
-    padding: 0 var(--space-2);
-    border: 1px solid var(--color-highlight);
-    border-radius: var(--radius-sm);
-    background: var(--color-bg);
-    color: var(--color-highlight);
-    font-size: var(--text-sm);
-    font-weight: 700;
-  }
   .tile__title {
     font-weight: 600;
-    color: var(--color-link);
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
   }
-  .tile__kurz {
-    font-size: var(--text-sm);
-    color: var(--color-text-muted);
+  .tile__badge {
+    position: absolute;
+    top: -0.6rem;
+    right: 0.75rem;
+    padding: 0 0.6rem;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    line-height: 1.3rem;
+    color: var(--arch-badge-fg);
+    background: var(--arch-badge-bg);
+  }
+  .tile__badge[data-badge-type='referenz'] {
+    --arch-badge-bg: var(--arch-badge-referenz);
+  }
+  .tile__badge[data-badge-type='eu'] {
+    --arch-badge-bg: var(--arch-badge-eu);
+  }
+  .tile__badge[data-badge-type='neu'] {
+    --arch-badge-bg: var(--arch-badge-neu);
   }
 </style>

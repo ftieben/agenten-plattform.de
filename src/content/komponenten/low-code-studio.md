@@ -3,6 +3,7 @@ title: "Low-Code-Studio"
 kategorie: build
 kurz: "Grafische Umgebung, in der Fachbereiche Agenten ohne tiefe Programmierkenntnisse zusammenstellen."
 order: 2
+gruppe: "Agenten bauen"
 verwandt: [agent-framework, registry, policy]
 standards: ["OpenAPI", "MCP"]
 souveraenitaet: "Entscheidend ist, wo das Studio läuft und ob Agentendefinitionen exportierbar bleiben."

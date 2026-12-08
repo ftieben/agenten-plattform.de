@@ -1,0 +1,70 @@
+/**
+ * SVG-Overlay für Beziehungslinien (R10.6).
+ * Zeichnet Linien von der aktiven Kachel (Hover/Fokus, sonst Kachel mit geöffnetem Panel)
+ * zu ihren `verwandt`-Kacheln (data-related). Ohne JS gibt es kein Overlay.
+ */
+const NS = 'http://www.w3.org/2000/svg';
+
+export function initRelations(root: HTMLElement): void {
+  const tiles = Array.from(root.querySelectorAll<HTMLAnchorElement>('a.tile[data-slug]'));
+  if (tiles.length === 0) return;
+  const bySlug = new Map(tiles.map((t) => [t.dataset.slug as string, t]));
+  const svg = document.createElementNS(NS, 'svg');
+  svg.setAttribute('class', 'arch-relations');
+  svg.setAttribute('aria-hidden', 'true');
+  svg.setAttribute('focusable', 'false');
+  root.appendChild(svg);
+
+  let raf = 0;
+  const draw = () => {
+    raf = 0;
+    svg.replaceChildren();
+    const active =
+      tiles.find((t) => t.hasAttribute('data-active')) ??
+      tiles.find((t) => t.getAttribute('aria-expanded') === 'true');
+    if (!active) return;
+    const base = root.getBoundingClientRect();
+    svg.setAttribute('viewBox', `0 0 ${base.width} ${base.height}`);
+    const center = (t: HTMLElement) => {
+      const r = t.getBoundingClientRect();
+      return { x: r.left - base.left + r.width / 2, y: r.top - base.top + r.height / 2 };
+    };
+    const a = center(active);
+    for (const slug of (active.dataset.related ?? '').split(/\s+/).filter(Boolean)) {
+      const target = bySlug.get(slug);
+      if (!target || target === active) continue;
+      const b = center(target);
+      const path = document.createElementNS(NS, 'path');
+      const bend = (b.y - a.y) / 4;
+      path.setAttribute('d', `M${a.x} ${a.y} C${a.x} ${a.y + bend} ${b.x} ${b.y - bend} ${b.x} ${b.y}`);
+      svg.appendChild(path);
+      const dot = document.createElementNS(NS, 'circle');
+      dot.setAttribute('cx', String(b.x));
+      dot.setAttribute('cy', String(b.y));
+      dot.setAttribute('r', '4');
+      svg.appendChild(dot);
+    }
+  };
+  const schedule = () => {
+    if (!raf) raf = requestAnimationFrame(draw);
+  };
+
+  const mo = new MutationObserver(schedule);
+  for (const t of tiles) mo.observe(t, { attributes: true, attributeFilter: ['data-active', 'aria-expanded'] });
+  const ro = new ResizeObserver(schedule);
+  ro.observe(root);
+  // Kachelgröße ändert sich, wenn Produkt-Chips erscheinen (R10.9).
+  for (const t of tiles) ro.observe(t);
+  window.addEventListener('resize', schedule);
+  window.addEventListener('scroll', schedule, { passive: true });
+  const panel = document.getElementById('product-panel');
+  if (panel) {
+    // Das Panel verschiebt das Layout beim Öffnen/Schließen.
+    new MutationObserver(schedule).observe(panel, { attributes: true, attributeFilter: ['hidden'] });
+    new ResizeObserver(schedule).observe(panel);
+  }
+  schedule();
+}
+
+const root = document.querySelector<HTMLElement>('[data-architecture]');
+if (root) initRelations(root);

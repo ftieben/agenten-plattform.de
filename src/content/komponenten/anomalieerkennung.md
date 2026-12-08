@@ -3,6 +3,7 @@ title: "Anomalieerkennung"
 kategorie: govern
 kurz: "Erkennung von ungewöhnlichem Verhalten, etwa Kostenspitzen, Schleifen oder untypischen Zugriffen."
 order: 6
+gruppe: "Schutz und Nachweis"
 verwandt: [observability, guardrails, compliance-audit]
 standards: ["OpenTelemetry"]
 souveraenitaet: "Auswertung im eigenen Betrieb vermeidet, dass Verhaltensdaten an Dritte gehen."

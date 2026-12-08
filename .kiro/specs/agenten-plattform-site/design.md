@@ -88,7 +88,8 @@ const seiten = defineCollection({ /* title, description, order, nav */ });
 
 - `Architecture.astro` lädt Kategorien (sortiert) und Komponenten. Pro Kategorie entsteht eine `<section>` mit linkender Überschrift und Kacheln als `<a>`.
 - Beziehungen stammen aus `verwandt`. Das Script setzt bei Hover/Fokus `data-related` auf verbundene Kacheln und zeigt ein Detail-Panel (Kurzbeschreibung, Standards, Link).
-- Ohne JS bleibt es eine Linkstruktur (R1.4).
+- Klickverhalten (R1.3): Bei aktivem JS öffnet ein Klick oder die Tastaturaktivierung einer Kachel das Produkt-Panel des Architektur-Konfigurators (`preventDefault`). Die Unterseite ist über den Link im Panel erreichbar. Bei Modifikator-Klick (Strg/Cmd/Shift, Mittelklick) wird nicht abgefangen, der Browser navigiert zur Unterseite. Ebenenüberschriften navigieren direkt.
+- Ohne JS bleibt es eine Linkstruktur (R1.4); die Kachel ist dann ein normaler Link.
 - Mobil: Ebenen untereinander, Kacheln einspaltig, Detail als Inline-Akkordeon.
 - Der Querschnitt „Souveränität“ ist ein vertikaler Balken neben den Ebenen.
 - Die Rohrpost-Kachel erhält Akzentfarbe und Badge „Referenz: rohrpost.io“.

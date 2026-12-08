@@ -3,6 +3,7 @@ title: "Simulation"
 kategorie: optimize
 kurz: "Erproben von Agenten in nachgebildeten Umgebungen und Szenarien vor dem Produktivbetrieb."
 order: 2
+gruppe: "Testen und Bewerten"
 verwandt: [evaluation, sandbox, guardrails]
 standards: ["MCP", "OpenTelemetry"]
 souveraenitaet: "Synthetische Daten und Testumgebungen vermeiden, dass echte Daten in Tests gelangen."

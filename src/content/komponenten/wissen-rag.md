@@ -7,6 +7,8 @@ gruppe: "Tools, Wissen und andere Agenten"
 verwandt: [memory, modelle, tools-konnektoren]
 standards: ["MCP", "OpenAPI"]
 souveraenitaet: "Unternehmenswissen verlässt die eigene Umgebung nur, wenn Index und Modell extern betrieben werden."
+seoTitel: "RAG für KI-Agenten: Unternehmenswissen nutzen"
+aktualisiert: 2026-12-08
 ---
 
 ## Was ist das
@@ -28,6 +30,6 @@ Zugriffsrechte der Quellen müssen im Index erhalten bleiben, sonst sehen Nutzer
 
 ## Verwandte Komponenten
 
-- [Memory & Wissen](/komponenten/memory)
-- [Modelle (proprietär & Open Weights)](/komponenten/modelle)
-- [Tools & Konnektoren (MCP)](/komponenten/tools-konnektoren)
+- [Memory & Wissen](/komponenten/memory/)
+- [Modelle (proprietär & Open Weights)](/komponenten/modelle/)
+- [Tools & Konnektoren (MCP)](/komponenten/tools-konnektoren/)

@@ -7,6 +7,8 @@ gruppe: "Beobachten und Verbessern"
 verwandt: [runtime, evaluation, anomalieerkennung, compliance-audit]
 standards: ["OpenTelemetry", "OpenInference"]
 souveraenitaet: "Telemetrie sollte im eigenen Betrieb bleiben können, da Traces Prompts und Antworten enthalten."
+seoTitel: "Observability für KI-Agenten: Traces, Kosten, Logs"
+aktualisiert: 2026-12-08
 ---
 
 ## Was ist das
@@ -28,7 +30,7 @@ Traces enthalten oft personenbezogene oder vertrauliche Inhalte. Legen Sie fest,
 
 ## Verwandte Komponenten
 
-- [Agent Runtime](/komponenten/runtime)
-- [Evaluation](/komponenten/evaluation)
-- [Anomalieerkennung](/komponenten/anomalieerkennung)
-- [Compliance & Audit](/komponenten/compliance-audit)
+- [Agent Runtime](/komponenten/runtime/)
+- [Evaluation](/komponenten/evaluation/)
+- [Anomalieerkennung](/komponenten/anomalieerkennung/)
+- [Compliance & Audit](/komponenten/compliance-audit/)

@@ -7,6 +7,8 @@ gruppe: "Schutz und Nachweis"
 verwandt: [policy, sandbox, anomalieerkennung]
 standards: ["OWASP Top 10 für LLM-Anwendungen", "MCP"]
 souveraenitaet: "Filter für sensible Daten verringern das Risiko, dass Inhalte an externe Dienste gelangen."
+seoTitel: "Guardrails für KI-Agenten: Schutz vor Prompt Injection"
+aktualisiert: 2026-12-08
 ---
 
 ## Was ist das
@@ -28,6 +30,6 @@ Sicherheitsmaßnahmen gehören zu den technischen und organisatorischen Maßnahm
 
 ## Verwandte Komponenten
 
-- [Policy](/komponenten/policy)
-- [Sandbox](/komponenten/sandbox)
-- [Anomalieerkennung](/komponenten/anomalieerkennung)
+- [Policy](/komponenten/policy/)
+- [Sandbox](/komponenten/sandbox/)
+- [Anomalieerkennung](/komponenten/anomalieerkennung/)

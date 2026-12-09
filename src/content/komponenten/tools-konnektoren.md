@@ -7,6 +7,8 @@ gruppe: "Tools, Wissen und andere Agenten"
 verwandt: [agent-framework, gateway, sandbox, registry]
 standards: ["MCP", "OpenAPI", "OAuth 2.1"]
 souveraenitaet: "Offene Protokolle wie MCP verhindern, dass Anbindungen an einen Anbieter gebunden sind."
+seoTitel: "MCP-Tools & Konnektoren: KI-Agenten anbinden"
+aktualisiert: 2026-12-08
 ---
 
 ## Was ist das
@@ -29,7 +31,7 @@ Jedes Werkzeug erweitert die Angriffsfläche und den Zugriff auf Daten. Berechti
 
 ## Verwandte Komponenten
 
-- [Agent-Framework & SDK](/komponenten/agent-framework)
-- [Gateway](/komponenten/gateway)
-- [Sandbox](/komponenten/sandbox)
-- [Registry](/komponenten/registry)
+- [Agent-Framework & SDK](/komponenten/agent-framework/)
+- [Gateway](/komponenten/gateway/)
+- [Sandbox](/komponenten/sandbox/)
+- [Registry](/komponenten/registry/)

@@ -9,6 +9,7 @@ import {
   produkteMarkdown,
   seiteMarkdown,
 } from '../lib/markdown';
+import { vorlagenMarkdown } from '../lib/vorlagen';
 import { GET as getIndexMarkdown } from './index.md';
 
 const SEPARATOR = '\n\n---\n\n';
@@ -24,6 +25,7 @@ export const GET: APIRoute = async (context) => {
   }
 
   parts.push((await produkteMarkdown()).trim());
+  parts.push((await vorlagenMarkdown()).trim());
 
   const seiten = (await getCollection('seiten')).sort((a, b) => a.data.order - b.data.order);
   for (const seite of seiten) parts.push(seiteMarkdown(seite).trim());

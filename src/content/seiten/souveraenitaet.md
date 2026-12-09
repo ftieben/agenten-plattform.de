@@ -3,11 +3,13 @@ title: "Souveränität und Compliance"
 description: "Datensouveränität, DSGVO, EU AI Act, NIS2, Datenresidenz, Vendor-Lock-in, Open Weights, On-Prem und EU-Hosting im Überblick."
 order: 20
 nav: true
+seoTitel: "Souveräne KI-Agenten: DSGVO, EU AI Act und NIS2"
+aktualisiert: 2026-12-08
 ---
 
 > **Hinweis:** Diese Seite ist eine allgemeine Information und keine Rechtsberatung. Sie ersetzt nicht die Prüfung Ihres Einzelfalls durch qualifizierte Fachleute. Stand: 2026-12-04. Rechtslage und Fristen ändern sich, bitte prüfen Sie die verlinkten Primärquellen.
 
-Souveränität bedeutet hier: Sie entscheiden selbst, wo Ihre Daten liegen, welche Modelle und Anbieter Sie nutzen und wie Sie wechseln können. Eine Agenten-Plattform macht diese Entscheidungen an klar benennbaren Stellen sichtbar. Jede [Komponente](/) weist ihren eigenen Souveränitätsaspekt aus. Die Querschnittsthemen sind [Hosting & Datenresidenz](/komponenten/hosting-datenresidenz), [Betriebsmodelle](/komponenten/betriebsmodelle) und [Offenheit & Portabilität](/komponenten/offenheit-portabilitaet).
+Souveränität bedeutet hier: Sie entscheiden selbst, wo Ihre Daten liegen, welche Modelle und Anbieter Sie nutzen und wie Sie wechseln können. Eine Agenten-Plattform macht diese Entscheidungen an klar benennbaren Stellen sichtbar. Jede [Komponente](/) weist ihren eigenen Souveränitätsaspekt aus. Die Querschnittsthemen sind [Hosting & Datenresidenz](/komponenten/hosting-datenresidenz/), [Betriebsmodelle](/komponenten/betriebsmodelle/) und [Offenheit & Portabilität](/komponenten/offenheit-portabilitaet/).
 
 ## Datensouveränität und Datenresidenz
 
@@ -27,11 +29,11 @@ Die NIS-2-Richtlinie verlangt von wichtigen und besonders wichtigen Einrichtunge
 
 ## Vendor-Lock-in
 
-Lock-in entsteht durch proprietäre Schnittstellen, nicht exportierbare Daten und Abhängigkeit von einem Modellanbieter. Gegenmittel sind offene Protokolle wie MCP und A2A, eine Abstraktionsschicht für Modelle (etwa ein [Gateway](/komponenten/gateway)), exportierbare Formate für Wissen und Prompts sowie Verträge mit Ausstiegsregeln.
+Lock-in entsteht durch proprietäre Schnittstellen, nicht exportierbare Daten und Abhängigkeit von einem Modellanbieter. Gegenmittel sind offene Protokolle wie MCP und A2A, eine Abstraktionsschicht für Modelle (etwa ein [Gateway](/komponenten/gateway/)), exportierbare Formate für Wissen und Prompts sowie Verträge mit Ausstiegsregeln.
 
 ## Open Weights
 
-Modelle mit offenen Gewichten lassen sich auf eigener Infrastruktur betreiben, prüfen und anpassen. Das schafft Kontrolle über Daten und Kosten. „Open Weights“ ist nicht gleich „Open Source“: Lizenzbedingungen unterscheiden sich und müssen geprüft werden. Siehe [Modelle](/komponenten/modelle) und [Modell-Inferenz](/komponenten/inferenz).
+Modelle mit offenen Gewichten lassen sich auf eigener Infrastruktur betreiben, prüfen und anpassen. Das schafft Kontrolle über Daten und Kosten. „Open Weights“ ist nicht gleich „Open Source“: Lizenzbedingungen unterscheiden sich und müssen geprüft werden. Siehe [Modelle](/komponenten/modelle/) und [Modell-Inferenz](/komponenten/inferenz/).
 
 ## On-Prem
 

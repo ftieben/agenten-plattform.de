@@ -6,6 +6,8 @@ order: 3
 verwandt: [modelle, tools-konnektoren, betriebsmodelle]
 standards: ["MCP", "A2A", "OpenTelemetry", "OCI-Container"]
 souveraenitaet: "Offene Schnittstellen und Formate erhalten die Möglichkeit, Anbieter zu wechseln."
+seoTitel: "Vendor-Lock-in bei KI vermeiden: Offene Standards"
+aktualisiert: 2026-12-04
 ---
 
 ## Was ist das
@@ -29,6 +31,6 @@ Prüfen Sie Exportmöglichkeiten, Lizenzen und die Unterstützung offener Protok
 
 ## Verwandte Komponenten
 
-- [Modelle (proprietär & Open Weights)](/komponenten/modelle)
-- [Tools & Konnektoren (MCP)](/komponenten/tools-konnektoren)
-- [Betriebsmodelle (On-Prem, EU-Cloud)](/komponenten/betriebsmodelle)
+- [Modelle (proprietär & Open Weights)](/komponenten/modelle/)
+- [Tools & Konnektoren (MCP)](/komponenten/tools-konnektoren/)
+- [Betriebsmodelle (On-Prem, EU-Cloud)](/komponenten/betriebsmodelle/)

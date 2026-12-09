@@ -22,8 +22,6 @@ pnpm preview    # Build lokal ansehen
 pnpm check      # Typen und Astro-Prüfung
 ```
 
-Optional: `PUBLIC_GA_ID=G-XXXXXXXXXX` in `.env` setzen, um Consent-Banner und Google Analytics lokal zu testen. Ohne die Variable entfallen beide.
-
 ## Projektstruktur
 
 ```text
@@ -34,13 +32,15 @@ src/content.config.ts     Schema der Collections
 src/pages/                Routen, .md-Endpoints, llms.txt
 src/components/           Astro-Komponenten (Architekturzeichnung, Banner, CTA)
 src/layouts/              Layouts
-src/scripts/              Client-Skripte (Architektur-Interaktion, Consent)
-src/config/site.ts        Seitenweite Konfiguration (Name, URL, Social-Links, GA-ID)
+src/scripts/              Client-Skripte (Architektur-Interaktion, Konfigurator)
+src/config/site.ts        Seitenweite Konfiguration (Name, URL, Social-Links)
 public/                   robots.txt, _headers, _redirects, Favicon
 docs/deployment.md        Deployment auf Cloudflare
 ```
 
 ## Inhalte hinzufügen
+
+`aktualisiert` (Pflicht) ist das Datum der letzten inhaltlichen Änderung und erscheint in Sitemap und strukturierten Daten. `seoTitel` (optional, höchstens 60 Zeichen) ist der Titel für Suchergebnisse. Interne Links enden auf `/`.
 
 - **Komponente:** Datei in `src/content/komponenten/` anlegen. Frontmatter gemäß `src/content.config.ts`, mit `kategorie` als Verweis auf eine Kategorie und optional `verwandt` auf andere Komponenten. Seite, Kachel in der Zeichnung, `.md`-Variante und Eintrag in `llms.txt` entstehen automatisch.
 - **Kategorie:** Datei in `src/content/kategorien/`.

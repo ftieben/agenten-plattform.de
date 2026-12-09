@@ -7,6 +7,8 @@ gruppe: "Schutz und Nachweis"
 verwandt: [policy, registry, observability]
 standards: ["OpenTelemetry", "ISO/IEC 42001", "ISO/IEC 27001"]
 souveraenitaet: "Nachweise im eigenen Zugriff erleichtern Prüfungen, ohne von Berichten eines Anbieters abzuhängen."
+seoTitel: "Compliance & Audit für KI-Agenten: Nachweise führen"
+aktualisiert: 2026-12-08
 ---
 
 ## Was ist das
@@ -29,6 +31,6 @@ Relevante Rahmen sind unter anderem DSGVO, EU AI Act und NIS2. Welche Pflichten 
 
 ## Verwandte Komponenten
 
-- [Policy](/komponenten/policy)
-- [Registry](/komponenten/registry)
-- [Observability](/komponenten/observability)
+- [Policy](/komponenten/policy/)
+- [Registry](/komponenten/registry/)
+- [Observability](/komponenten/observability/)

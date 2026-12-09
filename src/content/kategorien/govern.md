@@ -2,6 +2,8 @@
 title: Govern
 kurz: Agenten kontrollieren, absichern und nachweisbar regelkonform betreiben.
 order: 3
+seoTitel: "KI-Agenten absichern: Gateway, Identität, Policy"
+aktualisiert: 2026-12-04
 ---
 
 Die Ebene **Govern** sorgt dafür, dass Agenten unter Kontrolle bleiben. Sie umfasst ein Gateway als zentralen Zugangspunkt, Identitäten für Agenten, ein Register aller Agenten und Tools, Richtlinien, Schutzmechanismen, Anomalieerkennung sowie Compliance und Audit.

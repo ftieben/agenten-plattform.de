@@ -7,6 +7,8 @@ gruppe: "Zugriff und Steuerung"
 verwandt: [compliance-audit, a2a, prompt-skill-registry]
 standards: ["A2A", "MCP", "OpenAPI"]
 souveraenitaet: "Ein eigenes Verzeichnis schafft Überblick über Abhängigkeiten von Anbietern und Diensten."
+seoTitel: "Agent Registry: Verzeichnis für Agenten und Tools"
+aktualisiert: 2026-12-08
 ---
 
 ## Was ist das
@@ -29,6 +31,6 @@ Ein Bestandsverzeichnis unterstützt Risikoeinstufung nach dem EU AI Act und Nac
 
 ## Verwandte Komponenten
 
-- [Compliance & Audit](/komponenten/compliance-audit)
-- [Agent-zu-Agent-Kommunikation (A2A)](/komponenten/a2a)
-- [Prompt- & Skill-Registry](/komponenten/prompt-skill-registry)
+- [Compliance & Audit](/komponenten/compliance-audit/)
+- [Agent-zu-Agent-Kommunikation (A2A)](/komponenten/a2a/)
+- [Prompt- & Skill-Registry](/komponenten/prompt-skill-registry/)

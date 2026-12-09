@@ -54,7 +54,7 @@ const height = cy + (W + D) / 2 + H + 12;
 <svg class="stack" viewBox={`0 0 540 ${height}`} aria-hidden="true" focusable="false">
   {
     platten.map((s) => (
-      <a href={`/kategorien/${s.id}`} tabindex="-1" class="stack__slab" data-kategorie={s.id}>
+      <a href={`/kategorien/${s.id}/`} tabindex="-1" class="stack__slab" data-kategorie={s.id}>
         <g class="stack__in" style={`--i:${s.i}`}>
           <polygon class="stack__left" points={s.left} />
           <polygon class="stack__right" points={s.right} />

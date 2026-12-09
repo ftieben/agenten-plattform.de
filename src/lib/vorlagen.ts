@@ -87,7 +87,7 @@ export async function vorlagenMarkdown(): Promise<string> {
     '',
     `> ${VORLAGEN_DESCRIPTION}`,
     '',
-    `HTML-Version: ${absoluteUrl(VORLAGEN_PATH)}`,
+    `HTML-Version: ${absoluteUrl(`${VORLAGEN_PATH}/`)}`,
     '',
     'Der Prompt wird deterministisch aus diesen Vorlagen zusammengesetzt, ohne LLM-Aufruf. Platzhalter haben die Form `{{name}}`.',
     '',

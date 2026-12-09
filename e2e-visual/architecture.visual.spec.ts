@@ -19,7 +19,8 @@ async function prepare(page: Page) {
   await page.goto('/');
   await page.evaluate(() => document.fonts.ready);
   await page.addStyleTag({
-    content: `*, *::before, *::after { animation: none !important; transition: none !important; caret-color: transparent !important; scroll-behavior: auto !important; }`,
+    // Klebende Elemente ausblenden: Sie lägen sonst über der Zeichnung.
+    content: `.site-header { display: none !important; } *, *::before, *::after { animation: none !important; transition: none !important; caret-color: transparent !important; scroll-behavior: auto !important; }`,
   });
   const arch = page.locator('[data-architecture]');
   await arch.scrollIntoViewIfNeeded();

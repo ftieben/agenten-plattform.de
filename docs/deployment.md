@@ -20,23 +20,21 @@ Die Seite ist statisch (`dist/`). Stand der Angaben: Cloudflare-Doku zu Pages (B
 | Variable | Wert | Umgebung |
 | --- | --- | --- |
 | `NODE_VERSION` | `22.23.4` oder neuer | Production und Preview |
-| `PUBLIC_GA_ID` | GA4-Mess-ID (`G-XXXXXXXXXX`) | **nur Production** |
 
 Hinweise:
 
 - Astro 7 verlangt Node `>=22.23.4` (siehe `engines` in `package.json`). Das ist zugleich der Default des Build-Systems v3. Mit v3 wertet Cloudflare `engines` nicht aus, deshalb `NODE_VERSION` ausdrücklich setzen (Alternative: Datei `.node-version`).
 - pnpm ist im Build-Image vorinstalliert. Eine andere Version lässt sich mit `PNPM_VERSION` setzen.
-- `PUBLIC_GA_ID` wird zur Build-Zeit eingebettet. Wird sie geändert, ist ein neuer Build nötig.
 
-## 2. Preview-Deployments ohne Analytics
+## 2. Preview-Deployments
 
-Pages führt für Production und Preview getrennte Variablen. `PUBLIC_GA_ID` wird nur in Production gesetzt. Previews (Branches, Pull Requests) bauen dadurch ohne Consent-Banner und ohne GA4-Skript, und Testaufrufe verfälschen die Statistik nicht. Previews liegen unter `*.pages.dev`. Wer sie nicht öffentlich haben will, schützt sie mit Cloudflare Access (Projekt, Settings, General, Preview deployments access).
+Previews (Branches, Pull Requests) liegen unter `*.pages.dev`. Wer sie nicht öffentlich haben will, schützt sie mit Cloudflare Access (Projekt, Settings, General, Preview deployments access).
 
 ## 3. Alternative: GitHub Actions mit Wrangler
 
 Nutzen, wenn der Build in GitHub laufen soll (z. B. nach den Prüfungen aus Task 9). Das Pages-Projekt wird dann ohne Git-Integration angelegt (**Direct Upload**) oder per `wrangler pages project create agenten-plattform`.
 
-Secrets im GitHub-Repository: `CLOUDFLARE_API_TOKEN` (Berechtigung *Cloudflare Pages: Edit*), `CLOUDFLARE_ACCOUNT_ID`. Variable bzw. Secret `PUBLIC_GA_ID` nur für den Production-Job.
+Secrets im GitHub-Repository: `CLOUDFLARE_API_TOKEN` (Berechtigung *Cloudflare Pages: Edit*), `CLOUDFLARE_ACCOUNT_ID`.
 
 ```yaml
 # .github/workflows/deploy.yml
@@ -61,9 +59,6 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm check
       - run: pnpm build
-        env:
-          # nur auf main; Pull Requests bauen ohne GA
-          PUBLIC_GA_ID: ${{ github.ref == 'refs/heads/main' && vars.PUBLIC_GA_ID || '' }}
       - uses: cloudflare/wrangler-action@v3
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
@@ -94,17 +89,16 @@ Optional: Die `*.pages.dev`-Adresse der Production per Bulk Redirect auf die Cus
 ## 6. `_headers` und `_redirects`
 
 - `public/_headers` setzt Sicherheits-Header inklusive CSP, den Content-Type für `*.md`, `llms.txt`, `llms-full.txt` und Cache-Header für `/_astro/*`. Pages übernimmt die Datei aus `dist/` automatisch, sie gilt nur für statische Antworten.
-- Die CSP erlaubt `www.googletagmanager.com` und `*.google-analytics.com`. Wer weitere Drittanbieter einbindet, muss sie dort ergänzen, sonst blockiert der Browser sie.
+- Die CSP erlaubt nur die eigene Domain. Wer Drittanbieter einbindet, muss sie dort ergänzen, sonst blockiert der Browser sie.
 - Nach dem ersten Deploy prüfen: `curl -sI https://agenten-plattform.de/ | grep -i content-security` und `curl -sI https://agenten-plattform.de/warum.md | grep -i content-type`.
 
 ## 7. Checkliste vor Go-live
 
 - [ ] `src/config/site.ts`: Profil-URLs für GitHub, LinkedIn, Medium ersetzen (Platzhalter `PLATZHALTER`).
 - [ ] `src/content/seiten/impressum.md`: alle `[PLATZHALTER: …]` ersetzen, rechtlich prüfen.
-- [ ] `src/content/seiten/datenschutz.md`: alle Platzhalter ersetzen (Verantwortlicher, AVV und Drittlandgrundlage Cloudflare, GA-Speicherdauer, Aufsichtsbehörde), rechtlich prüfen.
+- [ ] `src/content/seiten/datenschutz.md`: alle Platzhalter ersetzen (Verantwortlicher, AVV und Drittlandgrundlage Cloudflare), rechtlich prüfen.
 - [ ] `src/content/seiten/ueber-mich.md`: Platzhalter durch eigene Angaben ersetzen.
 - [ ] Suche ohne Treffer: `grep -rn "PLATZHALTER" src`
-- [ ] `PUBLIC_GA_ID` nur in Production gesetzt; Consent-Banner erscheint dort, Analytics lädt erst nach Zustimmung.
 - [ ] `NODE_VERSION` gesetzt, Build in Cloudflare grün.
 - [ ] Custom Domain aktiv, HTTPS gültig, www leitet per 301 auf Apex.
 - [ ] `https://agenten-plattform.de/sitemap-index.xml`, `/robots.txt`, `/llms.txt` und eine `.md`-Seite abrufbar.

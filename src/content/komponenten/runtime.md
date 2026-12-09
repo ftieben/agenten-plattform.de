@@ -7,6 +7,8 @@ gruppe: "Ausführung"
 verwandt: [sessions, sandbox, observability, agent-framework]
 standards: ["OpenTelemetry", "OCI-Container", "Kubernetes"]
 souveraenitaet: "Die Runtime bestimmt, wo Agenten und ihre Daten laufen, und lässt sich in der EU oder On-Prem betreiben."
+seoTitel: "Agent Runtime: Laufzeitumgebung für KI-Agenten"
+aktualisiert: 2026-12-08
 ---
 
 ## Was ist das
@@ -29,7 +31,7 @@ Wählen Sie Betriebsort und Betriebsmodell passend zur Datenklassifizierung. Con
 
 ## Verwandte Komponenten
 
-- [Sessions](/komponenten/sessions)
-- [Sandbox](/komponenten/sandbox)
-- [Observability](/komponenten/observability)
-- [Agent-Framework & SDK](/komponenten/agent-framework)
+- [Sessions](/komponenten/sessions/)
+- [Sandbox](/komponenten/sandbox/)
+- [Observability](/komponenten/observability/)
+- [Agent-Framework & SDK](/komponenten/agent-framework/)

@@ -124,11 +124,7 @@ const seiten = defineCollection({ /* title, description, order, nav */ });
 
 ## Analytics und Consent
 
-- `consent.ts` ruft zuerst `gtag('consent','default', {analytics_storage:'denied', ad_storage:'denied', ad_user_data:'denied', ad_personalization:'denied'})` auf.
-- Das GA-Skript wird erst nach Zustimmung nachgeladen. Die Entscheidung liegt in `localStorage`.
-- Der Footer-Link „Cookie-Einstellungen“ öffnet den Banner erneut.
-- `PUBLIC_GA_ID` wird zur Build-Zeit gelesen. Fehlt sie, entfallen Banner und Skript.
-- Die CSP erlaubt `googletagmanager.com` und `google-analytics.com`.
+Entfallen am 2026-12-09: keine Webanalyse, keine Cookies, kein Banner.
 
 ## Header (Auszug `_headers`)
 
@@ -137,7 +133,7 @@ const seiten = defineCollection({ /* title, description, order, nav */ });
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=()
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; img-src 'self' data: https://*.google-analytics.com; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; connect-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'
 /*.md
   Content-Type: text/markdown; charset=utf-8
 ```

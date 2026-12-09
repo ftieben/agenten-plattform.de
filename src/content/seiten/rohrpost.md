@@ -3,10 +3,14 @@ title: "Rohrpost: Langzeitgedächtnis für KI"
 description: "Rohrpost von rohrpost.io ist ein Langzeitgedächtnis für KI-Assistenten und Agenten, das auf eigener Hardware läuft."
 order: 30
 nav: true
+seoTitel: "Rohrpost: Langzeitgedächtnis für KI auf eigener Hardware"
+aktualisiert: 2026-12-09
 ---
 
-[Rohrpost](https://rohrpost.io/) ↗ (externe Seite) ist ein Langzeitgedächtnis für KI-Assistenten und Agenten. Das Leitmotiv des Projekts lautet sinngemäß: Wer Tokens ausgibt, soll das Wissen behalten. In der Architektur dieser Seite gehört Rohrpost zur Komponente [Memory & Wissen](/komponenten/memory) in der Ebene Run.
+[Rohrpost](https://rohrpost.io/) ↗ (externe Seite) ist ein Langzeitgedächtnis für KI-Assistenten und Agenten. Das Leitmotiv des Projekts lautet sinngemäß: Wer Tokens ausgibt, soll das Wissen behalten. In der Architektur dieser Seite gehört Rohrpost zur Komponente [Memory & Wissen](/komponenten/memory/) in der Ebene Run.
 
+> **Eigeninteresse:** Rohrpost ist ein Projekt des Autors von agenten-plattform.de. Diese Seite ist keine unabhängige Bewertung.
+>
 > Die Angaben auf dieser Seite sind eine Zusammenfassung der Darstellung auf rohrpost.io. Maßgeblich ist die dortige Beschreibung.
 
 ## Das Problem
@@ -28,7 +32,7 @@ Ohne Gedächtnis beginnt jede Sitzung bei null. Architektur, Randbedingungen und
 - **Replaybarer Stream:** Interaktionen werden dauerhaft aufgezeichnet und lassen sich erneut abspielen.
 - **Rust:** Laut Projekt läuft Rohrpost auch auf einem kleinen VPS oder einem Raspberry Pi.
 - **Graph Explorer:** Der Wissensbestand lässt sich visuell durchsuchen.
-- **Skills Registry:** Bewährte Prompts und Arbeitsanweisungen werden als benannte Skills abgelegt und von Agenten abgerufen. Siehe [Prompt- & Skill-Registry](/komponenten/prompt-skill-registry).
+- **Skills Registry:** Bewährte Prompts und Arbeitsanweisungen werden als benannte Skills abgelegt und von Agenten abgerufen. Siehe [Prompt- & Skill-Registry](/komponenten/prompt-skill-registry/).
 - **Open Knowledge Format:** Export als lesbare Dokumente, um Wissen mitzunehmen oder zu archivieren, ohne Lock-in.
 - **OpenAI-kompatibler Proxy:** Bestehende Anwendungen lassen sich ohne Codeänderung anbinden.
 - **On-Prem zuerst:** Rohrpost läuft auf eigenem Server, sensible Gespräche verlassen laut Projekt das eigene Netz nicht. Eine nutzungsabhängige Cloud-Gebühr pro Arbeitsplatz entfällt.
@@ -37,7 +41,7 @@ Ohne Gedächtnis beginnt jede Sitzung bei null. Architektur, Randbedingungen und
 
 - **Einzelentwickler:** Kontext nicht jedes Mal neu erklären müssen.
 - **Teams:** Gemeinsamer Wissensgraph statt Wissen in einzelnen Chatverläufen. Das erleichtert auch das Onboarding.
-- **Unternehmen:** Selbst betriebener Einsatz mit Audit-Spur für Compliance. Siehe [Compliance & Audit](/komponenten/compliance-audit).
+- **Unternehmen:** Selbst betriebener Einsatz mit Audit-Spur für Compliance. Siehe [Compliance & Audit](/komponenten/compliance-audit/).
 
 ## Betriebsarten
 
@@ -49,6 +53,6 @@ Ohne Gedächtnis beginnt jede Sitzung bei null. Architektur, Randbedingungen und
 
 ## Einordnung in die Plattform
 
-Rohrpost deckt vor allem [Memory & Wissen](/komponenten/memory) ab. Die Audit-Spur berührt [Compliance & Audit](/komponenten/compliance-audit), die Skills Registry die [Prompt- & Skill-Registry](/komponenten/prompt-skill-registry). Der Betrieb auf eigener Hardware passt zu den Anforderungen an [Souveränität](/souveraenitaet).
+Rohrpost deckt vor allem [Memory & Wissen](/komponenten/memory/) ab. Die Audit-Spur berührt [Compliance & Audit](/komponenten/compliance-audit/), die Skills Registry die [Prompt- & Skill-Registry](/komponenten/prompt-skill-registry/). Der Betrieb auf eigener Hardware passt zu den Anforderungen an [Souveränität](/souveraenitaet/).
 
 [Zu rohrpost.io ↗](https://rohrpost.io/)

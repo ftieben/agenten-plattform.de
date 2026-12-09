@@ -27,14 +27,14 @@ jobs:
       - name: Build
         run: pnpm build
 
-      - name: Tests (Consent, Markdown/llms.txt gegen dist/)
+      - name: Tests (Markdown/llms.txt gegen dist/)
         run: pnpm test
 
       - name: Linkprüfung
         run: pnpm check:links
       - name: Playwright-Browser installieren
         run: pnpm exec playwright install --with-deps chromium
-      - name: E2E-Builds (mit und ohne PUBLIC_GA_ID)
+      - name: E2E-Build
         run: pnpm build:e2e
-      - name: E2E-Tests (Smoke, axe, Consent)
+      - name: E2E-Tests (Smoke, axe)
         run: pnpm test:e2e

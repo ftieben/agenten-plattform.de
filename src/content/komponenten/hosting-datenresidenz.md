@@ -7,6 +7,8 @@ badge: eu
 verwandt: [betriebsmodelle, inferenz, memory]
 standards: ["ISO/IEC 27001", "EU-Cloud-Zertifizierungen"]
 souveraenitaet: "Datenresidenz in der EU ist eine Voraussetzung, aber nicht allein ausreichend für Souveränität."
+seoTitel: "KI-Hosting und Datenresidenz: Wo Ihre Daten liegen"
+aktualisiert: 2026-12-08
 ---
 
 ## Was ist das
@@ -28,6 +30,6 @@ Prüfen Sie Speicherort, Verarbeitungsorte, Unterauftragnehmer und mögliche Zug
 
 ## Verwandte Komponenten
 
-- [Betriebsmodelle (On-Prem, EU-Cloud)](/komponenten/betriebsmodelle)
-- [Modell-Inferenz](/komponenten/inferenz)
-- [Memory & Wissen](/komponenten/memory)
+- [Betriebsmodelle (On-Prem, EU-Cloud)](/komponenten/betriebsmodelle/)
+- [Modell-Inferenz](/komponenten/inferenz/)
+- [Memory & Wissen](/komponenten/memory/)

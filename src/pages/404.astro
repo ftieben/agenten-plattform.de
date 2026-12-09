@@ -1,0 +1,28 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+<BaseLayout title="Seite nicht gefunden" description="Diese Seite gibt es nicht oder nicht mehr.">
+  <meta slot="head" name="robots" content="noindex" />
+  <div class="container fehler">
+    <h1>Diese Seite gibt es nicht</h1>
+    <p>Der Link ist veraltet oder die Adresse enthält einen Tippfehler. Alle Bausteine finden Sie in der Architekturzeichnung.</p>
+    <p class="fehler__links">
+      <a class="button" href="/#architektur">Zur Architektur</a>
+      <a class="button button--secondary" href="/warum/">Wozu eine Agenten-Plattform?</a>
+    </p>
+  </div>
+</BaseLayout>
+<style>
+  .fehler {
+    padding-block: var(--space-16);
+  }
+  .fehler p {
+    max-width: 34rem;
+    font-size: var(--text-lg);
+  }
+  .fehler__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+  }
+</style>

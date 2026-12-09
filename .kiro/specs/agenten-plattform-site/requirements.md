@@ -78,15 +78,11 @@ Akzeptanzkriterien:
 Akzeptanzkriterien:
 1. Header und Footer enthalten Links zu GitHub, LinkedIn, Medium und tieben.biz (URLs in zentraler Konfiguration).
 2. Eine „Über mich“-Seite enthält ein Kurzprofil und Verweise auf Artikel.
-3. Impressum und Datenschutzerklärung existieren und nennen Google Analytics.
+3. Impressum und Datenschutzerklärung existieren.
 4. Das Design ist professionell und konsistent, unterstützt Hell/Dunkel (`prefers-color-scheme`) und erfüllt WCAG 2.1 AA.
 
-### R8: Google Analytics mit Einwilligung
-Akzeptanzkriterien:
-1. Google Analytics 4 wird nur nach ausdrücklicher Einwilligung über einen Consent-Banner geladen (Consent Mode v2, Default: denied).
-2. Die Messung-ID kommt aus der Umgebungsvariable `PUBLIC_GA_ID`. Ohne ID wird nichts geladen.
-3. Der Nutzer kann die Einwilligung jederzeit widerrufen (Link im Footer).
-4. Datenschutzhinweise zu Google Analytics sind in der Datenschutzerklärung dokumentiert.
+### R8: Google Analytics mit Einwilligung (entfallen am 2026-12-09)
+Die Seite verwendet keine Webanalyse, keine Cookies und keinen Consent-Banner.
 
 ### R9: LLM-freundliche Markdown-Ausgabe
 **User Story:** Als LLM oder Agent-Entwickler möchte ich Inhalte als sauberes Markdown abrufen.

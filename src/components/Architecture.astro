@@ -35,7 +35,7 @@ const querEbene = ebenen.find((e) => e.kategorie.id === QUER);
       data-kategorie={kategorie.id}
     >
       <h3 id={`ebene-${kategorie.id}`} class="layer__title">
-        <a href={`/kategorien/${kategorie.id}`}>{kategorie.data.title}</a>
+        <a href={`/kategorien/${kategorie.id}/`}>{kategorie.data.title}</a>
       </h3>
       <div class="layer__groups">
       {gruppen.map((g) => (
@@ -68,7 +68,7 @@ const querEbene = ebenen.find((e) => e.kategorie.id === QUER);
       data-kategorie={kategorie.id}
     >
       <h3 id={`ebene-${kategorie.id}`} class="layer__title">
-        <a href={`/kategorien/${kategorie.id}`}>{kategorie.data.title}</a>
+        <a href={`/kategorien/${kategorie.id}/`}>{kategorie.data.title}</a>
       </h3>
       {gruppen.map((g) => (
         <div class="layer__group">

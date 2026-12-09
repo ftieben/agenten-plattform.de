@@ -7,6 +7,8 @@ gruppe: "Agenten bauen"
 verwandt: [registry, agent-framework, memory]
 standards: ["MCP", "Open Knowledge Format"]
 souveraenitaet: "Offene Formate machen Prompts und Skills portabel und unabhängig von einer Plattform."
+seoTitel: "Prompt- & Skill-Registry: Prompts versioniert verwalten"
+aktualisiert: 2026-12-08
 ---
 
 ## Was ist das
@@ -28,6 +30,6 @@ Prompts können vertrauliche Informationen enthalten und sollten wie Quellcode z
 
 ## Verwandte Komponenten
 
-- [Registry](/komponenten/registry)
-- [Agent-Framework & SDK](/komponenten/agent-framework)
-- [Memory & Wissen](/komponenten/memory)
+- [Registry](/komponenten/registry/)
+- [Agent-Framework & SDK](/komponenten/agent-framework/)
+- [Memory & Wissen](/komponenten/memory/)

@@ -6,6 +6,8 @@ order: 2
 verwandt: [hosting-datenresidenz, runtime, offenheit-portabilitaet]
 standards: ["Kubernetes", "OCI-Container", "ISO/IEC 27001"]
 souveraenitaet: "Je näher der Betrieb an der eigenen Organisation, desto größer die Kontrolle, aber auch der Aufwand."
+seoTitel: "KI-Plattform betreiben: On-Premises oder EU-Cloud?"
+aktualisiert: 2026-12-04
 ---
 
 ## Was ist das
@@ -28,6 +30,6 @@ Vergleichen Sie Kontrolle, Aufwand, Zertifizierungen und Ausstiegsmöglichkeiten
 
 ## Verwandte Komponenten
 
-- [Hosting & Datenresidenz](/komponenten/hosting-datenresidenz)
-- [Agent Runtime](/komponenten/runtime)
-- [Offenheit & Portabilität](/komponenten/offenheit-portabilitaet)
+- [Hosting & Datenresidenz](/komponenten/hosting-datenresidenz/)
+- [Agent Runtime](/komponenten/runtime/)
+- [Offenheit & Portabilität](/komponenten/offenheit-portabilitaet/)

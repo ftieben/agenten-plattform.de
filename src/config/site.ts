@@ -31,8 +31,6 @@ export const site = {
       beschreibung: 'Inoffizielle STACKIT-Tutorials und Anleitungen',
     },
   },
-  /** GA4-Mess-ID, zur Build-Zeit aus PUBLIC_GA_ID. Leer = Banner und Skript entfallen. */
-  gaId: (import.meta.env.PUBLIC_GA_ID ?? '').trim(),
 } as const;
 
 /** Social-Links in Anzeigereihenfolge (Header, Footer, Portfolio-Zeile). */

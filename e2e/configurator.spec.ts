@@ -261,6 +261,35 @@ test.describe('Prompt-Dialog', () => {
   });
 });
 
+test.describe('Beispiele und Zielkonflikte', () => {
+  test('Beispiel ersetzt die Auswahl und lässt sich rückgängig machen', async ({ page }) => {
+    await selectKubernetes(page);
+    await page.keyboard.press('Escape');
+    await page.getByRole('button', { name: /Mittelstand/ }).click();
+    await expect(count(page)).toHaveText('8 Produkte gewählt');
+    await bar(page, 'Rückgängig').click();
+    await expect(count(page)).toHaveText('1 Produkt gewählt');
+  });
+
+  test('Zielplattform wird vorgeschlagen, Konflikt gemeldet und per Klick gelöst', async ({ page }) => {
+    await page.goto('/#sel=stackit,stackit-ske');
+    await bar(page, 'Prompt erzeugen').click();
+    const dlg = page.locator('dialog[data-prompt-dialog]');
+    const konflikt = dlg.locator('[data-prompt-konflikt]');
+    await expect(dlg.getByRole('radio', { name: 'STACKIT' })).toBeChecked();
+    await expect(konflikt).toBeEmpty();
+
+    await dlg.getByRole('radio', { name: /AWS/ }).check();
+    await expect(konflikt).toContainText('Passt nicht zu Amazon Web Services');
+    await expect(dlg.locator('[data-prompt-output]')).toHaveValue(/Zielkonflikt/);
+
+    await konflikt.getByRole('button', { name: 'Zu STACKIT wechseln' }).click();
+    await expect(dlg.getByRole('radio', { name: 'STACKIT' })).toBeChecked();
+    await expect(konflikt).toBeEmpty();
+    await expect(dlg.locator('[data-prompt-output]')).not.toHaveValue(/Zielkonflikt/);
+  });
+});
+
 test.describe('Ohne JavaScript', () => {
   test.use({ javaScriptEnabled: false });
 

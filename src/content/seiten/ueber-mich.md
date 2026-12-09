@@ -3,6 +3,8 @@ title: "Über mich"
 description: "Kurzprofil des Autors von agenten-plattform.de"
 order: 40
 nav: true
+seoTitel: "Florian Tieben: Autor von agenten-plattform.de"
+aktualisiert: 2026-12-09
 ---
 
 ## Kurzprofil
@@ -22,7 +24,7 @@ Weitere Details finden Sie auf [tieben.biz](https://tieben.biz).
 
 ## Projekte
 
-- [Rohrpost](/rohrpost): Langzeitgedächtnis für KI auf eigener Hardware ([rohrpost.io ↗](https://rohrpost.io/))
+- [Rohrpost](/rohrpost/): Langzeitgedächtnis für KI auf eigener Hardware ([rohrpost.io ↗](https://rohrpost.io/))
 
 ## Kontakt
 

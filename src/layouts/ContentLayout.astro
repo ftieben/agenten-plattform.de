@@ -1,17 +1,14 @@
 ---
 import BaseLayout from './BaseLayout.astro';
-import type { JsonLdKind } from '../components/SeoHead.astro';
-
-export interface Crumb {
-  label: string;
-  href?: string;
-}
+import type { Crumb, JsonLdKind } from '../components/SeoHead.astro';
 
 export interface Props {
   title: string;
   description: string;
   markdownPath?: string;
   jsonLd?: JsonLdKind;
+  seoTitel?: string;
+  dateModified?: string;
   breadcrumbs?: Crumb[];
   /** Kategorie-ID: färbt die Seite in der Ebenenfarbe ein. */
   kategorie?: string;
@@ -20,7 +17,7 @@ export interface Props {
 const { breadcrumbs = [], kategorie, ...seo } = Astro.props;
 ---
 
-<BaseLayout {...seo}>
+<BaseLayout {...seo} breadcrumbs={breadcrumbs}>
   <div class="container content" data-kategorie={kategorie}>
     {
       breadcrumbs.length > 0 && (

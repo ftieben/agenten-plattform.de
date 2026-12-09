@@ -67,6 +67,10 @@ for (const scheme of ['light', 'dark'] as const) {
         await expect(dlg).toBeVisible();
         await expect(dlg).toHaveAccessibleName(/.+/);
         await expectNoViolations(page);
+        // `stackit-ske` passt nicht zu AWS: Konflikthinweis sichtbar.
+        await dlg.getByRole('radio', { name: /AWS/ }).check();
+        await expect(dlg.locator('[data-prompt-konflikt] button')).toBeVisible();
+        await expectNoViolations(page);
         await dlg.getByRole('radio', { name: 'STACKIT' }).check();
         await expect(dlg.locator('[data-guru-hint]')).toBeVisible();
         await expectNoViolations(page);

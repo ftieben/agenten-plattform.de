@@ -7,6 +7,8 @@ gruppe: "Modelle und Inferenz"
 verwandt: [inferenz, agent-framework, offenheit-portabilitaet]
 standards: ["ONNX", "OpenAI-kompatible API"]
 souveraenitaet: "Open-Weights-Modelle lassen sich selbst betreiben und verringern die Abhängigkeit von Anbietern."
+seoTitel: "LLMs für KI-Agenten: proprietär oder Open Weights?"
+aktualisiert: 2026-12-08
 ---
 
 ## Was ist das
@@ -28,6 +30,6 @@ Klären Sie, wo Daten bei der Nutzung verarbeitet werden, ob Eingaben zum Traini
 
 ## Verwandte Komponenten
 
-- [Modell-Inferenz](/komponenten/inferenz)
-- [Agent-Framework & SDK](/komponenten/agent-framework)
-- [Offenheit & Portabilität](/komponenten/offenheit-portabilitaet)
+- [Modell-Inferenz](/komponenten/inferenz/)
+- [Agent-Framework & SDK](/komponenten/agent-framework/)
+- [Offenheit & Portabilität](/komponenten/offenheit-portabilitaet/)

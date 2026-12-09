@@ -7,6 +7,8 @@ gruppe: "Beobachten und Verbessern"
 verwandt: [evaluation, observability, modelle]
 standards: ["OpenTelemetry"]
 souveraenitaet: "Modellwechsel und Eigenbetrieb sind Hebel, die nur bei portabler Architektur offenstehen."
+seoTitel: "KI-Agenten optimieren: Qualität, Kosten, Tempo"
+aktualisiert: 2026-12-08
 ---
 
 ## Was ist das
@@ -27,6 +29,6 @@ Agentenkosten und Qualität schwanken stark mit Konfiguration. Gezielte Optimier
 
 ## Verwandte Komponenten
 
-- [Evaluation](/komponenten/evaluation)
-- [Observability](/komponenten/observability)
-- [Modelle (proprietär & Open Weights)](/komponenten/modelle)
+- [Evaluation](/komponenten/evaluation/)
+- [Observability](/komponenten/observability/)
+- [Modelle (proprietär & Open Weights)](/komponenten/modelle/)

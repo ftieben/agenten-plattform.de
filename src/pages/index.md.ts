@@ -17,7 +17,7 @@ ${overview}
 
 ## Rohrpost: Langzeitgedächtnis für KI
 
-Wer Tokens ausgibt, soll das Wissen behalten. [Rohrpost](https://rohrpost.io/) ist ein Langzeitgedächtnis für KI-Assistenten und Agenten, das auf eigener Infrastruktur laufen kann. Die Pipeline lautet Capture, Transport, Distill, Recall. Mehr dazu: ${mdLink('Rohrpost auf dieser Seite', '/rohrpost')}.
+Wer Tokens ausgibt, soll das Wissen behalten. [Rohrpost](https://rohrpost.io/), ein Projekt des Autors, ist ein Langzeitgedächtnis für KI-Assistenten und Agenten, das auf eigener Infrastruktur laufen kann. Die Pipeline lautet Capture, Transport, Distill, Recall. Mehr dazu: ${mdLink('Rohrpost auf dieser Seite', '/rohrpost')}.
 
 ## Weitere Seiten
 

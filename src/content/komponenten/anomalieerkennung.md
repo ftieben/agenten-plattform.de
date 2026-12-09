@@ -7,6 +7,8 @@ gruppe: "Schutz und Nachweis"
 verwandt: [observability, guardrails, compliance-audit]
 standards: ["OpenTelemetry"]
 souveraenitaet: "Auswertung im eigenen Betrieb vermeidet, dass Verhaltensdaten an Dritte gehen."
+seoTitel: "Anomalieerkennung für KI-Agenten: Auffälliges erkennen"
+aktualisiert: 2026-12-08
 ---
 
 ## Was ist das
@@ -27,6 +29,6 @@ Verhaltensdaten können Rückschlüsse auf Beschäftigte zulassen. Klären Sie Z
 
 ## Verwandte Komponenten
 
-- [Observability](/komponenten/observability)
-- [Sicherheit & Guardrails](/komponenten/guardrails)
-- [Compliance & Audit](/komponenten/compliance-audit)
+- [Observability](/komponenten/observability/)
+- [Sicherheit & Guardrails](/komponenten/guardrails/)
+- [Compliance & Audit](/komponenten/compliance-audit/)

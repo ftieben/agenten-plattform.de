@@ -7,6 +7,8 @@ gruppe: "Testen und Bewerten"
 verwandt: [simulation, observability, optimierung]
 standards: ["OpenTelemetry"]
 souveraenitaet: "Testdaten aus dem Betrieb sind oft vertraulich und sollten in kontrollierter Umgebung bleiben."
+seoTitel: "KI-Agenten evaluieren: Qualität systematisch messen"
+aktualisiert: 2026-12-08
 ---
 
 ## Was ist das
@@ -27,6 +29,6 @@ Testdaten aus echten Vorgängen können personenbezogene Daten enthalten und bra
 
 ## Verwandte Komponenten
 
-- [Simulation](/komponenten/simulation)
-- [Observability](/komponenten/observability)
-- [Optimierung](/komponenten/optimierung)
+- [Simulation](/komponenten/simulation/)
+- [Observability](/komponenten/observability/)
+- [Optimierung](/komponenten/optimierung/)

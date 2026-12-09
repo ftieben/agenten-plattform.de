@@ -39,6 +39,12 @@ export function initSelectionBar(bar: HTMLElement, store: Store): void {
     undoBtn.hidden = true;
   };
 
+  /** Frist abgelaufen: auch die Meldung dazu entfernen. */
+  const expireUndo = () => {
+    hideUndo();
+    message.textContent = '';
+  };
+
   const render = () => {
     const n = store.getSelection().length;
     count.textContent = n === 0 ? 'Keine Produkte gewählt' : n === 1 ? '1 Produkt gewählt' : `${n} Produkte gewählt`;
@@ -82,7 +88,7 @@ export function initSelectionBar(bar: HTMLElement, store: Store): void {
     undoBtn.hidden = false;
     say('Auswahl zurückgesetzt. Rückgängig ist 10 Sekunden verfügbar.');
     clearTimeout(undoTimer);
-    undoTimer = setTimeout(hideUndo, UNDO_MS);
+    undoTimer = setTimeout(expireUndo, UNDO_MS);
     // Der fokussierte Button ist jetzt deaktiviert; Fokus auf „Rückgängig“ verschieben.
     undoBtn.focus();
   });
@@ -95,6 +101,27 @@ export function initSelectionBar(bar: HTMLElement, store: Store): void {
     say('Auswahl wiederhergestellt');
     resetBtn.focus();
   });
+
+  const beispiele = document.querySelector<HTMLElement>('[data-beispiele]');
+  if (beispiele) {
+    for (const btn of beispiele.querySelectorAll<HTMLButtonElement>('[data-beispiel]')) {
+      btn.addEventListener('click', () => {
+        const { titel, ...snapshot } = JSON.parse(btn.dataset.beispiel as string) as Snapshot & { titel: string };
+        const vorher = store.getSnapshot();
+        hideUndo();
+        store.restore(snapshot);
+        const ersetzt = vorher.selection.length > 0 && vorher.selection.join() !== store.getSelection().join();
+        if (ersetzt) {
+          // Eine eigene Auswahl darf nicht verloren gehen.
+          undoSnapshot = vorher;
+          undoBtn.hidden = false;
+          undoTimer = setTimeout(expireUndo, UNDO_MS);
+        }
+        say(`Beispiel „${titel}“ geladen.${ersetzt ? ' Rückgängig ist 10 Sekunden verfügbar.' : ''}`);
+      });
+    }
+    beispiele.hidden = false;
+  }
 
   store.addEventListener('selectionchange', render);
   render();

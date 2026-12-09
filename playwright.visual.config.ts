@@ -1,6 +1,6 @@
 import { defineConfig } from '@playwright/test';
 // Visuelle Regression der Architektur-Zeichnung auf der Startseite (R10.10).
-// Voraussetzung: `pnpm build:e2e` (oder `PUBLIC_GA_ID= astro build`) hat dist/ erzeugt.
+// Voraussetzung: `pnpm build:e2e` hat dist/ erzeugt.
 // Baselines liegen in e2e-visual/*-snapshots/ und sind plattformabhängig (Linux/Chromium).
 // Aktualisieren: `pnpm test:visual:update`.
 export default defineConfig({

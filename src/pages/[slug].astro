@@ -13,6 +13,8 @@ const { Content } = await render(entry);
 
 <ContentLayout
   title={entry.data.title}
+  seoTitel={entry.data.seoTitel}
+  dateModified={entry.data.aktualisiert.toISOString().slice(0, 10)}
   description={entry.data.description}
   markdownPath={`/${entry.id}.md`}
   jsonLd="article"

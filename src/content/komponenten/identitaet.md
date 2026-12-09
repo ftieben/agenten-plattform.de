@@ -7,6 +7,8 @@ gruppe: "Zugriff und Steuerung"
 verwandt: [policy, gateway, a2a]
 standards: ["OAuth 2.1", "OpenID Connect", "SPIFFE"]
 souveraenitaet: "Eigene Identitätsverwaltung hält Zugriffsentscheidungen in der Hand der Organisation."
+seoTitel: "Identität für KI-Agenten: Rechte sicher delegieren"
+aktualisiert: 2026-12-08
 ---
 
 ## Was ist das
@@ -29,6 +31,6 @@ Zuordenbarkeit ist eine Grundlage für Audit und Rechenschaft. Prüfen Sie, wie 
 
 ## Verwandte Komponenten
 
-- [Policy](/komponenten/policy)
-- [Gateway](/komponenten/gateway)
-- [Agent-zu-Agent-Kommunikation (A2A)](/komponenten/a2a)
+- [Policy](/komponenten/policy/)
+- [Gateway](/komponenten/gateway/)
+- [Agent-zu-Agent-Kommunikation (A2A)](/komponenten/a2a/)

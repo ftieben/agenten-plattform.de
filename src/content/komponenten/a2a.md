@@ -7,6 +7,8 @@ gruppe: "Tools, Wissen und andere Agenten"
 verwandt: [identitaet, gateway, registry, tools-konnektoren]
 standards: ["A2A", "OAuth 2.1", "JSON-RPC"]
 souveraenitaet: "Offene Protokolle erlauben Zusammenarbeit über Anbietergrenzen hinweg ohne Bindung an ein Ökosystem."
+seoTitel: "A2A-Protokoll: Wie KI-Agenten zusammenarbeiten"
+aktualisiert: 2026-12-08
 ---
 
 ## Was ist das
@@ -29,7 +31,7 @@ Wenn Agenten Organisationsgrenzen überschreiten, müssen Identität, Berechtigu
 
 ## Verwandte Komponenten
 
-- [Identität](/komponenten/identitaet)
-- [Gateway](/komponenten/gateway)
-- [Registry](/komponenten/registry)
-- [Tools & Konnektoren (MCP)](/komponenten/tools-konnektoren)
+- [Identität](/komponenten/identitaet/)
+- [Gateway](/komponenten/gateway/)
+- [Registry](/komponenten/registry/)
+- [Tools & Konnektoren (MCP)](/komponenten/tools-konnektoren/)

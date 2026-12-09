@@ -2,6 +2,8 @@
 title: Build
 kurz: Agenten entwerfen, mit Modellen, Werkzeugen und Wissen ausstatten.
 order: 1
+seoTitel: "KI-Agenten entwickeln: Frameworks, Modelle und Tools"
+aktualisiert: 2026-12-04
 ---
 
 Die Ebene **Build** umfasst alles, was Teams brauchen, um Agenten zu entwerfen und zusammenzusetzen. Dazu gehören Frameworks und SDKs, Low-Code-Werkzeuge, die Auswahl und der Betrieb von Modellen, die Anbindung von Tools und Datenquellen sowie die Kommunikation zwischen Agenten.

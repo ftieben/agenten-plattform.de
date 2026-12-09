@@ -71,7 +71,7 @@ const promptCatalogJson = JSON.stringify(promptCatalog).replace(/</g, '\\u003c')
         <h3 class="product-panel__title" tabindex="-1" data-panel-heading>{c.data.title}</h3>
         <p class="product-panel__kurz">{c.data.kurz}</p>
         <p>
-          <a href={`/komponenten/${c.id}`}>Zur Seite „{c.data.title}“</a>
+          <a href={`/komponenten/${c.id}/`}>Zur Seite „{c.data.title}“</a>
         </p>
         {produkte.length > 0 ? (
           <fieldset class="product-panel__fieldset">

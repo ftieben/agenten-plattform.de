@@ -216,6 +216,53 @@ function deployHint(p: PromptProdukt, ziel: Ziel): string {
   return parts.length ? parts.join('. ') : fallback;
 }
 
+// ---------------------------------------------------------------------------
+// Passung von Auswahl und Zielplattform
+// ---------------------------------------------------------------------------
+
+const CLOUDS = ['gcp', 'aws', 'stackit'] as const;
+
+/** Zielplattform, an die ein Managed-Produkt gebunden ist. Modelle zählen nicht, sie werden per API angebunden. */
+function heimat(p: PromptProdukt): Ziel | undefined {
+  if (p.lizenz !== 'managed' || p.komponenten.every((k) => k === 'modelle')) return undefined;
+  const ziele = CLOUDS.filter((z) => p.deploy[z]);
+  return ziele.length === 1 ? ziele[0] : undefined;
+}
+
+const auswahl = (selection: string[], produkte: PromptProdukt[]) => {
+  const ids = new Set(selection);
+  return produkte.filter((p) => ids.has(p.id));
+};
+
+/** Zielplattform, zu der die meisten gewählten Produkte gehören. Ohne eindeutiges Ergebnis `undefined`. */
+export function suggestZiel(selection: string[], produkte: PromptProdukt[]): Ziel | undefined {
+  const zahl = new Map<Ziel, number>();
+  for (const p of auswahl(selection, produkte)) {
+    const z = heimat(p);
+    if (z) zahl.set(z, (zahl.get(z) ?? 0) + 1);
+  }
+  const [erster, zweiter] = [...zahl].sort((a, b) => b[1] - a[1]);
+  return erster && erster[1] !== zweiter?.[1] ? erster[0] : undefined;
+}
+
+/** Gewählte Produkte, die sich auf der Zielplattform nicht betreiben lassen. */
+export function findKonflikte(selection: string[], produkte: PromptProdukt[], ziel: Ziel): PromptProdukt[] {
+  return auswahl(selection, produkte).filter((p) => {
+    const h = heimat(p);
+    if (ziel === 'kubernetes') {
+      // Managed Kubernetes passt, andere Laufzeiten eines Hyperscalers nicht.
+      return (h === 'aws' || h === 'gcp') && p.komponenten.includes('runtime');
+    }
+    const hosting = p.lizenz === 'managed' && p.komponenten.includes('hosting-datenresidenz');
+    return (h !== undefined && h !== ziel) || (hosting && !p.deploy[ziel]);
+  });
+}
+
+/** Managed-Produkte ohne Betrieb in der EU oder on-prem, relevant bei geforderter Datenresidenz. */
+export function findNichtEu(selection: string[], produkte: PromptProdukt[]): PromptProdukt[] {
+  return auswahl(selection, produkte).filter((p) => p.lizenz === 'managed' && !p.herkunft.includes('eu') && !p.herkunft.includes('on-prem'));
+}
+
 function oneLine(s: string): string {
   return s.replace(/\s+/g, ' ').trim();
 }
@@ -268,7 +315,7 @@ export function buildComponentList(snapshot: Snapshot, catalog: PromptCatalog, z
   return lines.join('\n');
 }
 
-function buildRequirements(options: PromptOptions, catalog: PromptCatalog, umgebung: Umgebung): string {
+function buildRequirements(options: PromptOptions, catalog: PromptCatalog, umgebung: Umgebung, konflikte: string[]): string {
   const modell = options.betriebsmodell ?? DEFAULT_BETRIEBSMODELL;
   const lines = [
     `- Umgebung: ${umgebung}.`,
@@ -280,6 +327,7 @@ function buildRequirements(options: PromptOptions, catalog: PromptCatalog, umgeb
     .map(([id, v]) => ({ id, order: v.order, body: v.body.trim() }))
     .sort(byOrderThenId);
   for (const b of blocks) lines.push(b.body);
+  lines.push(...konflikte);
   return lines.join('\n');
 }
 
@@ -305,6 +353,19 @@ export function buildPrompt(input: PromptInput): string {
   const umgebung = UMGEBUNGEN.includes(options.umgebung as Umgebung) ? (options.umgebung as Umgebung) : DEFAULT_UMGEBUNG;
   const region = sanitizeRegion(options.region, DEFAULT_REGION[ziel]);
 
+  const titel = (ps: PromptProdukt[]) => ps.map((p) => oneLine(p.title)).join(', ');
+  const fremd = findKonflikte(snapshot.selection, catalog.produkte, ziel);
+  const nichtEu = [...(options.anforderungen ?? [])].includes('datenresidenz')
+    ? findNichtEu(snapshot.selection, catalog.produkte)
+    : [];
+  const konflikte: string[] = [];
+  if (fremd.length) {
+    konflikte.push(`- Zielkonflikt: ${titel(fremd)} gehört nicht zu ${ZIEL_LABEL[ziel]}. Benenne den Konflikt und schlage eine Auflösung vor, bevor du Code erzeugst.`);
+  }
+  if (nichtEu.length) {
+    konflikte.push(`- Datenresidenz ist gefordert, aber für ${titel(nichtEu)} ist kein Betrieb in der EU oder on-prem hinterlegt. Prüfe EU-Regionen oder nenne Alternativen.`);
+  }
+
   const g = options.stackitGuru;
   const guruZeile =
     ziel === 'stackit' && (options.includeStackitGuru ?? true) && g
@@ -316,7 +377,7 @@ export function buildPrompt(input: PromptInput): string {
     iac: IAC_LABEL[iac],
     stackit_guru_zeile: guruZeile,
     komponenten: buildComponentList(snapshot, catalog, ziel),
-    anforderungen: buildRequirements(options, catalog, umgebung),
+    anforderungen: buildRequirements(options, catalog, umgebung, konflikte),
     region,
     umgebung,
     freitext: sanitizeFreitext(options.freitext) || '(keine)',

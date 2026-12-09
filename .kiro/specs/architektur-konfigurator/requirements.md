@@ -96,7 +96,7 @@ Akzeptanzkriterien:
 ### R7: Datenschutz, Analytics und Sicherheit
 Akzeptanzkriterien:
 1. Auswahl und Prompt verlassen den Browser nicht. Die Datenschutzerklärung nennt `localStorage` und den URL-Hash.
-2. Analytics-Ereignisse (nur nach Einwilligung, Consent Mode v2) enthalten ausschließlich aggregierte Aktionen: `config_export`, `prompt_generate` mit Zielplattform und Anzahl Produkte. Sie enthalten weder Freitext noch Produktlisten.
+2. (Entfallen am 2026-12-09) Es gibt keine Analytics-Ereignisse.
 3. Freitexteingaben werden beim Erzeugen als Daten behandelt. Prompt und SVG werden mit `textContent` bzw. Escaping erzeugt, nie per `innerHTML` aus Nutzereingaben.
 4. Die CSP bleibt streng. PNG-Export nutzt `blob:` und `data:` für Bilder, ohne neue externe Quellen.
 5. Der Prompt fordert keine echten Zugangsdaten an und warnt davor, Secrets einzufügen.

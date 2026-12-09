@@ -92,6 +92,10 @@ for (const file of scanned) {
       broken.push(`${rel}: ${raw} (Ziel fehlt)`);
       continue;
     }
+    // Seiten ohne Schrägstrich am Ende leitet Cloudflare per 307 um.
+    if (pathPart && !pathPart.endsWith('/') && target.endsWith('index.html') && extname(pathPart) !== '.html') {
+      broken.push(`${rel}: ${raw} (Schrägstrich am Ende fehlt)`);
+    }
     if (hash && extname(target) === '.html' && !idsOf(target).has(decodeURIComponent(hash))) {
       broken.push(`${rel}: ${raw} (Anker #${hash} fehlt)`);
     }

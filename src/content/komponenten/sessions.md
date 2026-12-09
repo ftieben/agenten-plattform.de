@@ -7,6 +7,8 @@ gruppe: "Zustand und Gedächtnis"
 verwandt: [runtime, memory, identitaet]
 standards: ["OpenTelemetry", "OAuth 2.1"]
 souveraenitaet: "Sitzungsdaten enthalten oft personenbezogene Inhalte, ihr Speicherort sollte bewusst gewählt werden."
+seoTitel: "Sessions für KI-Agenten: Zustand und Kontext verwalten"
+aktualisiert: 2026-12-08
 ---
 
 ## Was ist das
@@ -28,6 +30,6 @@ Legen Sie Aufbewahrungsfristen und Löschkonzepte fest, denn Sitzungen können p
 
 ## Verwandte Komponenten
 
-- [Agent Runtime](/komponenten/runtime)
-- [Memory & Wissen](/komponenten/memory)
-- [Identität](/komponenten/identitaet)
+- [Agent Runtime](/komponenten/runtime/)
+- [Memory & Wissen](/komponenten/memory/)
+- [Identität](/komponenten/identitaet/)

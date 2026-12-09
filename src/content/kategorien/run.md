@@ -2,6 +2,8 @@
 title: Run
 kurz: Agenten zuverlässig ausführen, skalieren und mit Gedächtnis versorgen.
 order: 2
+seoTitel: "KI-Agenten betreiben: Runtime, Sandbox, Memory"
+aktualisiert: 2026-12-04
 ---
 
 Die Ebene **Run** (auch Scale) betreibt Agenten im Alltag. Sie stellt die Laufzeitumgebung bereit, verwaltet Sitzungen, isoliert die Ausführung von Code und Aktionen in einer Sandbox und gibt Agenten ein langfristiges Gedächtnis.

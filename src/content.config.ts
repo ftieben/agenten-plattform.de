@@ -2,12 +2,21 @@ import { defineCollection, reference } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
+/** Suchmaschinen-Felder aller Inhaltsseiten. */
+const seo = {
+  /** Titel für Suchergebnisse. Ohne Angabe: `title | agenten-plattform.de`. */
+  seoTitel: z.string().max(60).optional(),
+  /** Letzte inhaltliche Änderung, erscheint in Sitemap und JSON-LD. */
+  aktualisiert: z.coerce.date(),
+};
+
 const kategorien = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/kategorien' }),
   schema: z.object({
     title: z.string(),
     kurz: z.string(),
     order: z.number(),
+    ...seo,
   }),
 });
 
@@ -25,6 +34,7 @@ const komponenten = defineCollection({
     extern: z.object({ label: z.string(), url: z.string().url() }).optional(),
     gruppe: z.string().optional(), // Untergruppe innerhalb einer Ebene
     badge: z.enum(['referenz', 'eu', 'neu']).optional(),
+    ...seo,
   }),
 });
 
@@ -78,6 +88,7 @@ const seiten = defineCollection({
     description: z.string(),
     order: z.number().default(100),
     nav: z.boolean().default(false),
+    ...seo,
   }),
 });
 

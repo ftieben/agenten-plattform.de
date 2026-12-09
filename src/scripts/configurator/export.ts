@@ -7,7 +7,6 @@
  */
 import { buildExportSvg, EXPORT_WIDTH, type ExportCatalog } from './export-svg';
 import type { Store } from './state';
-import { trackExport } from './analytics';
 
 export type ExportFormat = 'png' | 'svg';
 
@@ -96,7 +95,6 @@ export async function runExport(store: Store, format: ExportFormat): Promise<voi
     const { width, height } = svgSize(svg);
     download(await svgToPng(svg, width, height), exportFileName('png', now));
   }
-  trackExport(format, snapshot.selection.length);
 }
 
 /** Öffnet den Auswahldialog (PNG vorgewählt). Fokus kehrt beim Schließen zum Auslöser zurück. */

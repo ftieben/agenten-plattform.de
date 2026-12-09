@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Architecture from '../components/Architecture.astro';
 import HeroStack from '../components/HeroStack.astro';
+import Beispiele from '../components/Beispiele.astro';
 import SelectionBar from '../components/SelectionBar.astro';
 import ProductPanel from '../components/ProductPanel.astro';
 import PromptDialog from '../components/PromptDialog.astro';
@@ -25,7 +26,7 @@ const nutzen = [
 ];
 ---
 <BaseLayout
-  title="agenten-plattform.de"
+  title="Agenten-Plattform: Architektur für souveräne KI-Agenten"
   description="Referenzarchitektur für eine souveräne Agenten-Plattform: Bausteine, Standards und Betriebsentscheidungen im Überblick, mit Fokus auf Datensouveränität."
   jsonLd="website"
   markdownPath="/index.md"
@@ -58,6 +59,7 @@ const nutzen = [
         Wählen Sie je Baustein die Produkte, die zu Ihnen passen. Aus der Auswahl entstehen Ihre eigene
         Architekturzeichnung und ein Prompt, mit dem ein LLM die Infrastruktur aufbaut.
       </p>
+      <Beispiele />
       <Architecture />
       <SelectionBar />
       <ProductPanel />
@@ -80,7 +82,7 @@ const nutzen = [
           ))
         }
       </ul>
-      <p><a href="/warum">Mehr dazu: Wozu eine Agenten-Plattform?</a></p>
+      <p><a href="/warum/">Mehr dazu: Wozu eine Agenten-Plattform?</a></p>
     </div>
   </section>
 
@@ -91,7 +93,7 @@ const nutzen = [
         Datenresidenz, Open-Weights-Modelle, Betrieb auf eigener Hardware oder in der EU-Cloud und
         Portabilität: Jede Komponente weist ihren eigenen Souveränitätsaspekt aus.
       </p>
-      <p><a href="/souveraenitaet">Souveränität und Compliance im Überblick</a></p>
+      <p><a href="/souveraenitaet/">Souveränität und Compliance im Überblick</a></p>
     </div>
   </section>
 

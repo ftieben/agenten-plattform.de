@@ -2,6 +2,8 @@
 title: Souveränität
 kurz: Querschnitt über alle Ebenen für Kontrolle über Daten, Betrieb und Abhängigkeiten.
 order: 5
+seoTitel: "Souveräne KI: Hosting, Betrieb und Portabilität"
+aktualisiert: 2026-12-04
 ---
 
 **Souveränität** ist keine eigene Ebene, sondern ein Querschnitt, der Build, Run, Govern und Optimize durchzieht. Er beschreibt, wie viel Kontrolle eine Organisation über Daten, Infrastruktur und Technologiewahl behält.

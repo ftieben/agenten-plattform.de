@@ -3,6 +3,11 @@ import { site, socialLinks } from '../config/site';
 
 export type JsonLdKind = 'website' | 'article';
 
+export interface Crumb {
+  label: string;
+  href?: string;
+}
+
 export interface Props {
   title: string;
   description: string;
@@ -14,15 +19,18 @@ export interface Props {
   dateModified?: string;
   /** Titel ohne Site-Suffix verwenden (Startseite). */
   rawTitle?: boolean;
+  /** Eigener Titel für Suchergebnisse, ohne Site-Suffix. */
+  seoTitel?: string;
+  breadcrumbs?: Crumb[];
 }
 
-// TODO(Platzhalter): Autorenname bestätigen (Task 10.1).
-const AUTHOR_NAME = 'Frank Tieben';
+const AUTHOR_NAME = 'Florian Tieben';
 
-const { title, description, markdownPath, jsonLd = 'website', dateModified, rawTitle = false } =
+const { title, description, markdownPath, jsonLd = 'website', dateModified, rawTitle = false, seoTitel, breadcrumbs = [] } =
   Astro.props;
 
-const fullTitle = rawTitle || title === site.name ? title : `${title} | ${site.name}`;
+const fullTitle = seoTitel ? seoTitel : rawTitle || title === site.name ? title : `${title} | ${site.name}`;
+const istFehlerseite = Astro.url.pathname.startsWith('/404');
 const canonical = new URL(Astro.url.pathname, site.url).href;
 const markdownUrl = markdownPath ? new URL(markdownPath, site.url).href : undefined;
 
@@ -58,6 +66,17 @@ if (jsonLd === 'article') {
     ...(dateModified ? { dateModified } : {}),
   });
 }
+if (breadcrumbs.length > 1) {
+  graph.push({
+    '@type': 'BreadcrumbList',
+    itemListElement: breadcrumbs.map((c, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: c.label,
+      ...(c.href ? { item: new URL(c.href, site.url).href } : {}),
+    })),
+  });
+}
 // "<" escapen, damit Inhalt nie das Script-Element beenden kann.
 const jsonLdString = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(
   /</g,
@@ -67,7 +86,8 @@ const jsonLdString = JSON.stringify({ '@context': 'https://schema.org', '@graph'
 
 <title>{fullTitle}</title>
 <meta name="description" content={description} />
-<link rel="canonical" href={canonical} />
+{/* Die Fehlerseite hat keine eigene Adresse. */}
+{!istFehlerseite && <link rel="canonical" href={canonical} />}
 {
   markdownUrl && (
     <link rel="alternate" type="text/markdown" href={markdownUrl} title="Markdown-Variante" />
@@ -79,7 +99,11 @@ const jsonLdString = JSON.stringify({ '@context': 'https://schema.org', '@graph'
 <meta property="og:locale" content="de_DE" />
 <meta property="og:title" content={fullTitle} />
 <meta property="og:description" content={description} />
-<meta property="og:url" content={canonical} />
-<meta name="twitter:card" content="summary" />
+{!istFehlerseite && <meta property="og:url" content={canonical} />}
+<meta property="og:image" content={new URL('/og.png', site.url).href} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Die Agenten-Plattform, die Ihnen gehört: fünf Ebenen von Build bis Souveränität" />
+<meta name="twitter:card" content="summary_large_image" />
 
 <script type="application/ld+json" set:html={jsonLdString} />

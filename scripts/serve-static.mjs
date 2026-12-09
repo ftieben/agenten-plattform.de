@@ -1,6 +1,4 @@
 // Minimaler statischer Server für E2E-Tests: node scripts/serve-static.mjs <dir> <port>
-// Grund: `astro preview` kennt keinen --outDir-Schalter, die Tests brauchen aber
-// zwei Builds (ohne und mit PUBLIC_GA_ID) gleichzeitig.
 import { createServer } from 'node:http';
 import { readFile, stat } from 'node:fs/promises';
 import { extname, join, normalize, resolve, sep } from 'node:path';

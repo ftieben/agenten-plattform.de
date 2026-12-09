@@ -19,13 +19,15 @@ const { standards, souveraenitaet, extern, highlight } = entry.data;
 
 <ContentLayout
   title={entry.data.title}
+  seoTitel={entry.data.seoTitel}
+  dateModified={entry.data.aktualisiert.toISOString().slice(0, 10)}
   description={entry.data.kurz}
   markdownPath={`/komponenten/${entry.id}.md`}
   jsonLd="article"
   kategorie={kategorie!.id}
   breadcrumbs={[
     { label: 'Start', href: '/' },
-    { label: kategorie!.data.title, href: `/kategorien/${kategorie!.id}` },
+    { label: kategorie!.data.title, href: `/kategorien/${kategorie!.id}/` },
     { label: entry.data.title },
   ]}
 >
@@ -34,7 +36,7 @@ const { standards, souveraenitaet, extern, highlight } = entry.data;
 
   <dl class="meta-list">
     <dt>Kategorie</dt>
-    <dd><a href={`/kategorien/${kategorie!.id}`}>{kategorie!.data.title}</a></dd>
+    <dd><a href={`/kategorien/${kategorie!.id}/`}>{kategorie!.data.title}</a></dd>
     {
       standards.length > 0 && (
         <>
@@ -64,8 +66,8 @@ const { standards, souveraenitaet, extern, highlight } = entry.data;
     highlight === 'rohrpost' && (
       <aside class="note-rohrpost" aria-label="Hinweis zu Rohrpost">
         <p>
-          Referenzimplementierung: <strong>Rohrpost</strong> ist ein Langzeitgedächtnis für KI auf
-          eigener Hardware. <a href="/rohrpost">Mehr zu Rohrpost</a>
+          Referenzimplementierung: <strong>Rohrpost</strong>, ein Projekt des Autors dieser Seite, ist ein
+          Langzeitgedächtnis für KI auf eigener Hardware. <a href="/rohrpost/">Mehr zu Rohrpost</a>
         </p>
       </aside>
     )
@@ -81,7 +83,7 @@ const { standards, souveraenitaet, extern, highlight } = entry.data;
         <ul class="card-list">
           {verwandt.map((v) => (
             <li>
-              <a href={`/komponenten/${v.id}`}>{v.data.title}</a>
+              <a href={`/komponenten/${v.id}/`}>{v.data.title}</a>
               <p>{v.data.kurz}</p>
             </li>
           ))}

@@ -1,41 +1,24 @@
 ---
 title: "Impressum"
-description: "Anbieterkennzeichnung gemäß § 5 DDG für agenten-plattform.de."
+description: "Anbieterkennzeichnung für agenten-plattform.de."
 order: 90
 nav: false
+aktualisiert: 2026-12-09
 ---
 
-> **[PLATZHALTER: Dieses Impressum ist eine Vorlage und vor der Veröffentlichung rechtlich zu prüfen. Alle Angaben in eckigen Klammern sind durch die tatsächlichen Daten zu ersetzen. Die Seite darf erst veröffentlicht werden, wenn kein Platzhalter mehr enthalten ist.]**
+## Anbieter
 
-Stand: 04.12.2026
-
-## Angaben gemäß § 5 DDG
-
-**[PLATZHALTER: Vor- und Nachname bzw. Firma und Rechtsform]**  
-[PLATZHALTER: Straße und Hausnummer]  
-[PLATZHALTER: PLZ und Ort]  
-[PLATZHALTER: Land]
+Florian Tieben  
+MS 24
+49744 Geeste
 
 ## Kontakt
 
-E-Mail: [PLATZHALTER: E-Mail-Adresse]  
-Telefon: [PLATZHALTER: Telefonnummer, falls erforderlich]
-
-## Vertretungsberechtigte Person
-
-[PLATZHALTER: nur bei Gesellschaften, z. B. Geschäftsführer]
-
-## Registereintrag
-
-[PLATZHALTER: Registergericht und Registernummer, falls vorhanden]
-
-## Umsatzsteuer-Identifikationsnummer
-
-[PLATZHALTER: USt-IdNr. gemäß § 27a UStG, falls vorhanden]
+E-Mail: florian@agenten-plattform.de
 
 ## Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV
 
-[PLATZHALTER: Name und Anschrift, falls abweichend]
+Florian Tieben, Anschrift wie oben
 
 ## Haftung für Inhalte und Links
 

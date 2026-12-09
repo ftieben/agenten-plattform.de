@@ -19,9 +19,9 @@ export function mdPath(htmlPath: string): string {
   return `${htmlPath.replace(/\/$/, '')}.md`;
 }
 
-export const kategoriePath = (id: string) => `/kategorien/${id}`;
-export const komponentePath = (id: string) => `/komponenten/${id}`;
-export const seitePath = (id: string) => `/${id}`;
+export const kategoriePath = (id: string) => `/kategorien/${id}/`;
+export const komponentePath = (id: string) => `/komponenten/${id}/`;
+export const seitePath = (id: string) => `/${id}/`;
 
 /** Markdown-Link `[Titel](absolute-URL.md)` auf die Markdown-Variante einer Seite. */
 export function mdLink(title: string, htmlPath: string): string {

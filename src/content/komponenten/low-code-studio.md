@@ -7,6 +7,8 @@ gruppe: "Agenten bauen"
 verwandt: [agent-framework, registry, policy]
 standards: ["OpenAPI", "MCP"]
 souveraenitaet: "Entscheidend ist, wo das Studio läuft und ob Agentendefinitionen exportierbar bleiben."
+seoTitel: "Low-Code für KI-Agenten: Agenten grafisch erstellen"
+aktualisiert: 2026-12-08
 ---
 
 ## Was ist das
@@ -28,6 +30,6 @@ Achten Sie darauf, dass Agentendefinitionen in einem offenen Format exportierbar
 
 ## Verwandte Komponenten
 
-- [Agent-Framework & SDK](/komponenten/agent-framework)
-- [Registry](/komponenten/registry)
-- [Policy](/komponenten/policy)
+- [Agent-Framework & SDK](/komponenten/agent-framework/)
+- [Registry](/komponenten/registry/)
+- [Policy](/komponenten/policy/)

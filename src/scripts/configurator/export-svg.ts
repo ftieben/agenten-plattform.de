@@ -97,11 +97,7 @@ const COLORS = {
   blue: '#2563eb',
   violet: '#7c3aed',
   layerBg: '#ffffff',
-  tileBg: '#e8f0fe',
-  tileBorder: '#bcd0f7',
-  selectedBg: '#dbe7ff',
-  selectedBorder: '#1d4ed8',
-  subtitle: '#4f46e5',
+  subtitle: '#4a5568',
   text: '#1a1f2b',
   muted: '#4a5568',
   line: '#4f46e5',
@@ -111,11 +107,30 @@ const COLORS = {
   headerText: '#ffffff',
 };
 
+/** Ebenenfarben, identisch mit `--layer-*` (helles Theme) in global.css. */
+const LAYER_COLORS: Record<string, string> = {
+  build: '#1d4ed8',
+  run: '#0f766e',
+  govern: '#6d28d9',
+  optimize: '#be185d',
+  souveraenitaet: '#15803d',
+};
+const layerColor = (id: string) => LAYER_COLORS[id] ?? COLORS.blue;
+
+/** Mischt eine Hex-Farbe mit Weiß. `share` ist der Farbanteil von 0 bis 1. */
+function tint(hex: string, share: number): string {
+  const value = parseInt(hex.slice(1), 16);
+  const channel = (shift: number) => Math.round(255 - (255 - ((value >> shift) & 255)) * share);
+  return `#${[16, 8, 0].map((s) => channel(s).toString(16).padStart(2, '0')).join('')}`;
+}
+
+/** Querschnittsebene: steht wie auf der Startseite als Pfeiler rechts neben den anderen Ebenen. */
+const PILLAR_ID = 'souveraenitaet';
+
 const FONT = `system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif`;
 
 // Maße
 const COLS = 4;
-const TILE_W = 210;
 const GAP = 16;
 const FRAME_PAD = 20;
 const LAYER_PAD = 24;
@@ -124,19 +139,19 @@ const GROUP_HEAD = 28;
 const HEADER_H = 96;
 const BOTTOM_RESERVE = 44; // Platz für das Wasserzeichen unten rechts (Task 3.2)
 const TILE_MIN_H = 64;
-const TITLE_SIZE = 14;
-const TITLE_LINE_H = 17;
-const TITLE_LINES = 2;
-const CHIP_H = 22;
+const TITLE_SIZE = 16;
+const TITLE_LINE_H = 20;
+const TITLE_LINES = 3;
+const CHIP_H = 25;
 const CHIP_GAP = 6;
-const CHIP_SIZE = 11;
+const CHIP_SIZE = 13;
 const CHIP_MAX_ROWS = 3;
-const CHIP_PAD_X = 8;
+const CHIP_PAD_X = 10;
 const TILE_PAD_X = 12;
 
-const GRID_W = COLS * TILE_W + (COLS - 1) * GAP;
-const LAYER_W = GRID_W + 2 * LAYER_PAD;
-export const EXPORT_WIDTH = LAYER_W + 2 * FRAME_PAD;
+export const EXPORT_WIDTH = 1200;
+const FULL_W = EXPORT_WIDTH - 2 * FRAME_PAD;
+const PILLAR_W = 220;
 
 /** Näherung der Textbreite einer Systemschrift (ohne Messung, daher deterministisch). */
 function textWidth(text: string, size: number, bold = false): number {
@@ -224,11 +239,15 @@ interface TileBox {
   titleFull?: string;
   chips: ChipBox[];
   chipsTop: number;
+  /** Höhe von Titel und Chips, zum vertikalen Zentrieren. */
+  contentH: number;
 }
 
 interface GroupBox {
   subtitle?: string;
   subtitleY: number;
+  /** Mitte der Gruppe. */
+  cx: number;
 }
 
 interface LayerBox {
@@ -246,7 +265,7 @@ function packChips(labels: string[], available: number): ChipBox[] {
   let used = 0;
   let placed = 0;
   for (const label of labels) {
-    const w = Math.min(available, textWidth(label, CHIP_SIZE) + 2 * CHIP_PAD_X);
+    const w = Math.min(available, Math.ceil(textWidth(label, CHIP_SIZE)) + 2 * CHIP_PAD_X);
     const need = used === 0 ? w : used + CHIP_GAP + w;
     let row = rows[rows.length - 1];
     if (need > available && row.length > 0) {
@@ -284,85 +303,130 @@ function packChips(labels: string[], available: number): ChipBox[] {
       w: moreW(),
     });
   }
+  // Reihen zentrieren.
+  for (const row of rows) {
+    const last = row[row.length - 1];
+    if (!last) continue;
+    const shift = (available - last.x - last.w) / 2;
+    for (const chip of row) chip.x += shift;
+  }
   return rows.flat();
 }
 
-function buildTile(komp: ExportKomponente, produktTitles: string[]): Omit<TileBox, 'x' | 'y' | 'rowBottom'> {
-  const inner = TILE_W - 2 * TILE_PAD_X;
+function buildTile(komp: ExportKomponente, produktTitles: string[], w: number): Omit<TileBox, 'x' | 'y' | 'rowBottom'> {
+  const inner = w - 2 * TILE_PAD_X;
   const { lines, cut } = wrapTitle(komp.title, inner, TITLE_LINES);
-  const titleBottom = 18 + lines.length * TITLE_LINE_H;
+  const titleH = lines.length * TITLE_LINE_H;
   const chips = packChips(produktTitles, inner);
-  const chipRows = chips.length ? Math.max(...chips.map((c) => c.y)) / (CHIP_H + CHIP_GAP) + 1 : 0;
-  const chipsTop = titleBottom + 8;
-  const h = Math.max(
-    TILE_MIN_H,
-    chipRows > 0 ? chipsTop + chipRows * CHIP_H + (chipRows - 1) * CHIP_GAP + 14 : titleBottom + 18,
-  );
-  return { komp, w: TILE_W, h, titleLines: lines, titleFull: cut ? komp.title : undefined, chips, chipsTop };
+  const chipRows = chips.length ? Math.round(Math.max(...chips.map((c) => c.y)) / (CHIP_H + CHIP_GAP)) + 1 : 0;
+  const contentH = titleH + (chipRows ? 8 + chipRows * CHIP_H + (chipRows - 1) * CHIP_GAP : 0);
+  const h = Math.max(TILE_MIN_H, contentH + 32);
+  return { komp, w, h, titleLines: lines, titleFull: cut ? komp.title : undefined, chips, chipsTop: titleH + 8, contentH };
 }
 
-function computeLayout(input: ExportInput): { layers: LayerBox[]; width: number; height: number; tiles: Map<string, TileBox> } {
+type ProduktIndex = Map<string, string[]>;
+
+/** Eine Ebene. Untergruppen stehen nebeneinander, solange höchstens `COLS` Kacheln in die Reihe passen. */
+function buildLayer(layer: ExportLayer, komps: ExportKomponente[], produkte: ProduktIndex, x: number, y: number, w: number): LayerBox {
+  // Gruppen in Reihenfolge des ersten Auftretens. Komponenten ohne Gruppe stehen zuerst.
+  const names: (string | undefined)[] = [];
+  for (const k of komps) if (!names.includes(k.gruppe)) names.push(k.gruppe);
+  names.sort((a, b) => (a === undefined ? -1 : b === undefined ? 1 : 0));
+
+  const rows: { name?: string; members: ExportKomponente[] }[][] = [];
+  for (const name of names) {
+    const all = komps.filter((k) => k.gruppe === name);
+    for (let i = 0; i < all.length; i += COLS) {
+      // Fortsetzung einer langen Gruppe: ohne erneute Überschrift.
+      const block = { name: i === 0 ? name : undefined, members: all.slice(i, i + COLS) };
+      const last = rows[rows.length - 1];
+      const used = last?.reduce((sum, b) => sum + b.members.length, 0) ?? COLS;
+      if (i === 0 && last && used + block.members.length <= COLS) last.push(block);
+      else rows.push([block]);
+    }
+  }
+
+  const box: LayerBox = { layer, x, y, w, h: 0, groups: [], tiles: [] };
+  let cy = y + LAYER_HEAD;
+  for (const row of rows) {
+    const count = row.reduce((sum, b) => sum + b.members.length, 0);
+    const tileW = (w - 2 * LAYER_PAD - (count - 1) * GAP) / count;
+    const hasHead = row.some((b) => b.name);
+    const tileY = cy + (hasHead ? GROUP_HEAD : 0);
+    const built = row.map((b) => b.members.map((k) => buildTile(k, produkte.get(k.id) ?? [], tileW)));
+    const rowH = Math.max(...built.flat().map((t) => t.h));
+    let cx = x + LAYER_PAD;
+    row.forEach((b, i) => {
+      const blockW = b.members.length * tileW + (b.members.length - 1) * GAP;
+      box.groups.push({ subtitle: b.name, subtitleY: cy, cx: cx + blockW / 2 });
+      for (const t of built[i]) {
+        box.tiles.push({ ...t, h: rowH, x: cx, y: tileY, rowBottom: tileY + rowH });
+        cx += tileW + GAP;
+      }
+    });
+    cy = tileY + rowH + GAP;
+  }
+  box.h = cy - GAP + LAYER_PAD - y;
+  return box;
+}
+
+/** Pfeiler: Kacheln untereinander, auf die verfügbare Höhe gestreckt. */
+function buildPillar(layer: ExportLayer, komps: ExportKomponente[], produkte: ProduktIndex, x: number, y: number, minH: number): LayerBox {
+  const built = komps.map((k) => buildTile(k, produkte.get(k.id) ?? [], PILLAR_W - 2 * LAYER_PAD));
+  const gaps = (built.length - 1) * GAP;
+  const natural = Math.max(...built.map((t) => t.h));
+  const tileH = Math.max(natural, (minH - LAYER_HEAD - LAYER_PAD - gaps) / built.length);
+  const box: LayerBox = { layer, x, y, w: PILLAR_W, h: LAYER_HEAD + built.length * tileH + gaps + LAYER_PAD, groups: [], tiles: [] };
+  built.forEach((t, i) => {
+    const ty = y + LAYER_HEAD + i * (tileH + GAP);
+    box.tiles.push({ ...t, h: tileH, x: x + LAYER_PAD, y: ty, rowBottom: ty + tileH });
+  });
+  return box;
+}
+
+function computeLayout(input: ExportInput): { layers: LayerBox[]; width: number; height: number; tiles: Map<string, TileBox>; pillarX?: number } {
   const { catalog, snapshot } = input;
   const selected = new Set(snapshot.selection);
-  const produkteByKomp = new Map<string, string[]>();
+  const produkte: ProduktIndex = new Map();
   for (const p of [...catalog.produkte].sort((a, b) => a.title.localeCompare(b.title, 'de'))) {
     if (!selected.has(p.id)) continue;
-    for (const k of p.komponenten) {
-      const list = produkteByKomp.get(k) ?? [];
-      list.push(p.title);
-      produkteByKomp.set(k, list);
-    }
+    for (const k of p.komponenten) produkte.set(k, [...(produkte.get(k) ?? []), p.title]);
   }
 
+  const used = [...catalog.layers]
+    .sort(byOrderThenTitle)
+    .map((layer) => ({
+      layer,
+      komps: catalog.komponenten.filter((k) => k.kategorie === layer.id && produkte.has(k.id)).sort(byOrderThenTitle),
+    }))
+    .filter((l) => l.komps.length > 0);
+  const pillar = used.length > 1 ? used.find((l) => l.layer.id === PILLAR_ID) : undefined;
+  const mainW = pillar ? FULL_W - PILLAR_W - GAP : FULL_W;
+
+  const top = FRAME_PAD + HEADER_H;
   const layers: LayerBox[] = [];
-  const tileIndex = new Map<string, TileBox>();
-  let y = FRAME_PAD + HEADER_H;
-
-  for (const layer of [...catalog.layers].sort(byOrderThenTitle)) {
-    const komps = catalog.komponenten
-      .filter((k) => k.kategorie === layer.id && produkteByKomp.has(k.id))
-      .sort(byOrderThenTitle);
-    if (komps.length === 0) continue;
-
-    // Gruppen in Reihenfolge des ersten Auftretens. Komponenten ohne Gruppe stehen zuerst.
-    const groupNames: (string | undefined)[] = [];
-    for (const k of komps) if (!groupNames.includes(k.gruppe)) groupNames.push(k.gruppe);
-    groupNames.sort((a, b) => (a === undefined ? -1 : b === undefined ? 1 : 0));
-
-    const box: LayerBox = { layer, x: FRAME_PAD, y, w: LAYER_W, h: 0, groups: [], tiles: [] };
-    let cy = y + LAYER_HEAD;
-    for (const name of groupNames) {
-      const members = komps.filter((k) => k.gruppe === name);
-      const group: GroupBox = { subtitle: name, subtitleY: cy };
-      if (name) cy += GROUP_HEAD;
-      box.groups.push(group);
-
-      for (let i = 0; i < members.length; i += COLS) {
-        const row = members.slice(i, i + COLS).map((k) => buildTile(k, produkteByKomp.get(k.id) ?? []));
-        const rowH = Math.max(...row.map((t) => t.h));
-        row.forEach((t, col) => {
-          const tile: TileBox = {
-            ...t,
-            h: rowH,
-            x: FRAME_PAD + LAYER_PAD + col * (TILE_W + GAP),
-            y: cy,
-            rowBottom: cy + rowH,
-          };
-          box.tiles.push(tile);
-          tileIndex.set(tile.komp.id, tile);
-        });
-        cy += rowH + GAP;
-      }
-    }
-    cy = cy - GAP + LAYER_PAD;
-    box.h = cy - y;
+  let y = top;
+  for (const { layer, komps } of used) {
+    if (layer.id === pillar?.layer.id) continue;
+    const box = buildLayer(layer, komps, produkte, FRAME_PAD, y, mainW);
     layers.push(box);
-    y = cy + GAP;
+    y += box.h + GAP;
+  }
+  let bottom = layers.length ? y - GAP : top;
+
+  let pillarX: number | undefined;
+  if (pillar) {
+    pillarX = FRAME_PAD + mainW + GAP;
+    const box = buildPillar(pillar.layer, pillar.komps, produkte, pillarX, top, bottom - top);
+    // Ist der Pfeiler höher, wächst die unterste Ebene mit.
+    const last = layers[layers.length - 1];
+    last.h += Math.max(0, top + box.h - bottom);
+    bottom = Math.max(bottom, top + box.h);
+    layers.push(box);
   }
 
-  const contentBottom = layers.length ? y - GAP : FRAME_PAD + HEADER_H;
-  const height = contentBottom + BOTTOM_RESERVE + FRAME_PAD;
-  return { layers, width: EXPORT_WIDTH, height, tiles: tileIndex };
+  const tiles = new Map(layers.flatMap((l) => l.tiles).map((t) => [t.komp.id, t]));
+  return { layers, width: EXPORT_WIDTH, height: bottom + BOTTOM_RESERVE + FRAME_PAD, tiles, pillarX };
 }
 
 // ---------------------------------------------------------------------------
@@ -373,12 +437,19 @@ function n(value: number): string {
   return String(Math.round(value * 100) / 100);
 }
 
-function renderRelation(a: TileBox, b: TileBox): string {
+function renderRelation(a: TileBox, b: TileBox, pillarX?: number): string {
   let d: string;
   let p1: [number, number];
   let p2: [number, number];
 
-  if (a.y === b.y) {
+  const inPillar = (t: TileBox) => pillarX !== undefined && t.x >= pillarX;
+  if (inPillar(a) !== inPillar(b)) {
+    // Zum Pfeiler: seitlich heraus und im linken Innenabstand des Pfeilers nach oben oder unten.
+    const [l, r] = inPillar(a) ? [b, a] : [a, b];
+    p1 = [l.x + l.w, l.y + l.h / 2];
+    p2 = [r.x, r.y + r.h / 2];
+    d = `M${n(p1[0])} ${n(p1[1])}H${n((pillarX as number) + LAYER_PAD / 2)}V${n(p2[1])}H${n(p2[0])}`;
+  } else if (a.y === b.y) {
     // Gleiche Reihe: horizontal von Seitenkante zu Seitenkante.
     const [l, r] = a.x < b.x ? [a, b] : [b, a];
     const cy = l.y + l.h / 2;
@@ -403,7 +474,7 @@ function renderRelation(a: TileBox, b: TileBox): string {
   );
 }
 
-function renderRelations(tiles: Map<string, TileBox>): string {
+function renderRelations(tiles: Map<string, TileBox>, pillarX?: number): string {
   const seen = new Set<string>();
   const parts: string[] = [];
   const ids = [...tiles.keys()].sort();
@@ -415,12 +486,12 @@ function renderRelations(tiles: Map<string, TileBox>): string {
       const key = id < otherId ? `${id}|${otherId}` : `${otherId}|${id}`;
       if (seen.has(key)) continue;
       seen.add(key);
-      parts.push(renderRelation(a, b));
+      parts.push(renderRelation(a, b, pillarX));
     }
   }
   if (parts.length === 0) return '';
   return (
-    `<g class="relations" fill="${COLORS.line}" stroke="${COLORS.line}" stroke-width="2" stroke-dasharray="6 4" stroke-linejoin="round">` +
+    `<g class="relations" fill="${COLORS.line}" stroke="${COLORS.line}" stroke-width="1.5" stroke-dasharray="5 4" opacity="0.7" stroke-linejoin="round">` +
     parts.join('').replace(/<path /g, '<path fill="none" ').replace(/<circle /g, '<circle stroke="none" ') +
     `</g>`
   );
@@ -428,25 +499,26 @@ function renderRelations(tiles: Map<string, TileBox>): string {
 
 function renderTile(t: TileBox): string {
   const cx = t.x + t.w / 2;
-  const titleY0 = t.y + 18 + TITLE_SIZE - 3;
+  const color = layerColor(t.komp.kategorie);
+  const top = t.y + (t.h - t.contentH) / 2;
   const titleText = t.titleLines
-    .map((line, i) => `<tspan x="${n(cx)}" y="${n(titleY0 + i * TITLE_LINE_H)}">${escapeXml(line)}</tspan>`)
+    .map((line, i) => `<tspan x="${n(cx)}" y="${n(top + TITLE_SIZE - 1 + i * TITLE_LINE_H)}">${escapeXml(line)}</tspan>`)
     .join('');
   const chips = t.chips
     .map((c) => {
       const x = t.x + TILE_PAD_X + c.x;
-      const y = t.y + t.chipsTop + c.y;
+      const y = top + t.chipsTop + c.y;
       return (
         `<g><title>${escapeXml(c.title)}</title>` +
-        `<rect x="${n(x)}" y="${n(y)}" width="${n(c.w)}" height="${CHIP_H}" rx="${CHIP_H / 2}" fill="${COLORS.chipBg}" stroke="${COLORS.selectedBorder}" stroke-width="1"/>` +
-        `<text x="${n(x + c.w / 2)}" y="${n(y + CHIP_H / 2 + 4)}" text-anchor="middle" font-size="${CHIP_SIZE}" fill="${COLORS.text}">${escapeXml(c.label)}</text></g>`
+        `<rect x="${n(x)}" y="${n(y)}" width="${n(c.w)}" height="${CHIP_H}" rx="${CHIP_H / 2}" fill="${COLORS.chipBg}" stroke="${color}" stroke-width="1"/>` +
+        `<text x="${n(x + c.w / 2)}" y="${n(y + CHIP_H / 2 + 4.5)}" text-anchor="middle" font-size="${CHIP_SIZE}" fill="${COLORS.text}">${escapeXml(c.label)}</text></g>`
       );
     })
     .join('');
   return (
     `<g class="tile" data-id="${escapeXml(t.komp.id)}">` +
     (t.titleFull ? `<title>${escapeXml(t.titleFull)}</title>` : '') +
-    `<rect x="${n(t.x)}" y="${n(t.y)}" width="${t.w}" height="${n(t.h)}" rx="16" fill="${COLORS.selectedBg}" stroke="${COLORS.selectedBorder}" stroke-width="2"/>` +
+    `<rect x="${n(t.x)}" y="${n(t.y)}" width="${n(t.w)}" height="${n(t.h)}" rx="16" fill="${tint(color, 0.16)}" stroke="${color}" stroke-width="1.5"/>` +
     `<text text-anchor="middle" font-size="${TITLE_SIZE}" font-weight="700" fill="${COLORS.text}">${titleText}</text>` +
     chips +
     `</g>`
@@ -468,22 +540,28 @@ function renderBadge(t: TileBox): string {
   );
 }
 
+const layerBg = (id: string) => tint(layerColor(id), 0.05);
+
 function renderLayer(l: LayerBox): string {
-  const head = `<text x="${n(l.x + l.w / 2)}" y="${n(l.y + 34)}" text-anchor="middle" font-size="18" font-weight="700" fill="${COLORS.text}">${escapeXml(l.layer.title)}</text>`;
+  return (
+    `<g class="layer" data-id="${escapeXml(l.layer.id)}">` +
+    `<rect x="${n(l.x)}" y="${n(l.y)}" width="${n(l.w)}" height="${n(l.h)}" rx="24" fill="${layerBg(l.layer.id)}"/>` +
+    `</g>`
+  );
+}
+
+/** Überschriften liegen über den Linien, mit Rand in Ebenenfarbe, damit keine Linie den Text durchstreicht. */
+function renderHeadings(l: LayerBox): string {
+  const halo = `paint-order="stroke" stroke="${layerBg(l.layer.id)}" stroke-width="10" stroke-linejoin="round"`;
+  const head = `<text x="${n(l.x + l.w / 2)}" y="${n(l.y + 36)}" text-anchor="middle" font-size="22" font-weight="700" fill="${layerColor(l.layer.id)}" ${halo}>${escapeXml(l.layer.title)}</text>`;
   const subs = l.groups
     .filter((g) => g.subtitle)
     .map(
       (g) =>
-        `<text x="${n(l.x + l.w / 2)}" y="${n(g.subtitleY + 16)}" text-anchor="middle" font-size="14" font-weight="600" fill="${COLORS.subtitle}">${escapeXml(g.subtitle as string)}</text>`,
+        `<text x="${n(g.cx)}" y="${n(g.subtitleY + 14)}" text-anchor="middle" font-size="14" font-weight="600" fill="${COLORS.subtitle}" ${halo}>${escapeXml(g.subtitle as string)}</text>`,
     )
     .join('');
-  return (
-    `<g class="layer" data-id="${escapeXml(l.layer.id)}">` +
-    `<rect x="${n(l.x)}" y="${n(l.y)}" width="${n(l.w)}" height="${n(l.h)}" rx="24" fill="${COLORS.layerBg}"/>` +
-    head +
-    subs +
-    `</g>`
-  );
+  return head + subs;
 }
 
 export const WATERMARK_TEXT = 'agenten-plattform.de';
@@ -502,8 +580,8 @@ function watermarkDefs(): string {
 function watermarkOverlay(width: number, height: number): string {
   return (
     `<g class="watermark" pointer-events="none">` +
-    `<rect width="${width}" height="${n(height)}" rx="32" fill="url(#${WATERMARK_PATTERN_ID})"/>` +
-    `<text x="${n(width - FRAME_PAD - 8)}" y="${n(height - FRAME_PAD - 12)}" text-anchor="end" font-size="14" font-weight="700" fill="${COLORS.headerText}" fill-opacity="0.6">${escapeXml(WATERMARK_TEXT)}</text>` +
+    `<rect width="${width}" height="${n(height)}" fill="url(#${WATERMARK_PATTERN_ID})"/>` +
+    `<text x="${n(width - FRAME_PAD - 8)}" y="${n(height - FRAME_PAD - 12)}" text-anchor="end" font-size="14" font-weight="700" fill="${COLORS.headerText}" fill-opacity="0.9">${escapeXml(WATERMARK_TEXT)}</text>` +
     `</g>`
   );
 }
@@ -545,7 +623,8 @@ export function buildExportSvg(input: ExportInput, hooks: ExportHooks = {}): str
   const tiles = [...layout.tiles.values()];
   const body =
     layout.layers.map(renderLayer).join('') +
-    renderRelations(layout.tiles) + // hinter den Kacheln
+    renderRelations(layout.tiles, layout.pillarX) + // hinter den Kacheln
+    layout.layers.map(renderHeadings).join('') +
     tiles.map(renderTile).join('') +
     tiles.map(renderBadge).join('');
 
@@ -558,7 +637,7 @@ export function buildExportSvg(input: ExportInput, hooks: ExportHooks = {}): str
     watermarkDefs() +
     (hooks.defs ?? '') +
     `</defs>` +
-    `<rect width="${width}" height="${n(height)}" rx="32" fill="url(#export-frame)"/>` +
+    `<rect width="${width}" height="${n(height)}" fill="url(#export-frame)"/>` +
     header +
     body +
     (hooks.overlay ? hooks.overlay({ width, height }) : '') +

@@ -7,6 +7,8 @@ gruppe: "Zugriff und Steuerung"
 verwandt: [identitaet, policy, inferenz, tools-konnektoren]
 standards: ["OAuth 2.1", "OpenTelemetry", "MCP"]
 souveraenitaet: "Ein Gateway erzwingt zentral, welche Ziele und Anbieter Agenten erreichen dürfen."
+seoTitel: "AI-Gateway: Zugriff auf LLMs und Tools steuern"
+aktualisiert: 2026-12-08
 ---
 
 ## Was ist das
@@ -29,7 +31,7 @@ Das Gateway kann Datenabflüsse an externe Anbieter verhindern und Protokolle f�
 
 ## Verwandte Komponenten
 
-- [Identität](/komponenten/identitaet)
-- [Policy](/komponenten/policy)
-- [Modell-Inferenz](/komponenten/inferenz)
-- [Tools & Konnektoren (MCP)](/komponenten/tools-konnektoren)
+- [Identität](/komponenten/identitaet/)
+- [Policy](/komponenten/policy/)
+- [Modell-Inferenz](/komponenten/inferenz/)
+- [Tools & Konnektoren (MCP)](/komponenten/tools-konnektoren/)

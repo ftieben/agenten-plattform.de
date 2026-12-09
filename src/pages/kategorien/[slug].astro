@@ -16,6 +16,8 @@ const komponenten = (await getCollection('komponenten'))
 
 <ContentLayout
   title={entry.data.title}
+  seoTitel={entry.data.seoTitel}
+  dateModified={entry.data.aktualisiert.toISOString().slice(0, 10)}
   description={entry.data.kurz}
   markdownPath={`/kategorien/${entry.id}.md`}
   jsonLd="article"
@@ -32,7 +34,7 @@ const komponenten = (await getCollection('komponenten'))
         <ul class="card-list">
           {komponenten.map((k) => (
             <li>
-              <a href={`/komponenten/${k.id}`}>{k.data.title}</a>
+              <a href={`/komponenten/${k.id}/`}>{k.data.title}</a>
               <p>{k.data.kurz}</p>
             </li>
           ))}

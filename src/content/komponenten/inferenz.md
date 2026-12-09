@@ -7,6 +7,8 @@ gruppe: "Modelle und Inferenz"
 verwandt: [modelle, gateway, hosting-datenresidenz]
 standards: ["OpenAI-kompatible API", "OpenTelemetry"]
 souveraenitaet: "Eigener Inferenzbetrieb in der EU oder On-Prem hält Prompts und Antworten unter eigener Kontrolle."
+seoTitel: "LLM-Inferenz: Sprachmodelle selbst betreiben"
+aktualisiert: 2026-12-08
 ---
 
 ## Was ist das
@@ -28,6 +30,6 @@ Der Standort der Inferenz entscheidet, wo personenbezogene Daten verarbeitet wer
 
 ## Verwandte Komponenten
 
-- [Modelle (proprietär & Open Weights)](/komponenten/modelle)
-- [Gateway](/komponenten/gateway)
-- [Hosting & Datenresidenz](/komponenten/hosting-datenresidenz)
+- [Modelle (proprietär & Open Weights)](/komponenten/modelle/)
+- [Gateway](/komponenten/gateway/)
+- [Hosting & Datenresidenz](/komponenten/hosting-datenresidenz/)

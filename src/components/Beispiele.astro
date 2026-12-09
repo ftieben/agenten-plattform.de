@@ -1,0 +1,65 @@
+---
+// Startpunkte für den Konfigurator. Ohne JavaScript ohne Funktion und deshalb verborgen.
+import { getCollection } from 'astro:content';
+import { beispiele } from '../config/beispiele';
+
+const ids = new Set((await getCollection('produkte')).map((p) => p.id));
+for (const b of beispiele) {
+  const fehlt = b.produkte.filter((id) => !ids.has(id));
+  if (fehlt.length) throw new Error(`Beispiel „${b.titel}“ nennt unbekannte Produkte: ${fehlt.join(', ')}`);
+}
+---
+<div class="beispiele" role="group" aria-labelledby="beispiele-titel" data-beispiele hidden>
+  <p id="beispiele-titel">Mit einem Beispiel starten und anpassen:</p>
+  <div class="beispiele__liste">
+    {
+      beispiele.map((b) => (
+        <button
+          type="button"
+          data-beispiel={JSON.stringify({ titel: b.titel, selection: b.produkte, ziel: b.ziel, iac: b.iac })}
+        >
+          <strong>{b.titel}</strong>
+          <span>{b.text}</span>
+        </button>
+      ))
+    }
+  </div>
+</div>
+<style>
+  .beispiele {
+    margin-bottom: var(--space-6);
+  }
+  .beispiele p {
+    margin-bottom: var(--space-2);
+    font-weight: 600;
+  }
+  .beispiele__liste {
+    display: grid;
+    gap: var(--space-3);
+  }
+  @media (min-width: 48rem) {
+    .beispiele__liste {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+  button {
+    display: grid;
+    padding: var(--space-3) var(--space-4);
+    border: 1px solid var(--color-border-strong);
+    border-radius: var(--radius);
+    background: var(--color-surface-raised);
+    color: var(--color-text);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: border-color var(--transition), background-color var(--transition);
+  }
+  button:hover {
+    border-color: var(--color-accent);
+    background: var(--color-surface);
+  }
+  span {
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+  }
+</style>

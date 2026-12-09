@@ -7,6 +7,8 @@ gruppe: "Zugriff und Steuerung"
 verwandt: [gateway, identitaet, guardrails, compliance-audit]
 standards: ["OPA / Rego", "Cedar", "OAuth 2.1"]
 souveraenitaet: "Richtlinien als Code halten Vorgaben zu Datenklassen und Zielregionen durchsetzbar und prüfbar."
+seoTitel: "Policies für KI-Agenten: Regeln zentral durchsetzen"
+aktualisiert: 2026-12-08
 ---
 
 ## Was ist das
@@ -29,7 +31,7 @@ Vorgaben auf Papier werden im Alltag nicht eingehalten. Policies setzen sie auto
 
 ## Verwandte Komponenten
 
-- [Gateway](/komponenten/gateway)
-- [Identität](/komponenten/identitaet)
-- [Sicherheit & Guardrails](/komponenten/guardrails)
-- [Compliance & Audit](/komponenten/compliance-audit)
+- [Gateway](/komponenten/gateway/)
+- [Identität](/komponenten/identitaet/)
+- [Sicherheit & Guardrails](/komponenten/guardrails/)
+- [Compliance & Audit](/komponenten/compliance-audit/)

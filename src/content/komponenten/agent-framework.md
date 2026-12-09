@@ -7,6 +7,8 @@ gruppe: "Agenten bauen"
 verwandt: [tools-konnektoren, runtime, modelle]
 standards: ["MCP", "A2A", "OpenAPI"]
 souveraenitaet: "Offene Frameworks mit freier Lizenz verringern die Abhängigkeit von einzelnen Anbietern."
+seoTitel: "Agent-Frameworks & SDKs: KI-Agenten in Code entwickeln"
+aktualisiert: 2026-12-08
 ---
 
 ## Was ist das
@@ -29,6 +31,6 @@ Prüfen Sie Lizenz, Herkunft der Abhängigkeiten und ob Telemetrie in Richtung D
 
 ## Verwandte Komponenten
 
-- [Tools & Konnektoren (MCP)](/komponenten/tools-konnektoren)
-- [Agent Runtime](/komponenten/runtime)
-- [Modelle (proprietär & Open Weights)](/komponenten/modelle)
+- [Tools & Konnektoren (MCP)](/komponenten/tools-konnektoren/)
+- [Agent Runtime](/komponenten/runtime/)
+- [Modelle (proprietär & Open Weights)](/komponenten/modelle/)

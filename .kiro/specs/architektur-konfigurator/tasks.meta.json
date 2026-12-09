@@ -1,0 +1,670 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1.1 Collections `produkte` und `prompt-vorlagen` in `content.config.ts` mit Schema und `reference()` (R5.1, R5.2, R6.1)": [
+      {
+        "executionId": "67a520b7-dc41-4d1a-a52b-90f700d94e3d",
+        "chatSessionId": "sess_006212a8-6957-4e18-9e58-1d70ea8d242b",
+        "timestamp": 1796400048696
+      },
+      {
+        "executionId": "67a520b7-dc41-4d1a-a52b-90f700d94e3d",
+        "chatSessionId": "sess_006212a8-6957-4e18-9e58-1d70ea8d242b",
+        "timestamp": 1796400055870
+      },
+      {
+        "executionId": "67a520b7-dc41-4d1a-a52b-90f700d94e3d",
+        "chatSessionId": "sess_006212a8-6957-4e18-9e58-1d70ea8d242b",
+        "timestamp": 1796400104010
+      }
+    ],
+    "1.2 Build-Warnung für Stand-Datum älter als 12 Monate (R5.7)": [
+      {
+        "executionId": "67a520b7-dc41-4d1a-a52b-90f700d94e3d",
+        "chatSessionId": "sess_006212a8-6957-4e18-9e58-1d70ea8d242b",
+        "timestamp": 1796400048845
+      },
+      {
+        "executionId": "67a520b7-dc41-4d1a-a52b-90f700d94e3d",
+        "chatSessionId": "sess_006212a8-6957-4e18-9e58-1d70ea8d242b",
+        "timestamp": 1796400106985
+      },
+      {
+        "executionId": "67a520b7-dc41-4d1a-a52b-90f700d94e3d",
+        "chatSessionId": "sess_006212a8-6957-4e18-9e58-1d70ea8d242b",
+        "timestamp": 1796400262729
+      }
+    ],
+    "1.3 Produktdateien für alle Komponenten recherchieren, prüfen und anlegen, inklusive Rohrpost (R5.4, R5.5, R5.6)": [
+      {
+        "executionId": "67a520b7-dc41-4d1a-a52b-90f700d94e3d",
+        "chatSessionId": "sess_006212a8-6957-4e18-9e58-1d70ea8d242b",
+        "timestamp": 1796400048908
+      },
+      {
+        "executionId": "67a520b7-dc41-4d1a-a52b-90f700d94e3d",
+        "chatSessionId": "sess_006212a8-6957-4e18-9e58-1d70ea8d242b",
+        "timestamp": 1796400265483
+      },
+      {
+        "executionId": "67a520b7-dc41-4d1a-a52b-90f700d94e3d",
+        "chatSessionId": "sess_006212a8-6957-4e18-9e58-1d70ea8d242b",
+        "timestamp": 1796460881900
+      }
+    ],
+    "2.1 `state.ts` mit Store, Hash- und localStorage-Sync, Validierung der IDs (R2.2 bis R2.4)": [
+      {
+        "executionId": "67a520b7-dc41-4d1a-a52b-90f700d94e3d",
+        "chatSessionId": "sess_006212a8-6957-4e18-9e58-1d70ea8d242b",
+        "timestamp": 1796400048962
+      },
+      {
+        "executionId": "67a520b7-dc41-4d1a-a52b-90f700d94e3d",
+        "chatSessionId": "sess_006212a8-6957-4e18-9e58-1d70ea8d242b",
+        "timestamp": 1796460887636
+      },
+      {
+        "executionId": "67a520b7-dc41-4d1a-a52b-90f700d94e3d",
+        "chatSessionId": "sess_006212a8-6957-4e18-9e58-1d70ea8d242b",
+        "timestamp": 1796460932004
+      }
+    ],
+    "2.2 `ProductPanel.astro` und `ProductList.astro` (serverseitig gerendert, auch auf Komponentenseiten) (R1.2, R1.3, R1.6)": [
+      {
+        "executionId": "67a520b7-dc41-4d1a-a52b-90f700d94e3d",
+        "chatSessionId": "sess_006212a8-6957-4e18-9e58-1d70ea8d242b",
+        "timestamp": 1796400049030
+      },
+      {
+        "executionId": "67a520b7-dc41-4d1a-a52b-90f700d94e3d",
+        "chatSessionId": "sess_006212a8-6957-4e18-9e58-1d70ea8d242b",
+        "timestamp": 1796460935824
+      },
+      {
+        "executionId": "67a520b7-dc41-4d1a-a52b-90f700d94e3d",
+        "chatSessionId": "sess_006212a8-6957-4e18-9e58-1d70ea8d242b",
+        "timestamp": 1796461013257
+      }
+    ],
+    "2.3 `Architecture.astro` und `panel.ts`: Klick öffnet Panel, Modifier-Klick navigiert, Kachelzähler, Escape, Fokusführung (R1.1, R1.4, R1.5, R1.7)": [
+      {
+        "executionId": "67a520b7-dc41-4d1a-a52b-90f700d94e3d",
+        "chatSessionId": "sess_006212a8-6957-4e18-9e58-1d70ea8d242b",
+        "timestamp": 1796400049080
+      },
+      {
+        "executionId": "67a520b7-dc41-4d1a-a52b-90f700d94e3d",
+        "chatSessionId": "sess_006212a8-6957-4e18-9e58-1d70ea8d242b",
+        "timestamp": 1796461015962
+      },
+      {
+        "executionId": "67a520b7-dc41-4d1a-a52b-90f700d94e3d",
+        "chatSessionId": "sess_006212a8-6957-4e18-9e58-1d70ea8d242b",
+        "timestamp": 1796461211246
+      }
+    ],
+    "2.4 Mobiles Akkordeon-Layout (R1.8)": [
+      {
+        "executionId": "67a520b7-dc41-4d1a-a52b-90f700d94e3d",
+        "chatSessionId": "sess_006212a8-6957-4e18-9e58-1d70ea8d242b",
+        "timestamp": 1796400049129
+      },
+      {
+        "executionId": "67a520b7-dc41-4d1a-a52b-90f700d94e3d",
+        "chatSessionId": "sess_006212a8-6957-4e18-9e58-1d70ea8d242b",
+        "timestamp": 1796461213958
+      },
+      {
+        "executionId": "67a520b7-dc41-4d1a-a52b-90f700d94e3d",
+        "chatSessionId": "sess_006212a8-6957-4e18-9e58-1d70ea8d242b",
+        "timestamp": 1796461695695
+      },
+      {
+        "executionId": "b5facb10-8575-4b8d-8c84-0a5b88eabab2",
+        "chatSessionId": "sess_006212a8-6957-4e18-9e58-1d70ea8d242b",
+        "timestamp": 1796721375784
+      },
+      {
+        "executionId": "b5facb10-8575-4b8d-8c84-0a5b88eabab2",
+        "chatSessionId": "sess_006212a8-6957-4e18-9e58-1d70ea8d242b",
+        "timestamp": 1796721479054
+      }
+    ],
+    "2.5 `SelectionBar.astro` mit Zähler, Teilen-Link, Zurücksetzen und Rückgängig (R2.1, R2.5)": [
+      {
+        "executionId": "67a520b7-dc41-4d1a-a52b-90f700d94e3d",
+        "chatSessionId": "sess_006212a8-6957-4e18-9e58-1d70ea8d242b",
+        "timestamp": 1796400049181
+      },
+      {
+        "executionId": "67a520b7-dc41-4d1a-a52b-90f700d94e3d",
+        "chatSessionId": "sess_006212a8-6957-4e18-9e58-1d70ea8d242b",
+        "timestamp": 1796461698579
+      },
+      {
+        "executionId": "67a520b7-dc41-4d1a-a52b-90f700d94e3d",
+        "chatSessionId": "sess_006212a8-6957-4e18-9e58-1d70ea8d242b",
+        "timestamp": 1796461773096
+      }
+    ],
+    "2.6 Haupt-Spec R1.3 anpassen (Klickverhalten)": [
+      {
+        "executionId": "67a520b7-dc41-4d1a-a52b-90f700d94e3d",
+        "chatSessionId": "sess_006212a8-6957-4e18-9e58-1d70ea8d242b",
+        "timestamp": 1796400049227
+      },
+      {
+        "executionId": "67a520b7-dc41-4d1a-a52b-90f700d94e3d",
+        "chatSessionId": "sess_006212a8-6957-4e18-9e58-1d70ea8d242b",
+        "timestamp": 1796461775578
+      },
+      {
+        "executionId": "67a520b7-dc41-4d1a-a52b-90f700d94e3d",
+        "chatSessionId": "sess_006212a8-6957-4e18-9e58-1d70ea8d242b",
+        "timestamp": 1796461801982
+      }
+    ],
+    "2b.1 Frontmatter um `gruppe` und `badge` erweitern, Inhalte der Komponenten ergänzen (R10.3, R10.4)": [
+      {
+        "executionId": "67a520b7-dc41-4d1a-a52b-90f700d94e3d",
+        "chatSessionId": "sess_006212a8-6957-4e18-9e58-1d70ea8d242b",
+        "timestamp": 1796400049280
+      },
+      {
+        "executionId": "67a520b7-dc41-4d1a-a52b-90f700d94e3d",
+        "chatSessionId": "sess_006212a8-6957-4e18-9e58-1d70ea8d242b",
+        "timestamp": 1796461804677
+      },
+      {
+        "executionId": "67a520b7-dc41-4d1a-a52b-90f700d94e3d",
+        "chatSessionId": "sess_006212a8-6957-4e18-9e58-1d70ea8d242b",
+        "timestamp": 1796463698279
+      }
+    ],
+    "2b.2 `Architecture.astro` und CSS: Gradient-Rahmen, Ebenencontainer, Kachelraster, Untergruppen, Badges, Legende (R10.1 bis R10.4, R10.7)": [
+      {
+        "executionId": "67a520b7-dc41-4d1a-a52b-90f700d94e3d",
+        "chatSessionId": "sess_006212a8-6957-4e18-9e58-1d70ea8d242b",
+        "timestamp": 1796400049346
+      },
+      {
+        "executionId": "67a520b7-dc41-4d1a-a52b-90f700d94e3d",
+        "chatSessionId": "sess_006212a8-6957-4e18-9e58-1d70ea8d242b",
+        "timestamp": 1796463701166
+      },
+      {
+        "executionId": "67a520b7-dc41-4d1a-a52b-90f700d94e3d",
+        "chatSessionId": "sess_006212a8-6957-4e18-9e58-1d70ea8d242b",
+        "timestamp": 1796464892409
+      }
+    ],
+    "2b.3 Querschnitt Souveränität als Balken (R10.5)": [
+      {
+        "executionId": "67a520b7-dc41-4d1a-a52b-90f700d94e3d",
+        "chatSessionId": "sess_006212a8-6957-4e18-9e58-1d70ea8d242b",
+        "timestamp": 1796400049409
+      },
+      {
+        "executionId": "67a520b7-dc41-4d1a-a52b-90f700d94e3d",
+        "chatSessionId": "sess_006212a8-6957-4e18-9e58-1d70ea8d242b",
+        "timestamp": 1796464894837
+      },
+      {
+        "executionId": "67a520b7-dc41-4d1a-a52b-90f700d94e3d",
+        "chatSessionId": "sess_006212a8-6957-4e18-9e58-1d70ea8d242b",
+        "timestamp": 1796484890070
+      }
+    ],
+    "2b.4 SVG-Overlay für Beziehungslinien (R10.6)": [
+      {
+        "executionId": "67a520b7-dc41-4d1a-a52b-90f700d94e3d",
+        "chatSessionId": "sess_006212a8-6957-4e18-9e58-1d70ea8d242b",
+        "timestamp": 1796400049464
+      },
+      {
+        "executionId": "67a520b7-dc41-4d1a-a52b-90f700d94e3d",
+        "chatSessionId": "sess_006212a8-6957-4e18-9e58-1d70ea8d242b",
+        "timestamp": 1796484892647
+      },
+      {
+        "executionId": "67a520b7-dc41-4d1a-a52b-90f700d94e3d",
+        "chatSessionId": "sess_006212a8-6957-4e18-9e58-1d70ea8d242b",
+        "timestamp": 1796517053451
+      }
+    ],
+    "2b.5 Chips für gewählte Produkte in den Kacheln, farbliche Markierung (R10.9)": [
+      {
+        "executionId": "67a520b7-dc41-4d1a-a52b-90f700d94e3d",
+        "chatSessionId": "sess_006212a8-6957-4e18-9e58-1d70ea8d242b",
+        "timestamp": 1796400049513
+      },
+      {
+        "executionId": "67a520b7-dc41-4d1a-a52b-90f700d94e3d",
+        "chatSessionId": "sess_006212a8-6957-4e18-9e58-1d70ea8d242b",
+        "timestamp": 1796517056036
+      },
+      {
+        "executionId": "67a520b7-dc41-4d1a-a52b-90f700d94e3d",
+        "chatSessionId": "sess_006212a8-6957-4e18-9e58-1d70ea8d242b",
+        "timestamp": 1796547737091
+      }
+    ],
+    "2b.6 Responsives Verhalten: Desktop als Diagramm, Mobil gestapelt mit Containern (R10.8)": [
+      {
+        "executionId": "67a520b7-dc41-4d1a-a52b-90f700d94e3d",
+        "chatSessionId": "sess_006212a8-6957-4e18-9e58-1d70ea8d242b",
+        "timestamp": 1796400049594
+      },
+      {
+        "executionId": "67a520b7-dc41-4d1a-a52b-90f700d94e3d",
+        "chatSessionId": "sess_006212a8-6957-4e18-9e58-1d70ea8d242b",
+        "timestamp": 1796547739768
+      },
+      {
+        "executionId": "67a520b7-dc41-4d1a-a52b-90f700d94e3d",
+        "chatSessionId": "sess_006212a8-6957-4e18-9e58-1d70ea8d242b",
+        "timestamp": 1796548978138
+      }
+    ],
+    "2b.7 Screenshot-Baselines (Desktop, Mobil) und manueller Abgleich mit `image.png` (R10.10, R10.11)": [
+      {
+        "executionId": "67a520b7-dc41-4d1a-a52b-90f700d94e3d",
+        "chatSessionId": "sess_006212a8-6957-4e18-9e58-1d70ea8d242b",
+        "timestamp": 1796400049647
+      },
+      {
+        "executionId": "67a520b7-dc41-4d1a-a52b-90f700d94e3d",
+        "chatSessionId": "sess_006212a8-6957-4e18-9e58-1d70ea8d242b",
+        "timestamp": 1796548980870
+      },
+      {
+        "executionId": "67a520b7-dc41-4d1a-a52b-90f700d94e3d",
+        "chatSessionId": "sess_006212a8-6957-4e18-9e58-1d70ea8d242b",
+        "timestamp": 1796549072935
+      }
+    ],
+    "3.1 `export-svg.ts`: Gradient-Rahmen, Ebenencontainer, Kacheln, Badges, Produkt-Chips, Beziehungslinien, Kopfzeile (R3.1, R3.4, R3.5, R10.9)": [
+      {
+        "executionId": "67a520b7-dc41-4d1a-a52b-90f700d94e3d",
+        "chatSessionId": "sess_006212a8-6957-4e18-9e58-1d70ea8d242b",
+        "timestamp": 1796400049708
+      },
+      {
+        "executionId": "67a520b7-dc41-4d1a-a52b-90f700d94e3d",
+        "chatSessionId": "sess_006212a8-6957-4e18-9e58-1d70ea8d242b",
+        "timestamp": 1796549076030
+      },
+      {
+        "executionId": "67a520b7-dc41-4d1a-a52b-90f700d94e3d",
+        "chatSessionId": "sess_006212a8-6957-4e18-9e58-1d70ea8d242b",
+        "timestamp": 1796550244329
+      }
+    ],
+    "3.2 Wasserzeichen als Signatur und Muster, `escapeXml`, `<title>`/`<desc>` (R3.3, R3.8, R7.3)": [
+      {
+        "executionId": "67a520b7-dc41-4d1a-a52b-90f700d94e3d",
+        "chatSessionId": "sess_006212a8-6957-4e18-9e58-1d70ea8d242b",
+        "timestamp": 1796400049747
+      },
+      {
+        "executionId": "67a520b7-dc41-4d1a-a52b-90f700d94e3d",
+        "chatSessionId": "sess_006212a8-6957-4e18-9e58-1d70ea8d242b",
+        "timestamp": 1796550247297
+      },
+      {
+        "executionId": "67a520b7-dc41-4d1a-a52b-90f700d94e3d",
+        "chatSessionId": "sess_006212a8-6957-4e18-9e58-1d70ea8d242b",
+        "timestamp": 1796552196754
+      }
+    ],
+    "3.3 PNG-Konvertierung (2×, ≥ 2000 px), Download, deaktivierter Zustand bei leerer Auswahl (R3.2, R3.6, R3.7)": [
+      {
+        "executionId": "67a520b7-dc41-4d1a-a52b-90f700d94e3d",
+        "chatSessionId": "sess_006212a8-6957-4e18-9e58-1d70ea8d242b",
+        "timestamp": 1796400049796
+      },
+      {
+        "executionId": "67a520b7-dc41-4d1a-a52b-90f700d94e3d",
+        "chatSessionId": "sess_006212a8-6957-4e18-9e58-1d70ea8d242b",
+        "timestamp": 1796552199416
+      },
+      {
+        "executionId": "67a520b7-dc41-4d1a-a52b-90f700d94e3d",
+        "chatSessionId": "sess_006212a8-6957-4e18-9e58-1d70ea8d242b",
+        "timestamp": 1796554273872
+      }
+    ],
+    "4.1 `lib/templates.ts` mit Platzhalter-Renderer und Fehlerbehandlung (R6.2)": [
+      {
+        "executionId": "67a520b7-dc41-4d1a-a52b-90f700d94e3d",
+        "chatSessionId": "sess_006212a8-6957-4e18-9e58-1d70ea8d242b",
+        "timestamp": 1796400049862
+      },
+      {
+        "executionId": "67a520b7-dc41-4d1a-a52b-90f700d94e3d",
+        "chatSessionId": "sess_006212a8-6957-4e18-9e58-1d70ea8d242b",
+        "timestamp": 1796554276626
+      },
+      {
+        "executionId": "67a520b7-dc41-4d1a-a52b-90f700d94e3d",
+        "chatSessionId": "sess_006212a8-6957-4e18-9e58-1d70ea8d242b",
+        "timestamp": 1796560776716
+      }
+    ],
+    "4.2 Vorlagen: Basis, Kubernetes, GCP, AWS, STACKIT, Terraform/OpenTofu, Helm+Kustomize, Pulumi, Anforderungsbausteine (R4.2, R4.4, R4.8, R4.9)": [
+      {
+        "executionId": "67a520b7-dc41-4d1a-a52b-90f700d94e3d",
+        "chatSessionId": "sess_006212a8-6957-4e18-9e58-1d70ea8d242b",
+        "timestamp": 1796400049933
+      },
+      {
+        "executionId": "67a520b7-dc41-4d1a-a52b-90f700d94e3d",
+        "chatSessionId": "sess_006212a8-6957-4e18-9e58-1d70ea8d242b",
+        "timestamp": 1796560779506
+      },
+      {
+        "executionId": "67a520b7-dc41-4d1a-a52b-90f700d94e3d",
+        "chatSessionId": "sess_006212a8-6957-4e18-9e58-1d70ea8d242b",
+        "timestamp": 1796561928758
+      }
+    ],
+    "4.3 `prompt.ts` und `PromptDialog.astro`: Zielplattform, Werkzeug, Region, Umgebung, Anforderungen, Freitext (R4.1, R4.3)": [
+      {
+        "executionId": "67a520b7-dc41-4d1a-a52b-90f700d94e3d",
+        "chatSessionId": "sess_006212a8-6957-4e18-9e58-1d70ea8d242b",
+        "timestamp": 1796400050049
+      },
+      {
+        "executionId": "67a520b7-dc41-4d1a-a52b-90f700d94e3d",
+        "chatSessionId": "sess_006212a8-6957-4e18-9e58-1d70ea8d242b",
+        "timestamp": 1796561931561
+      },
+      {
+        "executionId": "67a520b7-dc41-4d1a-a52b-90f700d94e3d",
+        "chatSessionId": "sess_006212a8-6957-4e18-9e58-1d70ea8d242b",
+        "timestamp": 1796565827242
+      }
+    ],
+    "4.4 Textfeld, Kopieren, Markdown-Download, Quellenzeile mit Link (R4.6, R4.7)": [
+      {
+        "executionId": "67a520b7-dc41-4d1a-a52b-90f700d94e3d",
+        "chatSessionId": "sess_006212a8-6957-4e18-9e58-1d70ea8d242b",
+        "timestamp": 1796400050097
+      },
+      {
+        "executionId": "67a520b7-dc41-4d1a-a52b-90f700d94e3d",
+        "chatSessionId": "sess_006212a8-6957-4e18-9e58-1d70ea8d242b",
+        "timestamp": 1796565830071
+      },
+      {
+        "executionId": "67a520b7-dc41-4d1a-a52b-90f700d94e3d",
+        "chatSessionId": "sess_006212a8-6957-4e18-9e58-1d70ea8d242b",
+        "timestamp": 1796577053948
+      }
+    ],
+    "4.5 STACKIT: Hinweisblock mit Link auf stackit.guru, Option „Verweis einfügen“, Eintrag in `site.ts`, Link auf `/souveraenitaet` (R4.10 bis R4.12)": [
+      {
+        "executionId": "67a520b7-dc41-4d1a-a52b-90f700d94e3d",
+        "chatSessionId": "sess_006212a8-6957-4e18-9e58-1d70ea8d242b",
+        "timestamp": 1796400050159
+      },
+      {
+        "executionId": "67a520b7-dc41-4d1a-a52b-90f700d94e3d",
+        "chatSessionId": "sess_006212a8-6957-4e18-9e58-1d70ea8d242b",
+        "timestamp": 1796577056892
+      },
+      {
+        "executionId": "67a520b7-dc41-4d1a-a52b-90f700d94e3d",
+        "chatSessionId": "sess_006212a8-6957-4e18-9e58-1d70ea8d242b",
+        "timestamp": 1796577513704
+      }
+    ],
+    "4.6 Seite `/konfigurator/vorlagen` und `.md` (R6.3)": [
+      {
+        "executionId": "67a520b7-dc41-4d1a-a52b-90f700d94e3d",
+        "chatSessionId": "sess_006212a8-6957-4e18-9e58-1d70ea8d242b",
+        "timestamp": 1796400050198
+      },
+      {
+        "executionId": "67a520b7-dc41-4d1a-a52b-90f700d94e3d",
+        "chatSessionId": "sess_006212a8-6957-4e18-9e58-1d70ea8d242b",
+        "timestamp": 1796577516655
+      },
+      {
+        "executionId": "67a520b7-dc41-4d1a-a52b-90f700d94e3d",
+        "chatSessionId": "sess_006212a8-6957-4e18-9e58-1d70ea8d242b",
+        "timestamp": 1796577582188
+      }
+    ],
+    "5.1 Lazy-Laden des Konfigurators in `index.astro` (R8.4)": [
+      {
+        "executionId": "67a520b7-dc41-4d1a-a52b-90f700d94e3d",
+        "chatSessionId": "sess_006212a8-6957-4e18-9e58-1d70ea8d242b",
+        "timestamp": 1796400050241
+      },
+      {
+        "executionId": "67a520b7-dc41-4d1a-a52b-90f700d94e3d",
+        "chatSessionId": "sess_006212a8-6957-4e18-9e58-1d70ea8d242b",
+        "timestamp": 1796577584622
+      },
+      {
+        "executionId": "b5facb10-8575-4b8d-8c84-0a5b88eabab2",
+        "chatSessionId": "sess_006212a8-6957-4e18-9e58-1d70ea8d242b",
+        "timestamp": 1796633650820
+      },
+      {
+        "executionId": "b5facb10-8575-4b8d-8c84-0a5b88eabab2",
+        "chatSessionId": "sess_006212a8-6957-4e18-9e58-1d70ea8d242b",
+        "timestamp": 1796634435678
+      }
+    ],
+    "5.2 `/produkte.md`, Ergänzung von `llms-full.txt` und Komponenten-`.md` (R9)": [
+      {
+        "executionId": "67a520b7-dc41-4d1a-a52b-90f700d94e3d",
+        "chatSessionId": "sess_006212a8-6957-4e18-9e58-1d70ea8d242b",
+        "timestamp": 1796400050281
+      },
+      {
+        "executionId": "b5facb10-8575-4b8d-8c84-0a5b88eabab2",
+        "chatSessionId": "sess_006212a8-6957-4e18-9e58-1d70ea8d242b",
+        "timestamp": 1796634438575
+      },
+      {
+        "executionId": "b5facb10-8575-4b8d-8c84-0a5b88eabab2",
+        "chatSessionId": "sess_006212a8-6957-4e18-9e58-1d70ea8d242b",
+        "timestamp": 1796641493348
+      }
+    ],
+    "5.3 CSP um `blob:` ergänzen, Datenschutzerklärung um localStorage und URL-Hash erweitern (R7.1, R7.4)": [
+      {
+        "executionId": "67a520b7-dc41-4d1a-a52b-90f700d94e3d",
+        "chatSessionId": "sess_006212a8-6957-4e18-9e58-1d70ea8d242b",
+        "timestamp": 1796400050342
+      },
+      {
+        "executionId": "b5facb10-8575-4b8d-8c84-0a5b88eabab2",
+        "chatSessionId": "sess_006212a8-6957-4e18-9e58-1d70ea8d242b",
+        "timestamp": 1796641497321
+      },
+      {
+        "executionId": "b5facb10-8575-4b8d-8c84-0a5b88eabab2",
+        "chatSessionId": "sess_006212a8-6957-4e18-9e58-1d70ea8d242b",
+        "timestamp": 1796644967517
+      }
+    ],
+    "5.4 Analytics-Ereignisse hinter Consent (R7.2)": [
+      {
+        "executionId": "67a520b7-dc41-4d1a-a52b-90f700d94e3d",
+        "chatSessionId": "sess_006212a8-6957-4e18-9e58-1d70ea8d242b",
+        "timestamp": 1796400050380
+      },
+      {
+        "executionId": "b5facb10-8575-4b8d-8c84-0a5b88eabab2",
+        "chatSessionId": "sess_006212a8-6957-4e18-9e58-1d70ea8d242b",
+        "timestamp": 1796644970222
+      },
+      {
+        "executionId": "b5facb10-8575-4b8d-8c84-0a5b88eabab2",
+        "chatSessionId": "sess_006212a8-6957-4e18-9e58-1d70ea8d242b",
+        "timestamp": 1796645028241
+      }
+    ],
+    "5b.1 `externe.stackitGuru` in `site.ts`, Link im `Footer.astro`, in `index.md.ts` und `llms.txt.ts` (R11)": [
+      {
+        "executionId": "67a520b7-dc41-4d1a-a52b-90f700d94e3d",
+        "chatSessionId": "sess_006212a8-6957-4e18-9e58-1d70ea8d242b",
+        "timestamp": 1796400050427
+      },
+      {
+        "executionId": "b5facb10-8575-4b8d-8c84-0a5b88eabab2",
+        "chatSessionId": "sess_006212a8-6957-4e18-9e58-1d70ea8d242b",
+        "timestamp": 1796645030788
+      },
+      {
+        "executionId": "b5facb10-8575-4b8d-8c84-0a5b88eabab2",
+        "chatSessionId": "sess_006212a8-6957-4e18-9e58-1d70ea8d242b",
+        "timestamp": 1796645093986
+      }
+    ],
+    "6.1 Vitest einrichten, Unit-Tests für `state`, `templates`, `prompt`-Snapshots, `export-svg` (R6.4, R3.3)": [
+      {
+        "executionId": "67a520b7-dc41-4d1a-a52b-90f700d94e3d",
+        "chatSessionId": "sess_006212a8-6957-4e18-9e58-1d70ea8d242b",
+        "timestamp": 1796400050480
+      },
+      {
+        "executionId": "b5facb10-8575-4b8d-8c84-0a5b88eabab2",
+        "chatSessionId": "sess_006212a8-6957-4e18-9e58-1d70ea8d242b",
+        "timestamp": 1796645098180
+      },
+      {
+        "executionId": "b5facb10-8575-4b8d-8c84-0a5b88eabab2",
+        "chatSessionId": "sess_006212a8-6957-4e18-9e58-1d70ea8d242b",
+        "timestamp": 1796720535522
+      }
+    ],
+    "6.2 Playwright-E2E (R8.3)": [
+      {
+        "executionId": "67a520b7-dc41-4d1a-a52b-90f700d94e3d",
+        "chatSessionId": "sess_006212a8-6957-4e18-9e58-1d70ea8d242b",
+        "timestamp": 1796400050531
+      },
+      {
+        "executionId": "b5facb10-8575-4b8d-8c84-0a5b88eabab2",
+        "chatSessionId": "sess_006212a8-6957-4e18-9e58-1d70ea8d242b",
+        "timestamp": 1796720538106
+      },
+      {
+        "executionId": "b5facb10-8575-4b8d-8c84-0a5b88eabab2",
+        "chatSessionId": "sess_006212a8-6957-4e18-9e58-1d70ea8d242b",
+        "timestamp": 1796721375399
+      }
+    ],
+    "6.3 axe-Prüfung mit geöffnetem Panel und Dialog (R8.2)": [
+      {
+        "executionId": "67a520b7-dc41-4d1a-a52b-90f700d94e3d",
+        "chatSessionId": "sess_006212a8-6957-4e18-9e58-1d70ea8d242b",
+        "timestamp": 1796400050581
+      },
+      {
+        "executionId": "b5facb10-8575-4b8d-8c84-0a5b88eabab2",
+        "chatSessionId": "sess_006212a8-6957-4e18-9e58-1d70ea8d242b",
+        "timestamp": 1796721482037
+      },
+      {
+        "executionId": "b5facb10-8575-4b8d-8c84-0a5b88eabab2",
+        "chatSessionId": "sess_006212a8-6957-4e18-9e58-1d70ea8d242b",
+        "timestamp": 1796722469037
+      }
+    ],
+    "6.4 Bundle-Größe und Lighthouse in CI (R8.4)": [
+      {
+        "executionId": "67a520b7-dc41-4d1a-a52b-90f700d94e3d",
+        "chatSessionId": "sess_006212a8-6957-4e18-9e58-1d70ea8d242b",
+        "timestamp": 1796400050627
+      },
+      {
+        "executionId": "b5facb10-8575-4b8d-8c84-0a5b88eabab2",
+        "chatSessionId": "sess_006212a8-6957-4e18-9e58-1d70ea8d242b",
+        "timestamp": 1796722471529
+      }
+    ],
+    "7.0 STACKIT-Dienste und Provider-Ressourcen gegen die aktuelle STACKIT-Dokumentation prüfen (R4.10, R5.5)": [
+      {
+        "executionId": "67a520b7-dc41-4d1a-a52b-90f700d94e3d",
+        "chatSessionId": "sess_006212a8-6957-4e18-9e58-1d70ea8d242b",
+        "timestamp": 1796400050692
+      }
+    ],
+    "7.1 Produktangaben gegen Quellen prüfen (Lizenz, Herkunft, Stand)": [
+      {
+        "executionId": "67a520b7-dc41-4d1a-a52b-90f700d94e3d",
+        "chatSessionId": "sess_006212a8-6957-4e18-9e58-1d70ea8d242b",
+        "timestamp": 1796400050729
+      }
+    ],
+    "7.2 Erzeugte Prompts für alle vier Zielplattformen mit einem LLM gegenprüfen (Ergebnis plausibel, Validierung läuft durch)": [
+      {
+        "executionId": "67a520b7-dc41-4d1a-a52b-90f700d94e3d",
+        "chatSessionId": "sess_006212a8-6957-4e18-9e58-1d70ea8d242b",
+        "timestamp": 1796400050779
+      }
+    ],
+    "7.3 Hinweise zu Eigeninteresse (Rohrpost) und „ohne Gewähr“ prüfen": [
+      {
+        "executionId": "67a520b7-dc41-4d1a-a52b-90f700d94e3d",
+        "chatSessionId": "sess_006212a8-6957-4e18-9e58-1d70ea8d242b",
+        "timestamp": 1796400050831
+      }
+    ],
+    "1. Datenmodell": [
+      {
+        "executionId": "67a520b7-dc41-4d1a-a52b-90f700d94e3d",
+        "chatSessionId": "sess_006212a8-6957-4e18-9e58-1d70ea8d242b",
+        "timestamp": 1796460882033
+      }
+    ],
+    "2. Zustand und Panel": [
+      {
+        "executionId": "67a520b7-dc41-4d1a-a52b-90f700d94e3d",
+        "chatSessionId": "sess_006212a8-6957-4e18-9e58-1d70ea8d242b",
+        "timestamp": 1796461802029
+      }
+    ],
+    "2b. Visuelle Gestaltung (R10)": [
+      {
+        "executionId": "67a520b7-dc41-4d1a-a52b-90f700d94e3d",
+        "chatSessionId": "sess_006212a8-6957-4e18-9e58-1d70ea8d242b",
+        "timestamp": 1796549073024
+      }
+    ],
+    "3. Export": [
+      {
+        "executionId": "67a520b7-dc41-4d1a-a52b-90f700d94e3d",
+        "chatSessionId": "sess_006212a8-6957-4e18-9e58-1d70ea8d242b",
+        "timestamp": 1796554273968
+      }
+    ],
+    "4. Prompt-Generator": [
+      {
+        "executionId": "67a520b7-dc41-4d1a-a52b-90f700d94e3d",
+        "chatSessionId": "sess_006212a8-6957-4e18-9e58-1d70ea8d242b",
+        "timestamp": 1796577582246
+      }
+    ],
+    "5. Einbindung": [
+      {
+        "executionId": "b5facb10-8575-4b8d-8c84-0a5b88eabab2",
+        "chatSessionId": "sess_006212a8-6957-4e18-9e58-1d70ea8d242b",
+        "timestamp": 1796645028307
+      }
+    ],
+    "5b. Footer": [
+      {
+        "executionId": "b5facb10-8575-4b8d-8c84-0a5b88eabab2",
+        "chatSessionId": "sess_006212a8-6957-4e18-9e58-1d70ea8d242b",
+        "timestamp": 1796645094069
+      }
+    ]
+  }
+}

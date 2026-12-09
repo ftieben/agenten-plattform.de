@@ -2,6 +2,8 @@
 title: Optimize
 kurz: Qualität messen, Verhalten beobachten und Agenten kontinuierlich verbessern.
 order: 4
+seoTitel: "KI-Agenten verbessern: Evaluation und Observability"
+aktualisiert: 2026-12-04
 ---
 
 Die Ebene **Optimize** macht Agenten mess- und verbesserbar. Sie umfasst Evaluation, Simulation, Observability und gezielte Optimierung von Qualität, Kosten und Geschwindigkeit.

@@ -11,13 +11,16 @@
  */
 import type { Store, Ziel, Iac } from './state';
 import { ZIELE } from './state';
-import { trackPrompt } from './analytics';
 import type { ExportCatalog } from './export-svg';
 import {
   buildPrompt,
   defaultIac,
   DEFAULT_REGION,
   DEFAULT_ZIEL,
+  findKonflikte,
+  findNichtEu,
+  suggestZiel,
+  ZIEL_LABEL,
   IAC_LABEL,
   iacOptions,
   normalizeIac,
@@ -111,6 +114,7 @@ export function openPromptDialog(store: Store, opener?: HTMLElement | null): voi
   const catalog = loaded?.catalog;
   const stackitGuru = loaded?.stackitGuru;
   const guruOption = dlg.querySelector<HTMLElement>('[data-guru-option]');
+  const konflikt = dlg.querySelector<HTMLElement>('[data-prompt-konflikt]');
   const guruHint = dlg.querySelector<HTMLElement>('[data-guru-hint]');
   if (!catalog) {
     status.textContent = 'Katalogdaten nicht gefunden. Bitte laden Sie die Seite neu.';
@@ -152,10 +156,51 @@ export function openPromptDialog(store: Store, opener?: HTMLElement | null): voi
       : '';
   };
 
+  /** Widersprüche zwischen Auswahl und Optionen anzeigen. */
+  const renderKonflikt = () => {
+    if (!konflikt) return;
+    const { selection } = store.getSnapshot();
+    const ziel = currentZiel();
+    const titel = (ps: { title: string }[]) => ps.map((p) => p.title).join(', ');
+    const fremd = findKonflikte(selection, catalog.produkte, ziel);
+    const datenresidenz = !!form.querySelector('input[name="anforderung"][value="datenresidenz"]:checked');
+    const nichtEu = datenresidenz ? findNichtEu(selection, catalog.produkte) : [];
+    const absatz = (text: string) => {
+      const p = document.createElement('p');
+      p.textContent = text;
+      return p;
+    };
+    const teile: HTMLElement[] = [];
+    if (fremd.length) {
+      teile.push(absatz(`Passt nicht zu ${ZIEL_LABEL[ziel]}: ${titel(fremd)}. Wählen Sie eine andere Zielplattform oder andere Produkte.`));
+      const besser = suggestZiel(selection, catalog.produkte);
+      const ohneKonflikt = besser && findKonflikte(selection, catalog.produkte, besser).length === 0;
+      if (besser && besser !== ziel && ohneKonflikt) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'button button--secondary';
+        btn.textContent = `Zu ${ZIEL_LABEL[besser]} wechseln`;
+        btn.addEventListener('click', () => {
+          const r = form.querySelector<HTMLInputElement>(`input[name="ziel"][value="${besser}"]`);
+          if (!r) return;
+          r.checked = true;
+          r.dispatchEvent(new Event('change', { bubbles: true }));
+          r.focus();
+        });
+        teile.push(btn);
+      }
+    }
+    if (nichtEu.length) {
+      teile.push(absatz(`Datenresidenz in der EU ist gefordert, aber kein Betrieb in der EU oder on-prem hinterlegt für: ${titel(nichtEu)}.`));
+    }
+    konflikt.replaceChildren(...teile);
+  };
+
   const update = (force = false) => {
     const zeigeGuru = currentZiel() === 'stackit' && !!stackitGuru;
     if (guruOption) guruOption.hidden = !zeigeGuru;
     if (guruHint) guruHint.hidden = !zeigeGuru;
+    renderKonflikt();
     if (dirty && !force) return;
     if (force) setDirty(false);
     const ziel = currentZiel();
@@ -191,16 +236,14 @@ export function openPromptDialog(store: Store, opener?: HTMLElement | null): voi
 
   // Ausgangszustand aus dem Store. Eingaben bleiben beim erneuten Öffnen erhalten.
   const snap = store.getSnapshot();
-  const ziel = snap.ziel ?? DEFAULT_ZIEL;
+  const vorschlag = snap.ziel ? undefined : suggestZiel(snap.selection, catalog.produkte);
+  const ziel = snap.ziel ?? vorschlag ?? DEFAULT_ZIEL;
+  // Vorschlag übernehmen, damit Link und Zeichnung dieselbe Zielplattform zeigen.
+  if (vorschlag) store.setZiel(vorschlag);
   const radio = form.querySelector<HTMLInputElement>(`input[name="ziel"][value="${ziel}"]`);
   if (radio) radio.checked = true;
   renderIac(ziel, snap.iac);
   update(true);
-
-  const track = (aktion: 'copy' | 'download') => {
-    const z = currentZiel();
-    trackPrompt(z, currentIac(z), aktion, store.getSnapshot().selection.length);
-  };
 
   if (!wired.has(dlg)) {
     wired.add(dlg);
@@ -216,12 +259,10 @@ export function openPromptDialog(store: Store, opener?: HTMLElement | null): voi
       notice.textContent = ok
         ? 'In die Zwischenablage kopiert.'
         : 'Kopieren nicht möglich. Bitte markieren Sie den Text und kopieren Sie ihn manuell.';
-      if (ok) track('copy');
     });
     dlBtn.addEventListener('click', () => {
       downloadMarkdown(output.value, isoDate());
       notice.textContent = 'Markdown-Datei wird heruntergeladen.';
-      track('download');
     });
     form.addEventListener('change', (e) => {
       const t = e.target as HTMLInputElement;

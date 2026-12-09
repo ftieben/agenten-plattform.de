@@ -7,6 +7,8 @@ gruppe: "Ausführung"
 verwandt: [runtime, guardrails, tools-konnektoren]
 standards: ["OCI-Container", "seccomp", "MCP"]
 souveraenitaet: "Isolation begrenzt, welche Daten und Netze ein Agent erreichen kann, unabhängig vom Hosting."
+seoTitel: "Sandbox für KI-Agenten: Code isoliert ausführen"
+aktualisiert: 2026-12-08
 ---
 
 ## Was ist das
@@ -29,6 +31,6 @@ Sandboxen sind eine technische Schutzmaßnahme im Sinne von Sicherheit der Verar
 
 ## Verwandte Komponenten
 
-- [Agent Runtime](/komponenten/runtime)
-- [Sicherheit & Guardrails](/komponenten/guardrails)
-- [Tools & Konnektoren (MCP)](/komponenten/tools-konnektoren)
+- [Agent Runtime](/komponenten/runtime/)
+- [Sicherheit & Guardrails](/komponenten/guardrails/)
+- [Tools & Konnektoren (MCP)](/komponenten/tools-konnektoren/)

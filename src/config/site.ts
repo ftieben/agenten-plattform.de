@@ -16,11 +16,11 @@ export const site = {
   lang: 'de',
   social: {
     // PLATZHALTER: tatsächliche Profil-URL eintragen
-    github: { label: 'GitHub', url: 'https://github.com/PLATZHALTER' },
+    github: { label: 'GitHub', url: 'https://github.com/ftieben' },
     // PLATZHALTER: tatsächliche Profil-URL eintragen
-    linkedin: { label: 'LinkedIn', url: 'https://www.linkedin.com/in/PLATZHALTER' },
+    linkedin: { label: 'LinkedIn', url: 'https://www.linkedin.com/in/florian-tieben-396988115/' },
     // PLATZHALTER: tatsächliche Profil-URL eintragen
-    medium: { label: 'Medium', url: 'https://medium.com/@PLATZHALTER' },
+    medium: { label: 'Medium', url: 'https://medium.com/@ftieben' },
     tieben: { label: 'tieben.biz', url: 'https://tieben.biz' },
   },
   /** Externe Verweise. `stackitGuru` ist inoffiziell und ein eigenes Angebot des Autors. */

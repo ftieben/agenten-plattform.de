@@ -42,9 +42,21 @@ export function initArchitecture(root: HTMLElement): void {
     const t = tile.getBoundingClientRect();
     const gap = 10;
     const x = t.left - r.left + (t.width - panel.offsetWidth) / 2;
-    const below = t.bottom + gap + panel.offsetHeight <= window.innerHeight;
+    // Sichtbarer Bereich: Kopfzeile, Aktionsleiste und geöffnete Seitenleiste verdecken nichts.
+    const header = document.querySelector<HTMLElement>('.site-header');
+    const oben = header && getComputedStyle(header).position === 'sticky' ? header.getBoundingClientRect().bottom : 0;
+    const bar = document.querySelector<HTMLElement>('.selection-bar');
+    const unten = Math.min(window.innerHeight, bar?.offsetHeight ? bar.getBoundingClientRect().top : Infinity);
+    const drawer = document.getElementById('product-panel');
+    const rechts =
+      drawer && !drawer.hidden && getComputedStyle(drawer).position === 'fixed'
+        ? drawer.getBoundingClientRect().left - gap
+        : r.right;
+    const platzUnten = unten - t.bottom - gap;
+    const platzOben = t.top - gap - oben;
+    const below = platzUnten >= panel.offsetHeight || platzUnten >= platzOben;
     const y = below ? t.bottom + gap : t.top - gap - panel.offsetHeight;
-    panel.style.left = `${Math.max(0, Math.min(x, r.width - panel.offsetWidth))}px`;
+    panel.style.left = `${Math.max(0, Math.min(x, rechts - r.left - panel.offsetWidth))}px`;
     panel.style.top = `${y - r.top}px`;
   };
 

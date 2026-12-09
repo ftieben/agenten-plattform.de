@@ -38,11 +38,31 @@ export function initRelations(root: HTMLElement): void {
       const side = Math.abs(to.y - from.y) < from.h + to.h;
       const dx = Math.sign(to.x - from.x);
       const dy = Math.sign(to.y - from.y);
-      const a = side ? { x: from.x + dx * from.w, y: from.y } : { x: from.x, y: from.y + dy * from.h };
-      const b = side ? { x: to.x - dx * to.w, y: to.y } : { x: to.x, y: to.y - dy * to.h };
+      // Liegt in derselben Zeile eine Kachel dazwischen, läuft die Linie unter der Zeile entlang.
+      const umweg =
+        side &&
+        tiles.some((t) => {
+          if (t === active || t === target) return false;
+          const c = center(t);
+          return Math.abs(c.y - from.y) < c.h && (c.x - from.x) * dx > 0 && (to.x - c.x) * dx > 0;
+        });
       const path = document.createElementNS(NS, 'path');
-      const bend = (b.y - a.y) / 4;
-      path.setAttribute('d', `M${a.x} ${a.y} C${a.x} ${a.y + bend} ${b.x} ${b.y - bend} ${b.x} ${b.y}`);
+      let b: { x: number; y: number };
+      if (umweg) {
+        const start = { x: from.x, y: from.y + from.h };
+        b = { x: to.x, y: to.y + to.h };
+        const y = Math.max(start.y, b.y) + 14;
+        const q = Math.min(10, Math.abs(b.x - start.x) / 2);
+        path.setAttribute(
+          'd',
+          `M${start.x} ${start.y} V${y - q} Q${start.x} ${y} ${start.x + dx * q} ${y} H${b.x - dx * q} Q${b.x} ${y} ${b.x} ${y - q} V${b.y}`,
+        );
+      } else {
+        const a = side ? { x: from.x + dx * from.w, y: from.y } : { x: from.x, y: from.y + dy * from.h };
+        b = side ? { x: to.x - dx * to.w, y: to.y } : { x: to.x, y: to.y - dy * to.h };
+        const bend = (b.y - a.y) / 4;
+        path.setAttribute('d', `M${a.x} ${a.y} C${a.x} ${a.y + bend} ${b.x} ${b.y - bend} ${b.x} ${b.y}`);
+      }
       svg.appendChild(path);
       const dot = document.createElementNS(NS, 'circle');
       dot.setAttribute('cx', String(b.x));

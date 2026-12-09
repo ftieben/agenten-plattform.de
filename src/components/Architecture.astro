@@ -144,8 +144,10 @@ const querEbene = ebenen.find((e) => e.kategorie.id === QUER);
   .config-panel:focus-within {
     border-color: var(--color-accent);
   }
+  /* Kacheln liegen über den Beziehungslinien (z-index 2). */
   .architecture :global(.tile) {
     position: relative;
+    z-index: 3;
   }
   .architecture :global(.tile__count) {
     position: absolute;
@@ -217,7 +219,8 @@ const querEbene = ebenen.find((e) => e.kategorie.id === QUER);
   @media (min-width: 48rem) {
     .architecture :global(.arch-panel) {
       position: absolute;
-      z-index: 4;
+      /* über der Aktionsleiste (10), unter der Kopfzeile (20) */
+      z-index: 15;
       width: 20rem;
       border-color: var(--color-border);
       box-shadow: var(--shadow-lg);
@@ -258,6 +261,19 @@ const querEbene = ebenen.find((e) => e.kategorie.id === QUER);
     background: color-mix(in srgb, var(--layer) 28%, var(--arch-layer-bg));
   }
   .architecture[data-has-active] :global(.tile:not([data-active]):not([data-related-active])) {
+    /* Deckend abdunkeln: mit opacity am Element schienen die Linien durch. */
+    background: color-mix(in srgb, var(--arch-tile-bg) 60%, var(--arch-layer-bg));
+    border-color: color-mix(in srgb, var(--arch-tile-border) 60%, var(--arch-layer-bg));
+  }
+  .architecture[data-has-active] :global(.tile[data-selected]:not([data-active]):not([data-related-active])) {
+    background: color-mix(in srgb, var(--layer) 15%, var(--arch-layer-bg));
+    border-color: color-mix(in srgb, var(--layer) 60%, var(--arch-layer-bg));
+  }
+  .architecture[data-has-active] :global(.tile[data-highlight='rohrpost']:not([data-active]):not([data-related-active])) {
+    background: color-mix(in srgb, var(--color-highlight-bg) 60%, var(--arch-layer-bg));
+    border-color: color-mix(in srgb, var(--color-highlight) 60%, var(--arch-layer-bg));
+  }
+  .architecture[data-has-active] :global(.tile:not([data-active]):not([data-related-active]) > *) {
     opacity: 0.6;
   }
   @media (prefers-reduced-motion: reduce) {
@@ -378,6 +394,14 @@ const querEbene = ebenen.find((e) => e.kategorie.id === QUER);
     margin: 0 0 var(--space-4);
     font-size: var(--text-xl);
     text-align: center;
+  }
+  /* Überschriften bleiben lesbar, wenn eine Linie dahinter verläuft. */
+  .layer__title,
+  .layer__subtitle {
+    position: relative;
+    z-index: 3;
+    text-shadow: 0 0 3px var(--arch-layer-bg), 0 0 3px var(--arch-layer-bg), 0 0 5px var(--arch-layer-bg),
+      0 0 5px var(--arch-layer-bg), 0 0 8px var(--arch-layer-bg);
   }
   .layer__title a {
     color: var(--layer);

@@ -81,6 +81,32 @@ test.describe('Startseite (Desktop)', () => {
   });
 });
 
+test.describe('Infofenster und Beziehungslinien', () => {
+  test('Aktionsleiste verdeckt das Infofenster nicht, Linien liegen unter den Kacheln', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.goto('/');
+    await page.getByRole('button', { name: /Mittelstand/ }).click();
+    await expect(page.locator('.selection-bar')).toBeVisible();
+    const kachel = page.locator('a.tile[data-slug="optimierung"]');
+    await kachel.evaluate((e) => {
+      const unten = document.querySelector('.selection-bar')!.getBoundingClientRect().top;
+      window.scrollBy({ top: e.getBoundingClientRect().bottom - unten + 60, behavior: 'instant' });
+    });
+    await kachel.hover();
+    const panel = page.locator('.arch-panel');
+    await expect(panel.getByRole('heading', { name: 'Optimierung' })).toBeVisible();
+    const p = (await panel.boundingBox())!;
+    const bar = (await page.locator('.selection-bar').boundingBox())!;
+    expect(p.y + p.height <= bar.y || p.y >= bar.y + bar.height).toBe(true);
+
+    const z = (sel: string) => page.locator(sel).first().evaluate((e) => Number(getComputedStyle(e).zIndex));
+    expect(await z('a.tile')).toBeGreaterThan(await z('.arch-relations'));
+    expect(await z('.arch-panel')).toBeGreaterThan(await z('.selection-bar'));
+    // Keine Transparenz an der Kachel selbst, sonst scheinen die Linien durch.
+    await expect(page.locator('a.tile[data-slug="simulation"]')).toHaveCSS('opacity', '1');
+  });
+});
+
 test.describe('Startseite ohne JavaScript', () => {
   test.use({ javaScriptEnabled: false });
 

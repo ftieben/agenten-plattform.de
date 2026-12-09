@@ -326,13 +326,18 @@ test.describe('Mobil', () => {
     expect(await panel(page).evaluate((el) => !!el.closest('.layer__tiles'))).toBe(false);
   });
 
-  test('Desktop: Panel steht unter der Zeichnung', async ({ page }) => {
+  test('Desktop: Panel steht als Seitenleiste am rechten Rand, die Zeichnung verschiebt sich nicht', async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 900 });
     await page.goto('/');
+    const tileTop = async () => (await tile(page).boundingBox())!.y + (await page.evaluate(() => scrollY));
+    const before = await tileTop();
     await tile(page).click();
     await expect(panel(page)).toBeVisible();
-    const arch = (await page.locator('[data-architecture]').boundingBox())!;
+    await panel(page).evaluate((el) => Promise.all(el.getAnimations().map((x) => x.finished)));
     const p = (await panel(page).boundingBox())!;
-    expect(p.y).toBeGreaterThanOrEqual(arch.y + arch.height);
+    expect(p.y).toBe(0);
+    expect(Math.abs(p.x + p.width - (await page.evaluate(() => document.documentElement.clientWidth)))).toBeLessThan(1);
+    // Die Kachel darf im Hover um wenige Pixel angehoben sein.
+    expect(Math.abs((await tileTop()) - before)).toBeLessThan(5);
   });
 });

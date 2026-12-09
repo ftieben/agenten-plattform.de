@@ -19,7 +19,7 @@
   <p class="selection-bar__hint" id="sel-empty-hint" data-sel-hint>
     Wählen Sie mindestens ein Produkt, um die Zeichnung zu exportieren oder einen Prompt zu erzeugen.
   </p>
-  <p class="visually-hidden" role="status" aria-live="polite" data-sel-message></p>
+  <p class="selection-bar__message" role="status" aria-live="polite" data-sel-message></p>
 </div>
 <style is:global>
   .export-dialog {
@@ -64,10 +64,18 @@
     padding: var(--space-4);
     border: 1px solid var(--color-border);
     border-radius: var(--radius);
-    background: var(--color-surface);
+    background: var(--color-surface-raised);
+    box-shadow: var(--shadow-lg);
+  }
+  .selection-bar__message {
+    margin: var(--space-2) 0 0;
+    font-size: var(--text-sm);
+  }
+  .selection-bar__message:empty {
+    margin: 0;
   }
   .selection-bar[hidden] {
-    display: none;
+    display: none !important;
   }
   .selection-bar__count {
     margin: 0 0 var(--space-3);
@@ -89,6 +97,29 @@
     margin: var(--space-3) 0 0;
     font-size: var(--text-sm, 0.875rem);
     color: var(--color-text-muted);
+  }
+  /* Sobald etwas gewählt ist, bleiben die Aktionen im Blick. */
+  @media (min-width: 64rem) {
+    .selection-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-2) var(--space-6);
+      padding: var(--space-3) var(--space-4);
+    }
+    .selection-bar:has([data-sel-export]:not(:disabled)) {
+      position: sticky;
+      bottom: var(--space-4);
+      z-index: 10;
+    }
+    :global(body:has(#product-panel:not([hidden]))) .selection-bar {
+      margin-right: max(0px, 25rem + var(--space-4) - max(var(--space-4), (100vw - var(--content-width)) / 2));
+    }
+    .selection-bar .selection-bar__count,
+    .selection-bar .selection-bar__hint,
+    .selection-bar .selection-bar__message {
+      margin: 0;
+    }
   }
   .selection-bar__hint[hidden] {
     display: none;

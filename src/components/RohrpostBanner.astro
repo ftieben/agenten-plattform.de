@@ -27,17 +27,18 @@ const steps = [
           Rohrpost ist ein Langzeitgedächtnis für KI-Assistenten und Agenten, das auf eigener Infrastruktur
           laufen kann.
         </p>
-        <ol class="rohrpost__steps">
-          {
-            steps.map((s) => (
-              <li>
-                <strong>{s.name}:</strong> {s.text}
-              </li>
-            ))
-          }
-        </ol>
       </div>
     </div>
+    <ol class="rohrpost__steps">
+      {
+        steps.map((s) => (
+          <li>
+            <strong>{s.name}</strong>
+            <span>{s.text}</span>
+          </li>
+        ))
+      }
+    </ol>
 
     <p class="rohrpost__actions">
       <a class="button" href="https://rohrpost.io/" target="_blank" rel="noopener noreferrer">
@@ -51,23 +52,17 @@ const steps = [
 
 <style>
   .rohrpost {
-    background: var(--color-highlight-bg);
-    border-block: 2px solid var(--color-highlight);
-    padding-block: var(--space-12);
+    --tube: color-mix(in srgb, var(--color-highlight) 35%, var(--color-surface));
+    background: var(--color-surface);
+    padding-block: var(--space-16);
   }
   .rohrpost__badge {
-    display: inline-block;
     margin: 0 0 var(--space-2);
-    padding: var(--space-1) var(--space-3);
-    border: 2px solid var(--color-highlight);
-    border-radius: var(--radius-sm);
     color: var(--color-highlight);
     font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
   }
   .rohrpost h2 {
-    color: var(--color-highlight);
+    margin-bottom: var(--space-8);
   }
   .rohrpost__grid {
     display: grid;
@@ -81,15 +76,87 @@ const steps = [
   .rohrpost h3 {
     color: var(--color-text);
   }
+  /* Das Rohr: Die Kapsel fährt beim Scrollen durch die vier Stationen. */
   .rohrpost__steps {
-    padding-left: var(--space-6);
+    position: relative;
+    display: grid;
+    gap: var(--space-6);
+    margin: var(--space-8) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .rohrpost__steps li {
+    position: relative;
+    padding-left: var(--space-8);
+  }
+  .rohrpost__steps strong {
+    display: block;
+    font-size: var(--text-lg);
+  }
+  .rohrpost__steps span {
+    color: var(--color-text-muted);
+  }
+  .rohrpost__steps::before {
+    content: '';
+    position: absolute;
+    inset: 0.5rem auto 0.5rem 0;
+    width: 0.75rem;
+    border: 2px solid var(--tube);
+    border-radius: 999px;
+  }
+  @media (min-width: 48rem) {
+    .rohrpost__steps {
+      grid-template-columns: repeat(4, 1fr);
+      padding-top: 3.25rem;
+    }
+    .rohrpost__steps li {
+      padding: 0;
+    }
+    .rohrpost__steps li::before {
+      content: '';
+      position: absolute;
+      top: -2rem;
+      left: 0.6rem;
+      width: 2px;
+      height: 1.6rem;
+      background: var(--tube);
+    }
+    .rohrpost__steps::before {
+      inset: 0 0 auto;
+      width: auto;
+      height: 1.5rem;
+    }
+    .rohrpost__steps::after {
+      content: '';
+      position: absolute;
+      top: 0.375rem;
+      left: 0.4rem;
+      width: 3rem;
+      height: 0.75rem;
+      border-radius: 999px;
+      background: var(--color-highlight);
+    }
+    @supports (animation-timeline: view()) {
+      @media (prefers-reduced-motion: no-preference) {
+        .rohrpost__steps::after {
+          animation: kapsel linear both;
+          animation-timeline: view();
+          animation-range: entry 100% exit 0%;
+        }
+      }
+    }
+  }
+  @keyframes kapsel {
+    to {
+      left: calc(100% - 3.4rem);
+    }
   }
   .rohrpost__actions {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: var(--space-4) var(--space-6);
-    margin: var(--space-6) 0 0;
+    margin: var(--space-12) 0 0;
   }
   .rohrpost .button {
     background: var(--color-highlight);

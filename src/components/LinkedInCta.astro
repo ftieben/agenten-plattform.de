@@ -12,10 +12,7 @@ import { site } from '../config/site';
 </section>
 <style>
   .cta {
-    background: var(--color-surface);
-    border-top: 4px solid var(--color-accent, var(--color-link));
-    border-bottom: 1px solid var(--color-border);
-    padding-block: var(--space-12);
+    padding-block: var(--space-8);
   }
   .cta__inner {
     display: flex;
@@ -23,9 +20,27 @@ import { site } from '../config/site';
     align-items: center;
     justify-content: space-between;
     gap: var(--space-6);
+    padding: var(--space-8);
+    border-radius: 1.75rem;
+    background: linear-gradient(135deg, #1e3a8a, #5b21b6);
+    color: #ffffff;
   }
   .cta__text {
     margin: 0;
-    font-size: var(--text-xl);
+    font-size: var(--text-2xl);
+  }
+  .cta .button,
+  .cta .button:hover {
+    background: #ffffff;
+    border-color: #ffffff;
+    color: #1e3a8a;
+  }
+  .cta .button:hover {
+    background: #e0e7ff;
+    border-color: #e0e7ff;
+  }
+  .cta .button:focus-visible {
+    outline-color: #ffffff;
+    box-shadow: none;
   }
 </style>

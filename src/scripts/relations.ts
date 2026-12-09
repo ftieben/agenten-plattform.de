@@ -27,13 +27,19 @@ export function initRelations(root: HTMLElement): void {
     svg.setAttribute('viewBox', `0 0 ${base.width} ${base.height}`);
     const center = (t: HTMLElement) => {
       const r = t.getBoundingClientRect();
-      return { x: r.left - base.left + r.width / 2, y: r.top - base.top + r.height / 2 };
+      return { x: r.left - base.left + r.width / 2, y: r.top - base.top + r.height / 2, w: r.width / 2, h: r.height / 2 };
     };
-    const a = center(active);
+    const from = center(active);
     for (const slug of (active.dataset.related ?? '').split(/\s+/).filter(Boolean)) {
       const target = bySlug.get(slug);
       if (!target || target === active) continue;
-      const b = center(target);
+      const to = center(target);
+      // An den Kachelrändern andocken, damit die Linien keine Beschriftung durchkreuzen.
+      const side = Math.abs(to.y - from.y) < from.h + to.h;
+      const dx = Math.sign(to.x - from.x);
+      const dy = Math.sign(to.y - from.y);
+      const a = side ? { x: from.x + dx * from.w, y: from.y } : { x: from.x, y: from.y + dy * from.h };
+      const b = side ? { x: to.x - dx * to.w, y: to.y } : { x: to.x, y: to.y - dy * to.h };
       const path = document.createElementNS(NS, 'path');
       const bend = (b.y - a.y) / 4;
       path.setAttribute('d', `M${a.x} ${a.y} C${a.x} ${a.y + bend} ${b.x} ${b.y - bend} ${b.x} ${b.y}`);

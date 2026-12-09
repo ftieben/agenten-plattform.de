@@ -27,12 +27,25 @@ export function initArchitecture(root: HTMLElement): void {
   };
 
   const clear = () => {
+    panel.style.left = panel.style.top = '';
     root.removeAttribute('data-has-active');
     for (const t of tiles) {
       t.removeAttribute('data-active');
       t.removeAttribute('data-related-active');
     }
     showHint();
+  };
+
+  // Tooltip unter (bei Platzmangel über) der Kachel. Auf Mobil ist das Panel statisch, left/top wirken dann nicht.
+  const place = (tile: HTMLElement) => {
+    const r = root.getBoundingClientRect();
+    const t = tile.getBoundingClientRect();
+    const gap = 10;
+    const x = t.left - r.left + (t.width - panel.offsetWidth) / 2;
+    const below = t.bottom + gap + panel.offsetHeight <= window.innerHeight;
+    const y = below ? t.bottom + gap : t.top - gap - panel.offsetHeight;
+    panel.style.left = `${Math.max(0, Math.min(x, r.width - panel.offsetWidth))}px`;
+    panel.style.top = `${y - r.top}px`;
   };
 
   const activate = (tile: HTMLAnchorElement) => {
@@ -79,6 +92,7 @@ export function initArchitecture(root: HTMLElement): void {
     a.className = 'arch-panel__link';
     a.textContent = `Zur Seite „${titleOf(tile)}“`;
     panel.appendChild(a);
+    place(tile);
   };
 
   const restoreFocused = () => {

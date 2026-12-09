@@ -143,8 +143,17 @@ export function initPanel(root: HTMLElement): PanelHandle | null {
       heading.id = `${PANEL_ID}-heading`;
       panel.setAttribute('aria-labelledby', heading.id);
     }
+    const closeBtn = document.createElement('button');
+    closeBtn.type = 'button';
+    closeBtn.className = 'product-panel__close';
+    closeBtn.setAttribute('aria-label', 'Produktauswahl schließen');
+    closeBtn.textContent = '✕';
+    closeBtn.addEventListener('click', () => close());
+    if (heading) heading.after(closeBtn);
+    else panel.prepend(closeBtn);
     syncCheckboxes();
     panel.hidden = false;
+    panel.scrollTop = 0;
     placePanel(tile);
     activeTile = tile;
     for (const t of tiles) t.setAttribute('aria-expanded', String(t === tile));

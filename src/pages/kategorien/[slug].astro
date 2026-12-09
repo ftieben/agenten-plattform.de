@@ -19,6 +19,7 @@ const komponenten = (await getCollection('komponenten'))
   description={entry.data.kurz}
   markdownPath={`/kategorien/${entry.id}.md`}
   jsonLd="article"
+  kategorie={entry.id}
   breadcrumbs={[{ label: 'Start', href: '/' }, { label: entry.data.title }]}
 >
   <h1>{entry.data.title}</h1>

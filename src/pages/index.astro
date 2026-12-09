@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Architecture from '../components/Architecture.astro';
+import HeroStack from '../components/HeroStack.astro';
 import SelectionBar from '../components/SelectionBar.astro';
 import ProductPanel from '../components/ProductPanel.astro';
 import PromptDialog from '../components/PromptDialog.astro';
@@ -31,8 +32,9 @@ const nutzen = [
   rawTitle
 >
   <section class="hero" aria-labelledby="hero-title">
-    <div class="container">
-      <h1 id="hero-title">Die Agenten-Plattform, die Ihnen gehört</h1>
+    <div class="container hero__grid">
+      <div>
+      <h1 id="hero-title">Die <span class="nowrap">Agenten-Plattform,</span> die Ihnen gehört</h1>
       <p class="hero__lead">
         Eine Referenzarchitektur für KI-Agenten, bei der Sie entscheiden, wo Ihre Daten liegen, welche
         Modelle Sie nutzen und wie Sie den Anbieter wechseln können.
@@ -44,12 +46,18 @@ const nutzen = [
           <span class="visually-hidden">(externe Seite, öffnet in neuem Tab)</span>
         </a>
       </p>
+      </div>
+      <HeroStack />
     </div>
   </section>
 
   <section id="architektur" class="section" aria-labelledby="architektur-title">
     <div class="container">
       <h2 id="architektur-title">Die Architektur im Überblick</h2>
+      <p class="section__lead">
+        Wählen Sie je Baustein die Produkte, die zu Ihnen passen. Aus der Auswahl entstehen Ihre eigene
+        Architekturzeichnung und ein Prompt, mit dem ein LLM die Infrastruktur aufbaut.
+      </p>
       <Architecture />
       <SelectionBar />
       <ProductPanel />
@@ -76,8 +84,8 @@ const nutzen = [
     </div>
   </section>
 
-  <section class="section section--alt" aria-labelledby="souveraenitaet-title">
-    <div class="container">
+  <section class="section section--alt" aria-labelledby="souveraenitaet-title" data-kategorie="souveraenitaet">
+    <div class="container sov">
       <h2 id="souveraenitaet-title">Souveränität als Querschnittsthema</h2>
       <p>
         Datenresidenz, Open-Weights-Modelle, Betrieb auf eigener Hardware oder in der EU-Cloud und
@@ -109,10 +117,53 @@ const nutzen = [
 </BaseLayout>
 <style>
   .hero {
-    padding-block: var(--space-16);
+    padding-block: var(--space-12) var(--space-8);
+    background:
+      linear-gradient(transparent 60%, var(--color-bg)),
+      radial-gradient(60rem 36rem at 80% 20%, color-mix(in srgb, #7c3aed 18%, transparent), transparent 70%),
+      radial-gradient(48rem 32rem at 55% 80%, color-mix(in srgb, #2563eb 14%, transparent), transparent 70%);
+  }
+  .hero__grid {
+    display: grid;
+    gap: var(--space-8);
+    align-items: center;
+  }
+  .hero__grid > * {
+    min-width: 0;
+  }
+  @media (min-width: 64rem) {
+    .hero__grid {
+      grid-template-columns: 1.15fr 1fr;
+    }
+  }
+  .hero h1 {
+    margin-bottom: var(--space-6);
+    font-size: var(--text-hero);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.035em;
+  }
+  @media (min-width: 40rem) {
+    .nowrap {
+      white-space: nowrap;
+    }
+  }
+  .section__lead {
+    max-width: var(--prose-width);
+    margin-bottom: var(--space-8);
+    font-size: var(--text-lg);
+    color: var(--color-text-muted);
+  }
+  .sov {
+    padding-left: var(--space-6);
+    border-left: 4px solid var(--layer);
+  }
+  .sov p {
+    max-width: var(--prose-width);
   }
   .hero__lead {
-    max-width: var(--prose-width);
+    max-width: 34rem;
+    margin-bottom: var(--space-6);
     font-size: var(--text-lg);
     color: var(--color-text-muted);
   }
@@ -122,7 +173,7 @@ const nutzen = [
     gap: var(--space-4);
   }
   .section {
-    padding-block: var(--space-12);
+    padding-block: var(--space-16);
   }
   .section--alt {
     background: var(--color-surface);
@@ -145,14 +196,47 @@ const nutzen = [
     background: var(--color-surface-raised);
     box-shadow: var(--shadow);
   }
+  /* Je Nutzen die Farbe der Ebene, die ihn liefert */
+  .card {
+    --layer: var(--layer-govern);
+    border-top: 4px solid var(--layer);
+  }
+  .card:nth-child(2) {
+    --layer: var(--layer-optimize);
+  }
+  .card:nth-child(3) {
+    --layer: var(--layer-souveraenitaet);
+  }
+  .card p {
+    margin: 0;
+    color: var(--color-text-muted);
+  }
   .card h3 {
     margin-top: 0;
   }
   .portfolio {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--space-4) var(--space-8);
+    gap: var(--space-3);
+    margin: 0;
     padding: 0;
     list-style: none;
+  }
+  .portfolio a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4em;
+    min-height: 2.75rem;
+    padding: 0 var(--space-4);
+    border: 1px solid var(--color-border-strong);
+    border-radius: 999px;
+    color: var(--color-text);
+    font-weight: 600;
+    text-decoration: none;
+    transition: border-color var(--transition), background-color var(--transition);
+  }
+  .portfolio a:hover {
+    border-color: var(--color-accent);
+    background: var(--color-surface);
   }
 </style>

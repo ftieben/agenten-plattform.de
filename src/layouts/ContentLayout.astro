@@ -13,13 +13,15 @@ export interface Props {
   markdownPath?: string;
   jsonLd?: JsonLdKind;
   breadcrumbs?: Crumb[];
+  /** Kategorie-ID: färbt die Seite in der Ebenenfarbe ein. */
+  kategorie?: string;
 }
 
-const { breadcrumbs = [], ...seo } = Astro.props;
+const { breadcrumbs = [], kategorie, ...seo } = Astro.props;
 ---
 
 <BaseLayout {...seo}>
-  <div class="container content">
+  <div class="container content" data-kategorie={kategorie}>
     {
       breadcrumbs.length > 0 && (
         <nav class="breadcrumb" aria-label="Brotkrumen">
@@ -46,6 +48,54 @@ const { breadcrumbs = [], ...seo } = Astro.props;
 <style is:global>
   .content {
     padding-block: var(--space-8) var(--space-16);
+  }
+  .content .prose > h1 {
+    font-size: clamp(2.2rem, 1.5rem + 2.6vw, 3.25rem);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+  }
+  .content[data-kategorie] .prose > h1 {
+    padding-left: var(--space-4);
+    border-left: 6px solid var(--layer);
+  }
+  .content .prose h2 {
+    margin-top: var(--space-8);
+    font-size: var(--text-xl);
+  }
+  .content .prose ::marker {
+    color: var(--layer, var(--color-accent));
+  }
+  /* Komponentenseiten: Steckbrief als mitlaufende Randspalte */
+  @media (min-width: 64rem) {
+    .content[data-kategorie] .prose:has(> .meta-list) {
+      display: grid;
+      grid-template-columns: minmax(0, var(--prose-width)) minmax(16rem, 1fr);
+      column-gap: var(--space-16);
+      max-width: none;
+    }
+    .content[data-kategorie] .prose > * {
+      grid-column: 1;
+      min-width: 0;
+    }
+    .content[data-kategorie] .prose > .meta-list {
+      grid-column: 2;
+      grid-row: 1 / span 40;
+      position: sticky;
+      top: 5rem;
+      align-self: start;
+      grid-template-columns: 1fr;
+      gap: 0;
+      border-top: 4px solid var(--layer);
+    }
+    .content[data-kategorie] .meta-list dd + dt {
+      margin-top: var(--space-4);
+    }
+    .content[data-kategorie] .meta-list dt {
+      font-size: var(--text-sm);
+      font-weight: 400;
+      color: var(--color-text-muted);
+    }
   }
   .breadcrumb ol {
     list-style: none;
@@ -88,6 +138,23 @@ const { breadcrumbs = [], ...seo } = Astro.props;
     background: var(--color-surface);
     border: 1px solid var(--color-border);
     border-radius: var(--radius);
+  }
+  .card-list li {
+    position: relative;
+    transition: border-color var(--transition), transform var(--transition);
+  }
+  .card-list li:hover {
+    border-color: var(--layer, var(--color-accent));
+    transform: translateY(-2px);
+  }
+  /* Ganze Karte klickbar */
+  .card-list li > a:first-child {
+    font-weight: 600;
+  }
+  .card-list li:has(> p) > a:first-child::after {
+    content: '';
+    position: absolute;
+    inset: 0;
   }
   .card-list p {
     margin: 0;

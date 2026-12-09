@@ -22,6 +22,7 @@ const { standards, souveraenitaet, extern, highlight } = entry.data;
   description={entry.data.kurz}
   markdownPath={`/komponenten/${entry.id}.md`}
   jsonLd="article"
+  kategorie={kategorie!.id}
   breadcrumbs={[
     { label: 'Start', href: '/' },
     { label: kategorie!.data.title, href: `/kategorien/${kategorie!.id}` },

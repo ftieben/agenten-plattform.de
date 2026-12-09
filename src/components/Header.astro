@@ -5,16 +5,24 @@ import { site, socialLinks } from '../config/site';
 const pages = (await getCollection('seiten', ({ data }) => data.nav === true)).sort(
   (a, b) => a.data.order - b.data.order,
 );
+// Kurze Menübeschriftungen, damit die Navigation einzeilig bleibt.
+const KURZ: Record<string, string> = {
+  warum: 'Wozu?',
+  souveraenitaet: 'Souveränität',
+  rohrpost: 'Rohrpost',
+};
 const items = [
-  { href: '/', label: 'Startseite' },
-  ...pages.map((p) => ({ href: `/${p.id}/`, label: p.data.title })),
+  { href: '/', label: 'Start' },
+  ...pages.map((p) => ({ href: `/${p.id}/`, label: KURZ[p.id] ?? p.data.title })),
 ];
 const normalize = (p: string) => (p.endsWith('/') ? p : `${p}/`);
 const current = normalize(Astro.url.pathname);
 ---
 <header class="site-header">
   <div class="container site-header__inner">
-    <a class="site-header__brand" href="/" aria-label={`${site.name}, zur Startseite`}>{site.name}</a>
+    <a class="site-header__brand" href="/" aria-label={`${site.name}, zur Startseite`}>
+      <img src="/favicon.svg" width="28" height="28" alt="" />{site.name}
+    </a>
     <nav class="site-header__nav" aria-label="Hauptnavigation">
       <ul>
         {items.map((i) => (
@@ -39,17 +47,29 @@ const current = normalize(Astro.url.pathname);
 <style>
   .site-header {
     border-bottom: 1px solid var(--color-border);
-    background: var(--color-bg);
+    background: color-mix(in srgb, var(--color-bg) 88%, transparent);
+    backdrop-filter: blur(12px);
+  }
+  @media (min-width: 64rem) {
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
   }
   .site-header__inner {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: var(--space-2) var(--space-6);
-    padding-block: var(--space-3);
+    padding-block: var(--space-2);
   }
   .site-header__brand {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
     font-weight: 700;
+    letter-spacing: -0.01em;
     color: var(--color-text);
     text-decoration: none;
     margin-right: auto;
@@ -79,8 +99,7 @@ const current = normalize(Astro.url.pathname);
   }
   a[aria-current='page'] {
     font-weight: 700;
-    text-decoration: underline;
-    text-underline-offset: 0.3em;
+    box-shadow: inset 0 -3px 0 var(--color-accent);
   }
   .ext {
     margin-left: 0.2em;
@@ -88,6 +107,10 @@ const current = normalize(Astro.url.pathname);
   @media (max-width: 40rem) {
     .site-header__brand {
       flex-basis: 100%;
+    }
+    .site-header__nav ul {
+      column-gap: 0.7rem;
+      font-size: var(--text-sm);
     }
     .site-header__social {
       display: none; /* Social-Links stehen im Footer */

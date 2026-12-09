@@ -113,11 +113,60 @@ const promptCatalogJson = JSON.stringify(promptCatalog).replace(/</g, '\\u003c')
   }
 </div>
 <style is:global>
-  .product-panel__fieldset {
-    margin: 0;
+  .config-panel {
+    position: relative;
+  }
+  .product-panel__title {
+    margin-right: 3.5rem;
+  }
+  .product-panel__close {
+    position: absolute;
+    top: var(--space-4);
+    right: var(--space-4);
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 1px solid var(--color-border-strong);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--color-text);
+    font: inherit;
+    cursor: pointer;
+  }
+  .product-panel__close:hover {
+    background: var(--color-surface);
+  }
+  .product-panel__fieldset legend {
+    padding: 0;
+    margin-bottom: var(--space-3);
+    font-weight: 600;
+  }
+  .product-panel__item {
     padding: var(--space-3);
     border: 1px solid var(--color-border);
     border-radius: var(--radius);
+    transition: border-color var(--transition), background-color var(--transition);
+  }
+  .product-panel__item:hover {
+    border-color: var(--color-border-strong);
+  }
+  .product-panel__item:has(:checked) {
+    border-color: var(--color-accent);
+    background: color-mix(in srgb, var(--color-accent) 10%, transparent);
+  }
+  .product-panel__item input {
+    width: 1.15rem;
+    height: 1.15rem;
+    margin-top: 0.2rem;
+    accent-color: var(--color-accent);
+  }
+  .product-panel__item label {
+    cursor: pointer;
+  }
+  .product-panel__fieldset {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    min-width: 0;
   }
   .product-panel__items {
     list-style: none;
@@ -125,7 +174,7 @@ const promptCatalogJson = JSON.stringify(promptCatalog).replace(/</g, '\\u003c')
     margin: 0;
     display: grid;
     gap: var(--space-2);
-    grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
   }
   .product-panel__item {
     display: grid;

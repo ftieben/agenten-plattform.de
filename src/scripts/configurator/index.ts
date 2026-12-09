@@ -38,7 +38,8 @@ if (root) {
   const observer =
     'IntersectionObserver' in window
       ? new IntersectionObserver((entries) => entries.some((e) => e.isIntersecting) && start(), {
-          rootMargin: '200px',
+          // Großzügig, damit Auswahl und Leiste bereitstehen, bevor die Zeichnung unter dem Hero sichtbar wird.
+          rootMargin: '1000px',
         })
       : undefined;
 

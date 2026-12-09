@@ -1,0 +1,134 @@
+---
+/**
+ * Isometrischer Schichtenstapel im Hero. Eine Platte je Kategorie, ein Feld je Komponente (aus dem Content).
+ * Dekorativ: Dieselben Links stehen als Ebenenüberschriften in der Zeichnung, daher aria-hidden und tabindex -1.
+ */
+import { getCollection } from 'astro:content';
+
+const komponenten = await getCollection('komponenten');
+const kategorien = (await getCollection('kategorien')).sort((a, b) => a.data.order - b.data.order);
+// Souveränität trägt als Fundament alle anderen Ebenen, also von unten nach oben gezeichnet.
+const basis = kategorien.filter((k) => k.id === 'souveraenitaet');
+const rest = kategorien.filter((k) => k.id !== 'souveraenitaet').reverse();
+const reihe = [...basis, ...rest];
+
+const W = 220;
+const D = 150;
+const H = 14;
+const GAP = 84;
+const COLS = 4;
+const cx = 152;
+const cy = 24 + (reihe.length - 1) * GAP;
+const p = (x: number, y: number, z: number) =>
+  `${(cx + (x - y) * 0.866).toFixed(1)},${(cy + (x + y) * 0.5 - z).toFixed(1)}`;
+const poly = (...pts: [number, number, number][]) => pts.map((q) => p(...q)).join(' ');
+
+const platten = reihe.map((k, i) => {
+  const z = i * GAP;
+  const n = komponenten.filter((c) => c.data.kategorie.id === k.id).length;
+  const rows = Math.max(2, Math.ceil(n / COLS));
+  const cw = W / COLS;
+  const ch = D / rows;
+  const m = 6;
+  // Felder von vorne füllen, damit sie unter der nächsten Platte sichtbar bleiben.
+  const felder = Array.from({ length: n }, (_, j) => {
+    const x = (j % COLS) * cw;
+    const y = (rows - 1 - Math.floor(j / COLS)) * ch;
+    return poly([x + m, y + m, z], [x + cw - m, y + m, z], [x + cw - m, y + ch - m, z], [x + m, y + ch - m, z]);
+  });
+  return {
+    id: k.id,
+    title: k.data.title,
+    n,
+    i,
+    top: poly([0, 0, z], [W, 0, z], [W, D, z], [0, D, z]),
+    left: poly([0, D, z], [W, D, z], [W, D, z - H], [0, D, z - H]),
+    right: poly([W, 0, z], [W, D, z], [W, D, z - H], [W, 0, z - H]),
+    felder,
+    lx: cx + W * 0.866,
+    ly: cy + W * 0.5 - z,
+  };
+});
+const height = cy + (W + D) / 2 + H + 12;
+---
+<svg class="stack" viewBox={`0 0 540 ${height}`} aria-hidden="true" focusable="false">
+  {
+    platten.map((s) => (
+      <a href={`/kategorien/${s.id}`} tabindex="-1" class="stack__slab" data-kategorie={s.id}>
+        <g class="stack__in" style={`--i:${s.i}`}>
+          <polygon class="stack__left" points={s.left} />
+          <polygon class="stack__right" points={s.right} />
+          <polygon class="stack__top" points={s.top} />
+          {s.felder.map((f) => (
+            <polygon class="stack__cell" points={f} />
+          ))}
+          <line class="stack__lead" x1={s.lx + 6} x2={s.lx + 34} y1={s.ly} y2={s.ly} />
+          <text class="stack__label" x={s.lx + 44} y={s.ly + 1}>{s.title}</text>
+          <text class="stack__sub" x={s.lx + 44} y={s.ly + 22}>{s.n} Bausteine</text>
+        </g>
+      </a>
+    ))
+  }
+</svg>
+<style>
+  .stack {
+    display: block;
+    width: 100%;
+    max-width: 34rem;
+    margin-inline: auto;
+    overflow: visible;
+  }
+  .stack__slab {
+    text-decoration: none;
+    transition: transform 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .stack__slab:hover {
+    transform: translateY(-8px);
+  }
+  .stack polygon {
+    stroke-linejoin: round;
+    transition: fill var(--transition);
+  }
+  .stack__top {
+    fill: color-mix(in srgb, var(--layer) 14%, var(--color-bg));
+    stroke: var(--layer);
+    stroke-width: 1.5;
+  }
+  .stack__left {
+    fill: color-mix(in srgb, var(--layer) 55%, var(--color-bg));
+  }
+  .stack__right {
+    fill: color-mix(in srgb, var(--layer) 35%, var(--color-bg));
+  }
+  .stack__cell {
+    fill: color-mix(in srgb, var(--layer) 48%, var(--color-bg));
+  }
+  .stack__slab:hover .stack__cell {
+    fill: var(--layer);
+  }
+  .stack__lead {
+    stroke: var(--layer);
+    stroke-width: 1.5;
+  }
+  .stack__label {
+    fill: var(--color-text);
+    font-size: 22px;
+    font-weight: 700;
+  }
+  .stack__sub {
+    fill: var(--color-text-muted);
+    font-size: 16px;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .stack__in {
+      animation: slab-in 600ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+      animation-delay: calc(var(--i) * 110ms);
+    }
+  }
+  @keyframes slab-in {
+    from {
+      opacity: 0;
+      transform: translateY(-48px);
+    }
+  }
+</style>

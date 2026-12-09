@@ -37,8 +37,9 @@ const querEbene = ebenen.find((e) => e.kategorie.id === QUER);
       <h3 id={`ebene-${kategorie.id}`} class="layer__title">
         <a href={`/kategorien/${kategorie.id}`}>{kategorie.data.title}</a>
       </h3>
+      <div class="layer__groups">
       {gruppen.map((g) => (
-        <div class="layer__group">
+        <div class="layer__group" style={`--n:${g.items.length}`}>
           {g.name && <h4 class="layer__subtitle">{g.name}</h4>}
           <div class="layer__tiles">
             {g.items.map((c) => (
@@ -55,6 +56,7 @@ const querEbene = ebenen.find((e) => e.kategorie.id === QUER);
           </div>
         </div>
       ))}
+      </div>
     </section>
   ))}
   </div>
@@ -119,6 +121,26 @@ const querEbene = ebenen.find((e) => e.kategorie.id === QUER);
     margin-top: 0;
     min-width: 0;
   }
+  /* Desktop: Seitenleiste, damit die Zeichnung beim Auswählen sichtbar bleibt. */
+  @media (min-width: 64rem) {
+    .config-panel:not([hidden]) {
+      position: fixed;
+      inset: 0 0 0 auto;
+      z-index: 30;
+      width: 25rem;
+      margin: 0;
+      padding: var(--space-6);
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      border-width: 0 0 0 1px;
+      border-radius: 0;
+      box-shadow: var(--shadow-lg);
+      animation: drawer-in 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+  }
+  @keyframes drawer-in {
+    from { transform: translateX(3rem); opacity: 0; }
+  }
   .config-panel:focus-within {
     border-color: var(--color-accent);
   }
@@ -142,7 +164,8 @@ const querEbene = ebenen.find((e) => e.kategorie.id === QUER);
   .architecture :global(.tile[data-selected]) {
     border-color: var(--color-accent);
     border-width: 2px;
-    background: color-mix(in srgb, var(--color-accent) 12%, var(--arch-tile-bg));
+    border-color: var(--layer);
+    background: color-mix(in srgb, var(--layer) 24%, var(--arch-layer-bg));
   }
   .architecture :global(.tile[data-selected]:not([data-highlight='rohrpost'])) {
     flex-direction: column;
@@ -190,6 +213,29 @@ const querEbene = ebenen.find((e) => e.kategorie.id === QUER);
     border: 1px solid var(--color-border-strong);
     border-radius: var(--radius);
   }
+  /* Ab Tablet: Details als Tooltip an der Kachel (Position aus architecture.ts), ohne Layoutsprung. */
+  @media (min-width: 48rem) {
+    .architecture :global(.arch-panel) {
+      position: absolute;
+      z-index: 4;
+      width: 20rem;
+      border-color: var(--color-border);
+      box-shadow: var(--shadow-lg);
+      pointer-events: none;
+    }
+    .architecture :global(.arch-panel__link) {
+      display: none;
+    }
+    .architecture :global(.arch-panel > :last-child),
+    .architecture :global(.arch-panel > :has(+ .arch-panel__link)) {
+      margin-bottom: 0;
+    }
+    .architecture:not([data-has-active]) :global(.arch-panel),
+    .architecture:has(:global(.tile[aria-expanded='true'][data-active])) :global(.arch-panel) {
+      opacity: 0;
+      inset: 0 auto auto 0;
+    }
+  }
   .architecture :global(.arch-panel > *) {
     margin: 0 0 var(--space-2);
   }
@@ -209,7 +255,7 @@ const querEbene = ebenen.find((e) => e.kategorie.id === QUER);
   .architecture :global(.tile[data-related-active]) {
     border-color: var(--color-accent);
     border-style: dashed;
-    background: var(--color-highlight-bg);
+    background: color-mix(in srgb, var(--layer) 28%, var(--arch-layer-bg));
   }
   .architecture[data-has-active] :global(.tile:not([data-active]):not([data-related-active])) {
     opacity: 0.6;
@@ -271,16 +317,16 @@ const querEbene = ebenen.find((e) => e.kategorie.id === QUER);
     --arch-subtitle: #4f46e5;
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: var(--space-3);
-    padding: var(--space-3);
-    border-radius: 2rem;
+    gap: var(--space-2);
+    padding: var(--space-2);
+    border-radius: 1.75rem;
     background: linear-gradient(135deg, var(--arch-blue), var(--arch-violet));
   }
   @media (prefers-color-scheme: dark) {
     .architecture {
       --arch-blue: #1e3a8a;
       --arch-violet: #5b21b6;
-      --arch-layer-bg: #121923;
+      --arch-layer-bg: #0e1422;
       --arch-tile-bg: #1f2b3f;
       --arch-tile-border: #3a4d6e;
       --arch-subtitle: #a5b4fc;
@@ -296,7 +342,7 @@ const querEbene = ebenen.find((e) => e.kategorie.id === QUER);
   .architecture__layers {
     display: flex;
     flex-direction: column;
-    gap: var(--space-3);
+    gap: var(--space-2);
     min-width: 0;
   }
   @media (min-width: 64rem) {
@@ -305,30 +351,59 @@ const querEbene = ebenen.find((e) => e.kategorie.id === QUER);
       align-items: stretch;
     }
     .layer--quer {
+      display: flex;
+      flex-direction: column;
       padding-inline: var(--space-3);
     }
+    /* Querschnitt als durchgehender Pfeiler: Kacheln füllen die ganze Höhe. */
+    .layer--quer .layer__group {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
     .layer--quer .layer__tiles {
+      flex: 1;
+      grid-auto-rows: 1fr;
       grid-template-columns: minmax(0, 1fr);
     }
   }
   .layer {
     padding: var(--space-4) var(--space-6) var(--space-6);
-    background: var(--arch-layer-bg);
-    border-radius: 1.5rem;
+    --arch-tile-bg: color-mix(in srgb, var(--layer) 12%, var(--arch-layer-bg));
+    --arch-tile-border: color-mix(in srgb, var(--layer) 38%, var(--arch-layer-bg));
+    background: linear-gradient(color-mix(in srgb, var(--layer) 7%, var(--arch-layer-bg)), var(--arch-layer-bg) 60%);
+    border-radius: 1.3rem;
   }
   .layer__title {
     margin: 0 0 var(--space-4);
     font-size: var(--text-xl);
     text-align: center;
   }
-  .layer__group + .layer__group {
-    margin-top: var(--space-6);
+  .layer__title a {
+    color: var(--layer);
+    text-decoration: none;
+  }
+  .layer__title a:hover {
+    text-decoration: underline;
+  }
+  /* Untergruppen stehen nebeneinander, solange jede Kachel Platz hat. */
+  .layer__groups {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-6) var(--space-8);
+  }
+  .layer__group {
+    flex: var(--n, 1) 1 calc(var(--n, 1) * 9.25rem);
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
   }
   .layer__subtitle {
     margin: 0 0 var(--space-3);
-    font-size: var(--text-base);
+    font-size: var(--text-sm);
     font-weight: 600;
-    color: var(--arch-subtitle);
+    letter-spacing: 0;
+    color: var(--color-text-muted);
     text-align: center;
   }
   .architecture > * {
@@ -336,7 +411,8 @@ const querEbene = ebenen.find((e) => e.kategorie.id === QUER);
   }
   .layer__tiles {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.25rem), 1fr));
+    flex: 1;
     gap: var(--space-4) var(--space-3);
   }
   /* Schmaler Desktop: Seitenleiste und Innenabstände verkleinern, damit Kacheln nicht zu schmal werden. */
@@ -354,22 +430,16 @@ const querEbene = ebenen.find((e) => e.kategorie.id === QUER);
       padding-inline: var(--space-2);
     }
   }
-  /* Tablet: Querschnitt als Balken unter den Ebenen, 3 Spalten ab 48rem, sonst 2. */
-  @media (max-width: 63.99rem) {
-    .layer__tiles {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-  }
   @media (max-width: 47.99rem) {
     .architecture :global(.arch-relations) {
       display: none;
     }
-    .layer__tiles {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
   }
   /* Mobil: Ebenen gestapelt, Rahmen, Container und Kacheln bleiben erhalten. */
   @media (max-width: 39.99rem) {
+    .layer__group {
+      flex-basis: 100%;
+    }
     .layer__tiles {
       grid-template-columns: minmax(0, 1fr);
     }

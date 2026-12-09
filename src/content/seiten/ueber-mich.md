@@ -1,32 +1,29 @@
 ---
 title: "Über mich"
-description: "Kurzprofil des Autors von agenten-plattform.de mit Verweisen auf Artikel und Profile."
+description: "Kurzprofil des Autors von agenten-plattform.de"
 order: 40
 nav: true
 ---
 
-> **[PLATZHALTER: Dieser Text muss vor der Veröffentlichung durch eigene Angaben ersetzt werden.]**
-
 ## Kurzprofil
 
-**[PLATZHALTER: Vor- und Nachname]**, **[PLATZHALTER: Berufsbezeichnung, z. B. Softwarearchitekt und Berater]**.
+**Florian Tieben** begleitet verteilte Daten- und Agenten-Plattformen vom Konzept bis zur Entwicklung.
 
-[PLATZHALTER: Zwei bis drei Sätze zu Schwerpunkten, Erfahrung und Branchen.] Ich beschäftige mich mit dem Aufbau von Agenten-Plattformen für den deutschen Markt, mit Fokus auf Souveränität, Datenschutz und Betrieb auf eigener Infrastruktur.
+Ich baue sie für den deutschen Markt, mit Fokus auf Automation und Skalierbarkeit. Bevorzugt laufen sie in der Cloud, aber nicht ausschließlich.
 
-[PLATZHALTER: Optional: Werdegang, Zertifizierungen, Vorträge.]
+Weitere Details finden Sie auf [tieben.biz](https://tieben.biz).
 
 ## Artikel und Profile
 
-- [Artikel auf Medium](https://medium.com/@PLATZHALTER) ([PLATZHALTER: konkrete Artikel verlinken])
-- [GitHub](https://github.com/PLATZHALTER)
-- [LinkedIn](https://www.linkedin.com/in/PLATZHALTER)
+- [Artikel auf Medium](https://medium.com/@ftieben)
+- [GitHub](https://github.com/ftieben)
+- [LinkedIn](https://www.linkedin.com/in/florian-tieben-396988115)
 - [tieben.biz](https://tieben.biz)
 
 ## Projekte
 
 - [Rohrpost](/rohrpost): Langzeitgedächtnis für KI auf eigener Hardware ([rohrpost.io ↗](https://rohrpost.io/))
-- [PLATZHALTER: weitere Projekte]
 
 ## Kontakt
 
-Für Fragen schreiben Sie mich gerne auf [LinkedIn](https://www.linkedin.com/in/PLATZHALTER) an.
+Für Fragen schreiben Sie mich gerne auf [LinkedIn](https://www.linkedin.com/in/florian-tieben-396988115) an.

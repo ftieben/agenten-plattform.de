@@ -13,7 +13,7 @@
     "check:vorlagen": "node scripts/check-templates.mjs",
     "build": "astro build",
     "preview": "astro preview",
-    "deploy": "pnpm dlx wrangler pages deploy dist --project-name=agenten-plattform-de",
+    "deploy": "pnpm dlx wrangler deploy",
     "check": "astro check",
     "check:links": "node scripts/check-links.mjs",
     "test": "pnpm run test:unit && pnpm run test:dist",
